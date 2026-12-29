@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "who-knew"
-version = "0.1.0"
+version = "0.2.0"
 description = "Trace a warning up a chain of reports and find the layer where it died"
 requires-python = ">=3.10"
 license = "MIT"

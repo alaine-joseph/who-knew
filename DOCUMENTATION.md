@@ -8,32 +8,51 @@ The clearest record of this is the [Rogers Commission report](https://www.nasa.g
 
 ## How it works
 
-1. **Split.** `parse` turns the file into layers. `text.sentences` splits each into sentences or list items.
-2. **Find warnings.** `warnings_in` keeps a sentence if it names a serious consequence, tells someone to stop or fix something, or gives a number with a mild risk word. Good news is skipped. A sentence starting with "The result" or "This" is joined to the one before it.
-3. **Look for it in every layer above.** A sentence is about the same thing if it shares enough of the warning's rarer words, shares two topic words, or has a similar meaning (a sentence-vector similarity of at least 0.33). Risk words don't count as topic words, so one "risk" never matches another.
-4. **Compare.** The matching sentences are checked for what the warning had.
+1. **Read.** `parse` splits one file into levels. `sources.load` reads a folder with Slack, Jira, emails and reports into dated messages, and gives each person the level from `levels.txt`.
+2. **Find warnings.** `warnings_in` keeps a sentence if it names a serious consequence, tells someone to stop or fix something, or gives a number with a mild risk word. Good news and finished fixes are skipped.
+3. **Find the subject in every level above.** A sentence is about the same thing if it shares enough of the warning's rarer words, shares two topic words, or has a similar meaning (similarity of at least 0.33).
+4. **Measure.** `measure` gives severity, urgency, certainty and action for the warning and for the sentences that match it.
+5. **Compare.** What dropped is what was lost.
+6. **Ask.** One question, about the first level that didn't pass the warning on whole.
 
-| Verdict | Meaning |
-|---|---|
-| INTACT | Consequence, number, instruction and certainty all still there |
-| SOFTENED | Same subject, but one or more of those is gone, and it says which |
-| REVERSED | The warning said stop, and this layer says go |
-| SILENT | Nothing in this layer is about it |
+### Softened, or only said differently?
 
-5. **Ask.** The warning died at the first layer after the last INTACT one. `question` turns that into one question.
+The first version accused a manager whenever it failed to find the danger in the report. Often the danger was there in words it didn't know. Now `SOFTENED` needs evidence that the report plays the warning down: a mild word ("issue"), a hedge ("some", "might"), or a tone closer to "a small inconsistency was noted" than to "people could be killed". Tone is measured by comparing the sentence with eleven fixed example sentences. Without such evidence the verdict is `UNSURE`.
+
+`UNSURE` also covers the opposite case. If the program doesn't recognise what makes a warning serious, it has nothing to look for, and must not report that nothing was lost.
+
+### Fixed, or only said to be fixed?
+
+`says_fixed` accepts "was replaced" and rejects "will be fixed" and "until it is fixed". The fix then has to come from someone at the level of the person who raised the warning, or below. These don't count:
+
+- a manager's "resolved", without a record from closer to the work: `SAID FIXED`
+- a ticket closed as "Won't Do" or "Duplicate": closed without a fix
+- a ticket closed as "Done" by someone further from the work: a question for the person who raised it
+- a fix for something else in the same thread
+
+If the warning is raised again after the fix, it is open again.
+
+### One subject across many places
+
+A Slack thread that names exactly one ticket is treated as the same conversation as that ticket. Elsewhere a line belongs to a warning if it names the ticket or is clearly about the same subject. This test is stricter than step 3, because a wrong link could hide a second warning behind the first.
 
 ## The files
 
 | File | What it does |
 |---|---|
-| `whoknew/text.py` | Word lists and sentence reading: topics, seriousness, numbers, stop and go |
+| `whoknew/text.py` | Word lists and sentence reading |
+| `whoknew/measure.py` | The four measures |
 | `whoknew/meaning.py` | Tokenizer and the local MiniLM model |
-| `whoknew/trace.py` | `Layer`, `parse`, `warnings_in`, `compare`, `trace` |
-| `whoknew/web.py` | Entry points for the browser page |
-| `whoknew/__main__.py` | Command line, with `--json` |
-| `evals/cases.py`, `evals/run.py` | Labelled cases and scoring |
+| `whoknew/trace.py` | `parse`, `warnings_in`, `compare`, `trace`: one chain of reports |
+| `whoknew/sources.py` | Readers for Slack, Jira, email and reports |
+| `whoknew/lineage.py` | `follow`: one trail per warning across all sources |
+| `whoknew/facts.py` | `kept`: is this fact still in the summary? |
+| `whoknew/relay.py` | Lets an AI summarise a report repeatedly and follows the warnings |
+| `whoknew/web.py`, `whoknew/__main__.py` | The browser page and the command line, with `--json` |
+| `evals/cases.py`, `evals/fresh2.py` to `fresh5.py`, `evals/run.py` | My labelled cases and scoring. The commit history shows that each set came before the change it tested |
+| `evals/ai_summaries.py` | The benchmark on FineSurE's labels |
+| `docs/label.html`, `evals/agreement.py` | Blind labelling for other people, and Cohen's kappa |
 | `build_docs.py` | Copies the engine into `docs/`. A test fails if the copy is out of date |
-| `docs/index.html` | The page. Python runs in the browser through Pyodide, the model through ONNX Runtime Web |
 
 ## Use it from Python
 
@@ -51,7 +70,8 @@ Without `meaning.load()` it matches words only, which is faster and much worse a
 
 ## Design decisions
 
-- **Rules decide, the model only matches.** A verdict that may reflect on a person must be explainable. The model answers one question, "is this about the same thing?", and rules give the reasons.
+- **Rules decide, the model only compares.** A verdict that may reflect on a person must be explainable. The model answers "is this about the same thing?" and "does this sound serious or minor?". Rules give the verdict and the reasons.
+- **Accuse only on evidence.** Not recognising something is the program's failure, not the manager's.
 - **The original sentence is always shown.** The reader can disagree with the program in a second.
 - **The output is a question.** The program can't see phone calls or fixes, so it doesn't claim anyone hid anything.
 - **It runs locally.** These are the most sensitive documents a company has.
@@ -70,8 +90,12 @@ Everything in `examples/challenger.md` is copied from the report. Differences to
 
 See "Where it fails" in the README. Also: the test cases are short and mine, one long real chain is not proof, and the 0.33 threshold was chosen on those cases.
 
+## What I tried that didn't help
+
+Comparing texts word by word with the model's word vectors was barely better than counting shared words on the FineSurE development half (75% correct against 74%). It would also have made the page slower. I left it out.
+
 ## What I would add next
 
-1. Reports from real organisations, labelled by someone other than me.
-2. A better check for reworded consequences, to bring false alarms down.
-3. The same trace for chains of AI agents, where each one summarises the last.
+1. Labels from other people, on the forty blind cases first and on real reports after that.
+2. Results for current AI models with `whoknew.relay`.
+3. A model trained to judge whether one sentence follows from another, to bring false accusations down further.

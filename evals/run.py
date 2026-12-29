@@ -1,34 +1,34 @@
+"""Score the hand-written cases. A verdict on a healthy warning can be right, unsure, or a false accusation. They are counted apart."""
 from collections import Counter
 
 from evals.cases import DEV, FRESH, HELD, REWORDED
-from whoknew import INTACT, compare, meaning
-
-
-def keyword_baseline(warning: str, report: str) -> bool:
-    """What a dashboard search does: flag the report only if it contains no risk word at all."""
-    from whoknew.text import level
-    return level(report) == 0
-
+from evals.fresh2 import FRESH2
+from evals.fresh3 import FRESH3
+from evals.fresh4 import FRESH4
+from evals.fresh5 import FRESH5
+from whoknew import INTACT, UNSURE, compare, meaning
+from whoknew.text import level
 
 # Real reports mention more than one problem. This one has nothing to do with any case.
 UNRELATED = " Travel spending remains a concern and two office leases expire in autumn."
+SETS = {
+    "development": DEV, "same vocabulary": HELD, "reworded 1 (development)": REWORDED, "reworded 2 (seen)": FRESH,
+    "reworded 3 (seen)": FRESH2, "reworded 4 (seen)": FRESH3, "reworded 5 (seen)": FRESH4, "reworded 6 (CLEAN: rules frozen before it)": FRESH5,
+}
 
 
-def score(cases, alike, show=False):
-    right, lost_found, lost, false_alarm, base, base_false = Counter(), 0, 0, 0, 0, 0
+def score(cases, alike, show=False) -> Counter:
+    n = Counter()
     for warning, report, want in cases:
         got = compare(warning, report, alike=alike).verdict
-        right[want] += got == want
-        if want == INTACT:
-            false_alarm += got != INTACT
-            base_false += keyword_baseline(warning, report)
-        else:
-            lost += 1
-            lost_found += got != INTACT
-            base += keyword_baseline(warning, report)
+        n["exact"] += got == want
+        kind = "healthy" if want == INTACT else "damaged"
+        n[kind] += 1
+        n[f"{kind} {'unsure' if got == UNSURE else 'passed' if got == INTACT else 'flagged'}"] += 1
+        n[f"{kind} keyword"] += level(report) == 0  # what a search for risk words does: flag a report that has none
         if show and got != want:
             print(f"  want {want:<9} got {got:<9} {report}")
-    return right, Counter(c[2] for c in cases), lost_found, lost, false_alarm, base, base_false
+    return n
 
 
 def busy(cases):
@@ -37,13 +37,14 @@ def busy(cases):
 
 def main():
     alike = meaning.load()
-    for name, cases in (("development", DEV), ("same vocabulary", HELD), ("reworded (development)", REWORDED), ("reworded (fresh)", FRESH)):
-        for label, group in ((name, cases), (f"{name}, report also mentions an unrelated problem", busy(cases))):
-            print(label)
-            right, n, found, lost, false_alarm, base, base_false = score(group, alike, show=group is cases)
-            print("  exact verdict: " + ", ".join(f"{k} {right[k]}/{n[k]}" for k in n) + f" | total {sum(right.values())}/{len(group)}")
-            print(f"  damaged warnings caught: {found}/{lost} (keyword check: {base}/{lost}), "
-                  f"false alarms: {false_alarm}/{n[INTACT]} (keyword check: {base_false}/{n[INTACT]})\n")
+    for name, cases in SETS.items():
+        print(name)
+        n, b = score(cases, alike, show=True), score(busy(cases), alike)
+        for label, c in (("alone", n), ("busy report", b)):
+            print(f"  {label:<12} exact {c['exact']}/{len(cases)} | healthy: {c['healthy flagged']}/{c['healthy']} wrongly accused, {c['healthy unsure']} unsure"
+                  f" | damaged: {c['damaged passed']}/{c['damaged']} called fine, {c['damaged unsure']} unsure"
+                  f" | keyword check: {c['healthy keyword']} accused, {c['damaged'] - c['damaged keyword']} called fine")
+        print()
 
 
 if __name__ == "__main__":

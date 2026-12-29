@@ -1,0 +1,13 @@
+From: Tom Becker <tom@northwind.example>
+To: Dana Whitfield <dana@northwind.example>
+Date: Wed, 06 May 2026 17:00:00 +0000
+Subject: Weekly engineering summary
+Content-Type: text/plain; charset=utf-8
+
+Hi Dana,
+
+The billing migration rehearsal found some invoice issues and the team is looking into them.
+
+The partner API customer address issue has been resolved.
+
+Tom

@@ -16,9 +16,13 @@ LEVELS = {
     2: r"fail(?:s|ed|ure|ures|ing)?|outage\w*|breach\w*|los(?:e|es|ing|t|s)|leak(?:s|ed|ing)?(?! (?:check|test))|corrupt\w*|lawsuit\w*|sued?|fine[sd]?|illegal\w*|"
        r"violat\w*|crash\w*|collaps\w*|danger\w*|unsafe|exposed?|exposes|fraudulent\w*|stolen|recall\w*|fire|jeopardy|run out|runs out|"
        r"shut ?down|expire[sd]?|overcharg\w*|double.?charg\w*|harm\w*|contaminat\w*|critical\w*|severe\w*|vulnerab\w*|break(?:s|ing)?|broken|wrong|incorrect|"
-       r"error|hurt|not work(?:ing)?|out of money|money left|lose|too (?:much|low|high)|snap",
+       r"error|hurt|not work(?:ing)?|out of money|money left|lose|too (?:much|low|high)|snap|"
+       r"crack(?:s|ed)?|dead|deadly|disabl\w*|disast\w*|emergenc\w*|evacuat\w*|flood(?:s|ed|ing)|hack(?:s|ed)?|infect\w*|malfunction\w*|mistakes?|"
+       r"overdos\w*|poison\w*|steal(?:s|ing)?|toxic\w*|unusable|worn (?:out|through)|gives? way|near miss\w*|never (?:inspected|tested|checked)|"
+       r"nobody (?:has )?(?:inspected|tested|checked)|no (?:money|rollback|backup)|(?:can(?:not|'t)|won't|will not|unable to) "
+       r"(?:hold|stop|restore|recover|pay|work|open|respond|cope|guarantee|be (?:recovered|restored|trusted|stopped))",
     1: r"risk\w*|concern\w*|issue\w*|challeng\w*|delay\w*|problem\w*|slip\w*|behind|difficult\w*|tight|monitor\w*|watch\w*|"
-       r"attention|minor",
+       r"attention|minor|wear|gaps?|inconsisten\w*|discrepanc\w*|room for improvement",
 }
 LEVELS = {k: re.compile(rf"\b(?:{v})\b", re.IGNORECASE) for k, v in LEVELS.items()}
 RISK_WORD = re.compile("|".join(p.pattern for p in LEVELS.values()), re.IGNORECASE)
@@ -27,14 +31,22 @@ HEDGE = re.compile(r"\b(?:may|might|could|possibl[ey]|potential(?:ly)?|perhaps|s
                    r"minor|slight(?:ly)?|we believe|manageable|being monitored|under control)\b", re.IGNORECASE)
 BLOCK = re.compile(
     r"\b(?:must|do not|don't|should not|shouldn't|not (?:safe|ready|recommend)|stop|halt|pause|shut (?:it|the|down)|close (?:it|the|down)|cut off|switch(?:ed)? off|turn(?:ed)? off|take (?:it|the [a-z]+) out|"
-    r"pull the|withdraw|walk away|revoke|postpone|hold off|"
+    r"pull (?:the|it|them|all|every)|withdraw|walk away|recall (?:it|them|the|all|every)|evacuate|suspend|freeze|ground (?:the|all)|"
+    r"take (?:it|them) (?:down|offline|out)|(?:come|go|taken?) offline|(?:stay|stays|remain|kept?) (?:shut|closed|off)|hold (?:it|the|all|this)|(?:may|can) not leave|"
+    r"park (?:it|them|all)|need(?:s)? to be (?:moved|fixed|replaced|stopped|closed|changed)|"
+    r"revoke|postpone|hold off|"
     r"until|unless|required?|requires|immediate(?:ly)? (?:action|attention|fix)|need(?:s)? to (?:fix|stop|delay|replace|wait|be)|"
     r"recommend(?:s|ed)? (?:against|delaying|postponing|stopping|pausing|waiting|holding|not)|(?:has|have) to be|"
     r"no[- ]go|before (?:we|launch|release|going))\b", re.IGNORECASE)
 GO = re.compile(
     r"\b(?:recommends? (?:[\w-]+ ){0,4}(?:launch|proceed\w*|go(?:ing)? ahead|approv\w+|release|sign\w*)|proceed(?:s|ing)?|go ahead|"
-    r"going ahead|on track|on schedule|as planned|ready|green|good to go|cleared|approved|safe to|all clear|no (?:open |major |known |material "
-    r"|significant )?(?:issues?|concerns?|blockers?|risks?|problems?)|resolved|complete[d]?)\b", re.IGNORECASE)
+    r"going ahead|on track|on schedule|as planned|ready|green|good to go|cleared|pass(?:ed|es)|(?:works?|worked|working|performs?|performed) (?:well|great|fine)|in good (?:condition|order)|operational|secure|approved|safe to|all clear|no (?:open |major |known |material "
+    r"|significant )?(?:issues?|concerns?|blockers?|risks?|problems?)|complete[d]?)\b", re.IGNORECASE)
+# "Fixed" is a claim about the past. "Will be fixed", "not fixed" and "until it is fixed" are not.
+FIXED = re.compile(r"\b(?:fixed|resolved|patched|mitigated|repaired|replaced|rolled back|remediated|corrected|dealt with|taken care of|"
+                   r"no longer (?:a|an|the|fails?|happens?|affects?|leaks?))\b", re.IGNORECASE)
+NOT_YET = re.compile(r"\b(?:not|never|isn't|aren't|hasn't|haven't|wasn't|until|unless|once|if|when|will|to|should|must|can|cannot|can't|be|being|"
+                     r"almost|partly|partially|mostly|before|after|nobody|says?|claims?)\b[^.;:]{0,30}$", re.IGNORECASE)
 NEGATED_GO = re.compile(r"\b(?:not|never|cannot|can't|isn't|aren't|until|unless|before|do not|don't|if)\b", re.IGNORECASE)
 CLEAR = re.compile(r"\b(?:no|without|zero|not (?:a|an|significantly)|nothing)\b[^,.;]{0,30}$", re.IGNORECASE)
 NUMBER = re.compile(r"(?<![\w.-])[$€£₹]?(\d[\d,]*(?:\.\d+)?)(?![\w-]*\d)")
@@ -83,3 +95,7 @@ def says_go(text: str) -> bool:
 
 def says_stop(text: str) -> bool:
     return bool(BLOCK.search(text)) and not says_go(text)
+
+
+def says_fixed(text: str) -> bool:
+    return any(not NOT_YET.search(text[: m.start()]) for m in FIXED.finditer(text))

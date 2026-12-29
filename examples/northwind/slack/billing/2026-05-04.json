@@ -1,0 +1,22 @@
+[
+ {
+  "type": "message",
+  "user": "U01",
+  "ts": "1777885920.000000",
+  "text": "The billing migration must not run on Friday. The rehearsal corrupted 2,140 customer invoices."
+ },
+ {
+  "type": "message",
+  "user": "U02",
+  "ts": "1777886400.000000",
+  "text": "I opened BILL-212 for it.",
+  "thread_ts": "1777885920.000000"
+ },
+ {
+  "type": "message",
+  "user": "U04",
+  "ts": "1777887660.000000",
+  "text": "Thanks <@U01>, I'll raise it.",
+  "thread_ts": "1777885920.000000"
+ }
+]

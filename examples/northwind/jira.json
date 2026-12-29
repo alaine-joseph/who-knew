@@ -1,0 +1,67 @@
+{
+ "issues": [
+  {
+   "key": "BILL-212",
+   "fields": {
+    "summary": "Billing migration corrupts invoices",
+    "description": "2,140 customer invoices were corrupted in the rehearsal and there is no rollback script.",
+    "reporter": {
+     "displayName": "Sam Lee"
+    },
+    "assignee": {
+     "displayName": "Priya Rao"
+    },
+    "created": "2026-05-04T09:19:00.000+0000",
+    "comment": {
+     "comments": [
+      {
+       "author": {
+        "displayName": "Priya Rao"
+       },
+       "created": "2026-05-06T10:02:00.000+0000",
+       "body": "Still broken. The second rehearsal corrupted invoices again."
+      }
+     ]
+    },
+    "resolution": null,
+    "resolutiondate": null
+   }
+  },
+  {
+   "key": "SEC-88",
+   "fields": {
+    "summary": "Partner API exposes customer addresses",
+    "description": "Any partner can read the home address of every customer. We must close the endpoint.",
+    "reporter": {
+     "displayName": "Ines Costa"
+    },
+    "assignee": {
+     "displayName": "Tom Becker"
+    },
+    "created": "2026-05-04T13:40:00.000+0000",
+    "comment": {
+     "comments": []
+    },
+    "resolution": {
+     "name": "Won't Do"
+    },
+    "resolutiondate": "2026-05-06T16:20:00.000+0000"
+   },
+   "changelog": {
+    "histories": [
+     {
+      "author": {
+       "displayName": "Tom Becker"
+      },
+      "items": [
+       {
+        "field": "resolution",
+        "toString": "Won't Do"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

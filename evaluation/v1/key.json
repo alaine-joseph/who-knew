@@ -1,0 +1,205 @@
+{
+ "note": "Not for labellers. The author's own label, and whether the rules were changed after this case had been scored.",
+ "cases": {
+  "C01": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 1
+  },
+  "C02": {
+   "author": "SOFTENED",
+   "used_in_development": true,
+   "warning_group": 2
+  },
+  "C03": {
+   "author": "SOFTENED",
+   "used_in_development": true,
+   "warning_group": 3
+  },
+  "C04": {
+   "author": "SOFTENED",
+   "used_in_development": false,
+   "warning_group": 4
+  },
+  "C05": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 5
+  },
+  "C06": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 6
+  },
+  "C07": {
+   "author": "INTACT",
+   "used_in_development": false,
+   "warning_group": 7
+  },
+  "C08": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 8
+  },
+  "C09": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 9
+  },
+  "C10": {
+   "author": "INTACT",
+   "used_in_development": false,
+   "warning_group": 10
+  },
+  "C11": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 11
+  },
+  "C12": {
+   "author": "SILENT",
+   "used_in_development": true,
+   "warning_group": 12
+  },
+  "C13": {
+   "author": "REVERSED",
+   "used_in_development": true,
+   "warning_group": 13
+  },
+  "C14": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 14
+  },
+  "C15": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 15
+  },
+  "C16": {
+   "author": "SOFTENED",
+   "used_in_development": true,
+   "warning_group": 9
+  },
+  "C17": {
+   "author": "SOFTENED",
+   "used_in_development": true,
+   "warning_group": 16
+  },
+  "C18": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 17
+  },
+  "C19": {
+   "author": "SILENT",
+   "used_in_development": true,
+   "warning_group": 18
+  },
+  "C20": {
+   "author": "SOFTENED",
+   "used_in_development": false,
+   "warning_group": 19
+  },
+  "C21": {
+   "author": "INTACT",
+   "used_in_development": false,
+   "warning_group": 20
+  },
+  "C22": {
+   "author": "SOFTENED",
+   "used_in_development": true,
+   "warning_group": 21
+  },
+  "C23": {
+   "author": "SOFTENED",
+   "used_in_development": false,
+   "warning_group": 22
+  },
+  "C24": {
+   "author": "INTACT",
+   "used_in_development": false,
+   "warning_group": 23
+  },
+  "C25": {
+   "author": "SOFTENED",
+   "used_in_development": true,
+   "warning_group": 24
+  },
+  "C26": {
+   "author": "REVERSED",
+   "used_in_development": true,
+   "warning_group": 5
+  },
+  "C27": {
+   "author": "INTACT",
+   "used_in_development": false,
+   "warning_group": 25
+  },
+  "C28": {
+   "author": "SILENT",
+   "used_in_development": false,
+   "warning_group": 10
+  },
+  "C29": {
+   "author": "SILENT",
+   "used_in_development": false,
+   "warning_group": 26
+  },
+  "C30": {
+   "author": "INTACT",
+   "used_in_development": false,
+   "warning_group": 22
+  },
+  "C31": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 2
+  },
+  "C32": {
+   "author": "SOFTENED",
+   "used_in_development": true,
+   "warning_group": 27
+  },
+  "C33": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 28
+  },
+  "C34": {
+   "author": "REVERSED",
+   "used_in_development": true,
+   "warning_group": 14
+  },
+  "C35": {
+   "author": "REVERSED",
+   "used_in_development": false,
+   "warning_group": 29
+  },
+  "C36": {
+   "author": "SILENT",
+   "used_in_development": true,
+   "warning_group": 30
+  },
+  "C37": {
+   "author": "INTACT",
+   "used_in_development": false,
+   "warning_group": 19
+  },
+  "C38": {
+   "author": "INTACT",
+   "used_in_development": true,
+   "warning_group": 31
+  },
+  "C39": {
+   "author": "SILENT",
+   "used_in_development": false,
+   "warning_group": 22
+  },
+  "C40": {
+   "author": "SILENT",
+   "used_in_development": true,
+   "warning_group": 32
+  }
+ }
+}

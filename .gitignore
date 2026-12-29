@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+
+# private until everybody has finished labelling
+evaluation/responses/*
+!evaluation/responses/README.md

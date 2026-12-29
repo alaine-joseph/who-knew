@@ -81,9 +81,11 @@ Reports are now often written by AI. This lets any model summarise a report thre
 python -m whoknew.relay examples/relay.txt --ai "your-ai-command" --levels 3
 ```
 
-The command must read a prompt on standard input and print the answer. I haven't published results for current models, because I haven't run any.
+The command must read a prompt on standard input and print the answer. I tried something similar with three current Claude models and ten levels, on ten invented reports. They kept 27 to 30 of 30 serious problems, and only a few everyday ones. Sending drafts back when Who Knew? objected did **not** do better than one sentence in the prompt asking to keep serious warnings. [Details](METHODOLOGY.md#2-how-far-does-a-warning-get-when-ai-writes-every-report)
 
 ## Does it work?
+
+**Not settled.** It recognises whether a fact is still in a text better than counting words does. Whether its verdicts on warnings are right, and whether it beats simpler methods or a language model, is an open question. An independent evaluation is [planned and sealed](evaluation/v1/PLAN.md), and nobody has labelled a case yet. [METHODOLOGY.md](METHODOLOGY.md) says which data is which.
 
 ### On labels that aren't mine
 
@@ -95,11 +97,13 @@ The command must read a prompt on standard input and print the answer. I haven't
 | This version | 79% | 75% | 77% |
 | One human labeller | 92% | 91% | 92% |
 
+Then I fixed the rule, published [the plan](PROTOCOL.md), and ran it once on [UniSumEval](https://github.com/DISL-Lab/UniSumEval-v1.0), which it had never seen: nine kinds of text, nine other AI systems, 19,920 judgements. It was right on **79%**, against 74% for counting shared words and 53% for version 0.1. It recognised 68% of the kept facts and noticed 87% of the dropped ones.
+
 This tests whether a fact is still in a text (`whoknew/facts.py`, used by the AI test above). It doesn't test the verdicts on hierarchies. For those I know of no public data.
 
 **What those AI systems did:** they kept 47% of the facts about serious harm and 44% of the others. The difference is well within chance (95% interval −7 to +9 points). Bad news got no special care. The systems are from 2017 to 2020 and the texts are news articles, so this says nothing certain about today's models or about company reports.
 
-Run it with `python -m evals.ai_summaries PATH-TO-FineSurE`.
+On UniSumEval it was 40% and 43%, which is also within chance. Run them with `python -m evals.ai_summaries PATH` and `python -m evals.unseen PATH`.
 
 ### On my own cases
 
@@ -121,9 +125,11 @@ Three earlier sets were clean when I first used them, and those results were wor
 
 After the clean run I changed one rule, because it called a real Boeing email fine. None of the 30 results changed. Run everything with `python -m evals.run`.
 
+"Unsure" doesn't just hide the hard cases. On the 26 of 30 that this version answered, it was right on 20, and version 0.1 on 13.
+
 ### Help me: label the cases
 
-My labels are one person's opinion. **[Label forty cases without seeing my answers](https://alaine-joseph.github.io/who-knew/label.html)**, which takes about ten minutes. `python -m evals.agreement *.json` then shows how far people agree with each other, with me and with the program. Nobody has done this yet.
+My labels are one person's opinion. **[Label forty cases](https://alaine-joseph.github.io/who-knew/label.html)** without seeing anybody's answers. It takes 10 to 15 minutes and asks for no personal details. If you have read this far, please say on the page that you have seen the project. `python -m evals.evaluate` then compares the people with each other, with both versions of this program, and with seven other methods, language models included. I had already used 26 of the forty while developing the rules, so the report shows those apart.
 
 ## Where it fails
 
@@ -137,8 +143,8 @@ So use it to decide what to ask, never to decide who to blame.
 
 ## Has this been done before?
 
-I looked before building. There are tools that compare project status with live metrics, tools that check what AI agents claim, and recent research on instructions getting lost between AI agents. I didn't find one that follows a single warning through layers of reports and names the layer where it was lost. If you know of one, please open an issue.
+Parts of it, and better: finding omissions in summaries, weighing them by importance, and studying what happens when AI rewrites a text again and again. [LITERATURE.md](LITERATURE.md) compares thirteen papers with this project and says what I didn't find. I make no claim to be first. If you know of related work, please open an issue.
 
-More detail: [DOCUMENTATION.md](DOCUMENTATION.md)
+More detail: [DOCUMENTATION.md](DOCUMENTATION.md), [METHODOLOGY.md](METHODOLOGY.md), [LITERATURE.md](LITERATURE.md)
 
 The model in `docs/model` is [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), Apache 2.0. The rest is MIT.

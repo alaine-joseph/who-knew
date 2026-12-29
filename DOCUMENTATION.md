@@ -51,7 +51,12 @@ A Slack thread that names exactly one ticket is treated as the same conversation
 | `whoknew/web.py`, `whoknew/__main__.py` | The browser page and the command line, with `--json` |
 | `evals/cases.py`, `evals/fresh2.py` to `fresh5.py`, `evals/run.py` | My labelled cases and scoring. The commit history shows that each set came before the change it tested |
 | `evals/ai_summaries.py` | The benchmark on FineSurE's labels |
-| `docs/label.html`, `evals/agreement.py` | Blind labelling for other people, and Cohen's kappa |
+| `evals/unseen.py` | The frozen test on UniSumEval |
+| `evals/chains.py`, `evals/chains.json` | Ten levels of AI-written reports, and everything the models wrote |
+| `evaluation/v1/` | The sealed guide, plan, cases and answers of every method |
+| `evals/freeze.py`, `evals/nli.py` | How those files were made |
+| `docs/label.html` | Blind labelling for other people |
+| `evals/evaluate.py`, `evals/agreement.py` | Scoring against people, with agreement measures and intervals |
 | `build_docs.py` | Copies the engine into `docs/`. A test fails if the copy is out of date |
 
 ## Use it from Python
@@ -96,6 +101,6 @@ Comparing texts word by word with the model's word vectors was barely better tha
 
 ## What I would add next
 
-1. Labels from other people, on the forty blind cases first and on real reports after that.
-2. Results for current AI models with `whoknew.relay`.
+1. Labels from other people, on the [sealed forty cases](evaluation/v1/PLAN.md) first and on real reports after that.
+2. If a language model with the same guide does better, use one for the verdicts, and keep the rules for finding warnings and following them across sources.
 3. A model trained to judge whether one sentence follows from another, to bring false accusations down further.

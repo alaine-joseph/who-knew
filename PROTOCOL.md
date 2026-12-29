@@ -36,3 +36,7 @@ Both will be reported either way.
 - The first reports, the updates and the word patterns are mine, and there are only ten reports.
 - All three models come from one company.
 - `checked` may look at the first report at every level. In a real company it needs access to it.
+
+## Changes after the first commit
+
+- **Before any relay result was seen:** the subject patterns of reports 7, 8 and 9 also matched the everyday problem in the same report ("hall B", "loan", "pool"). A test showed it. They are narrower now.

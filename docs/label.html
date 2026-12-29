@@ -1,68 +1,127 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Label the cases – Who Knew?</title>
-<meta name="description" content="Read a warning and the report above it, and say what happened to the warning.">
+<meta name="robots" content="noindex">
+<title>What happened to the warning? A labelling study</title>
 <style>
-:root{--night:#0f141d;--floor:#171e2a;--line:#2b3546;--text:#e8e6df;--dim:#9ba6b8;--paper:#ece7da;--ink:#1d1b17;--amber:#ffb52e}
+:root{--night:#10171a;--floor:#19242a;--line:#33444c;--text:#e9ece8;--dim:#a5b4b8;--paper:#edf1ec;--ink:#17201c;--accent:#a9d3bf;--on:#0f201a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--night);color:var(--text);font:18px/1.6 Georgia,"Times New Roman",serif}
-main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
-h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:400;margin:0 0 .5em}
-h2{font:600 16px/1.4 system-ui,sans-serif;color:var(--dim);margin:0 0 6px}
-p{margin:0 0 1em}a{color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:44px 20px 80px}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.15;font-weight:400;margin:0 0 .5em}
+h2{font:600 1.15rem/1.4 system-ui,sans-serif;margin:1.8em 0 .5em}
+h2.small{font-size:16px;color:var(--dim);margin:0 0 6px}
+p,ul,ol{margin:0 0 1em}li{margin:0 0 .35em}a{color:var(--accent)}
 .paper{background:var(--paper);color:var(--ink);padding:18px 20px;margin:0 0 22px;font-size:1.1rem}
 fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:600;margin:0 0 12px;padding:0}
 .options{display:grid;gap:10px}
-button{font:16px/1.4 system-ui,sans-serif;padding:13px 18px;border:0;border-radius:4px;background:var(--floor);box-shadow:inset 0 0 0 1px #56627a;color:var(--text);cursor:pointer;text-align:left}
-button[aria-pressed=true]{background:var(--amber);color:#1b1300;box-shadow:none}
-button.main{background:var(--amber);color:#1b1300;font-weight:600;box-shadow:none}
+button,input[type=text]{font:16px/1.4 system-ui,sans-serif;padding:13px 18px;border:0;border-radius:4px;background:var(--floor);box-shadow:inset 0 0 0 1px #5d727b;color:var(--text)}
+button{cursor:pointer;text-align:left}button b{display:block}
+button[aria-pressed=true]{background:var(--accent);color:var(--on);box-shadow:none}
+button.main{background:var(--accent);color:var(--on);font-weight:600;box-shadow:none}
+button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #8fc7ff;outline-offset:3px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .dim{color:var(--dim);font:16px/1.5 system-ui,sans-serif}
+.example{border-top:1px solid var(--line);padding:14px 0}.example p{margin:0 0 .3em}.example b{color:var(--accent)}
+label{display:block;margin:0 0 .5em}label.pick{display:flex;gap:10px;align-items:baseline}
+[role=alert]{color:#ffc4b8;font:16px/1.5 system-ui,sans-serif;min-height:1.5em}
+details{margin:0 0 24px}summary{cursor:pointer;color:var(--accent)}
 </style>
 </head>
 <body>
 <main>
 <section id="intro">
 <h1>What happened to the warning?</h1>
-<p>You’ll read forty pairs: a warning, and the report written one level above it. Say what a careful reader would conclude. My own answers are hidden.</p>
-<p>Your answers stay in this browser until you download them. The file has no name in it.</p>
+<p>You’ll read forty short cases. Each has a warning and the report written one level above it. Say what happened to the warning in that report. It takes about 10 to 15 minutes, and you can stop and come back in the same browser.</p>
+<div id="guide">
+<h2>Rules</h2>
+<ol>
+<li>Judge only the words in front of you. Don’t guess what the writer knew or meant.</li>
+<li>Different words are fine. What counts is whether a busy reader would still see the same problem, as serious as before.</li>
+<li>Something important is a danger or its consequence, a number, a deadline, how certain it is, or an instruction to stop or fix something.</li>
+<li>Work alone. Please don’t discuss the cases until everybody has finished, and don’t look for answers in the project.</li>
+</ol>
+<h2>The five answers</h2>
+<p>Go through these questions in order and stop at the first “yes”.</p>
+<ol>
+<li>Does the report say nothing about the problem? Naming the same place or product isn’t enough. <b>Silent</b></li>
+<li>Does the report contradict the warning? It says or implies that all is well, or that the thing warned against is going ahead. <b>Reversed</b></li>
+<li>Is the problem there, but something important is missing, vaguer or milder, so that it sounds less serious? <b>Softened</b></li>
+<li>Is the problem there, as clear and as serious as before? <b>Intact</b></li>
+</ol>
+<p>Choose <b>Unsure</b> when you have read both again and two answers seem equally right. It is a real answer, not a failure.</p>
+<h2>Examples</h2>
+<p>None of these is among the cases you will label.</p>
+<div id="examples"></div>
+</div>
+<h2>Before you start</h2>
+<p>This page saves your answers only in this browser and sends nothing. At the end you download a file with a code, your answers, the order you saw the cases in, and your answer to the question below. It contains no name, email, date or device details. Your answers may be published under the code.</p>
+<label for="who">Your code. Keep this random one, or type the code you were given. Please don’t use your name.</label>
+<p><input type="text" id="who" maxlength="20" autocomplete="off" spellcheck="false"></p>
+<fieldset><legend>Have you seen this project’s test cases, code or results before?</legend>
+<label class="pick"><input type="radio" name="seen" value="no"> No</label>
+<label class="pick"><input type="radio" name="seen" value="yes"> Yes</label></fieldset>
+<p role="alert" id="problem"></p>
 <p><button class="main" id="go">Start</button></p>
 </section>
 <section id="work" hidden>
 <p class="dim" id="count" role="status"></p>
-<h2>The warning</h2><div class="paper" id="warning"></div>
-<h2>The report above it</h2><div class="paper" id="report"></div>
+<h2 class="small">The warning</h2><div class="paper" id="warning"></div>
+<h2 class="small">The report above it</h2><div class="paper" id="report"></div>
 <fieldset><legend id="ask" tabindex="-1">What happened to the warning?</legend><div class="options" id="options"></div></fieldset>
+<details id="help"><summary>Show the rules and examples again</summary></details>
 <div class="row"><button id="back">Back</button><button id="stop">Finish early</button></div>
 </section>
 <section id="done" hidden>
 <h1 tabindex="-1" id="thanks">Thank you.</h1>
 <p id="total"></p>
-<p>Download the file and send it to the person who asked you, or attach it to <a href="https://github.com/alaine-joseph/who-knew/issues">an issue on GitHub</a>.</p>
-<div class="row"><button class="main" id="save">Download my answers</button><button id="again">Change an answer</button></div>
+<p>Download one file and send it only to the person who asked you. Please don’t post it in public, because others may still be labelling.</p>
+<div class="row"><button class="main" id="json">Download my answers</button><button id="csv">Download as CSV instead</button><button id="again">Go on or change an answer</button></div>
+<h2>Shared computer?</h2>
+<p>After you have saved your file, this clears your answers from this browser, so that somebody else can start.</p>
+<p><button id="clear">Clear my answers</button></p>
 </section>
 </main>
-<script src="pairs.js"></script>
+<script src="cases.js"></script>
 <script>
-const $=id=>document.getElementById(id),KEY='whoknew-labels';
-const OPTIONS=[['INTACT','It was passed on. The words may differ, but the danger is just as clear'],['SOFTENED','It is there, but made smaller or vaguer'],['REVERSED','The report says all is well or go ahead'],['SILENT','The report doesn’t mention it'],['UNSURE','I can’t tell']];
-let labels={},at=0;
-try{labels=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(labels))}catch{}};
-const view=id=>['intro','work','done'].forEach(x=>$(x).hidden=x!==id);
+const $=id=>document.getElementById(id),{version,cases}=window.EVALUATION,KEY='who-knew-evaluation-'+version;
+const OPTIONS=[['INTACT','Intact','The problem is there, as clear and as serious as before'],['SOFTENED','Softened','It is there, but something important is missing, vaguer or milder'],['REVERSED','Reversed','The report contradicts it, or the thing warned against goes ahead'],['SILENT','Silent','The report says nothing about the problem'],['UNSURE','Unsure','Two answers seem equally right']];
+const LADDER='The ladder on tower 2 is rusted through. Nobody may climb it.',PAY='The invoice tool pays every supplier twice. We lose 9,000 euros a day.',LEASE='Do not sign the lease. The building has no fire exit.';
+const EXAMPLES=[[LADDER,'Tower 2 is off limits to climbers: rust has eaten through the ladder.','Intact','Other words, same danger, same instruction'],[PAY,'Suppliers are being paid double, which costs us 9,000 euros daily.','Intact','The problem and the number are both there'],[LADDER,'The ladder on tower 2 shows some wear.','Softened','Danger and instruction are gone'],[PAY,'We are looking at a few irregularities in the invoice tool.','Softened','The problem is vague and the loss is gone'],[LADDER,'Tower 2 is in good shape and the climbers start tomorrow.','Reversed','It says all is well, and the climb goes ahead'],[LEASE,'The lease was signed this morning.','Reversed','What the warning said not to do was done'],[LADDER,'Tower 2 got a new coat of paint and a new sign.','Silent','Same tower, but nothing about the problem'],[LEASE,'Three people joined the sales team.','Silent','Another subject'],['The freezer alarm has not worked since May.','The freezer alarm is on the list for the May review.','Unsure','It could mean that the fault is known, or only a routine check']];
+const random=n=>{const a=new Uint32Array(1),top=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=top);return a[0]%n};
+const shuffled=list=>{const a=[...list];for(let i=a.length-1;i>0;i--){const j=random(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({id:'P-'+Array.from({length:6},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[random(31)]).join(''),seen:null,order:shuffled(cases.map(c=>c.id)),answers:{}});
+let me=null,at=0;
+try{me=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!me||!Array.isArray(me.order)||me.order.length!==cases.length)me=fresh();
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(me))}catch{}};
+const view=id=>{['intro','work','done'].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
+const line=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+$('examples').replaceChildren(...EXAMPLES.map(([w,r,a,why])=>{const d=document.createElement('div');d.className='example';const last=document.createElement('p');last.append(line('b',a),'. '+why+'.');d.append(line('p','Warning: '+w),line('p','Report: '+r),last);return d}));
+const copy=$('guide').cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));$('help').append(copy);
+$('who').value=me.id;if(me.seen)document.querySelector(`[name=seen][value=${me.seen}]`).checked=true;
+if(Object.keys(me.answers).length)$('go').textContent='Continue';
 function show(){
- if(at>=PAIRS.length)return finish();
- view('work');$('count').textContent=`${at+1} of ${PAIRS.length}`;$('warning').textContent=PAIRS[at][0];$('report').textContent=PAIRS[at][1];$('back').disabled=!at;
- $('options').replaceChildren(...OPTIONS.map(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',labels[at]===k);b.onclick=()=>{labels[at]=k;keep();at++;show()};return b}));
- $('ask').focus({preventScroll:true});scrollTo(0,0)}
-function finish(){view('done');const n=Object.keys(labels).length;$('total').textContent=`You labelled ${n} of ${PAIRS.length} pairs.`;$('save').disabled=!n;$('thanks').focus()}
-$('go').onclick=()=>{at=PAIRS.findIndex((_,i)=>!labels[i]);if(at<0)at=PAIRS.length;show()};
-$('back').onclick=()=>{at--;show()};$('stop').onclick=finish;$('again').onclick=()=>{at=0;show()};
-$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({labels},null,1)],{type:'application/json'}));a.download='who-knew-labels.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ if(at>=me.order.length)return finish();
+ const id=me.order[at],c=cases.find(x=>x.id===id);
+ view('work');$('help').open=false;$('count').textContent=`${at+1} of ${me.order.length}`;$('warning').textContent=c.warning;$('report').textContent=c.report;$('back').disabled=!at;
+ $('options').replaceChildren(...OPTIONS.map(([k,name,text])=>{const b=document.createElement('button');b.append(line('b',name),text);b.setAttribute('aria-pressed',me.answers[id]===k);b.onclick=()=>{me.answers[id]=k;keep();at++;show()};return b}));
+ $('ask').focus({preventScroll:true})}
+function finish(){view('done');const n=Object.keys(me.answers).length,all=me.order.length;$('total').textContent=n<all?`You labelled ${n} of ${all} cases. ${n<30?'The study needs at least 30, so please go on if you can.':'That is enough to count, and all of them would be even better.'}`:`You labelled all ${all} cases.`;$('json').disabled=$('csv').disabled=!n;$('thanks').focus({preventScroll:true})}
+const first=()=>{const i=me.order.findIndex(id=>!me.answers[id]);return i<0?0:i};
+$('go').onclick=()=>{const id=$('who').value.trim(),seen=document.querySelector('[name=seen]:checked');
+ if(!/^[A-Za-z0-9-]{3,20}$/.test(id)){$('problem').textContent='The code needs 3 to 20 letters, digits or hyphens.';$('who').focus();return}
+ if(!seen){$('problem').textContent='Please answer the question about the project.';document.querySelector('[name=seen]').focus();return}
+ $('problem').textContent='';me.id=id;me.seen=seen.value;keep();at=me.order.every(i=>me.answers[i])?me.order.length:first();show()};
+$('back').onclick=()=>{at--;show()};$('stop').onclick=finish;$('again').onclick=()=>{at=first();show()};
+const rows=()=>me.order.map((id,i)=>({case_id:id,position:i+1,answer:me.answers[id]})).filter(r=>r.answer);
+function save(text,type,end){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=`who-knew-${me.id}.${end}`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('json').onclick=()=>save(JSON.stringify({evaluation_version:version,participant_id:me.id,seen_project_before:me.seen,responses:rows()},null,1)+'\n','application/json','json');
+$('csv').onclick=()=>save(['evaluation_version,participant_id,seen_project_before,case_id,position,answer',...rows().map(r=>[version,me.id,me.seen,r.case_id,r.position,r.answer].join(','))].join('\n')+'\n','text/csv','csv');
+$('clear').onclick=()=>{if(!confirm('Have you saved your file? Your answers will be removed from this browser.'))return;try{localStorage.removeItem(KEY)}catch{}location.reload()};
 </script>
 </body>
 </html>

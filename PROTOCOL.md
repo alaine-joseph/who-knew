@@ -40,3 +40,4 @@ Both will be reported either way.
 ## Changes after the first commit
 
 - **Before any relay result was seen:** the subject patterns of reports 7, 8 and 9 also matched the everyday problem in the same report ("hall B", "loan", "pool"). A test showed it. They are narrower now.
+- **After the results:** no change to rules, thresholds or patterns. I read the failures as planned and found five wrong ones. [METHODOLOGY.md](METHODOLOGY.md) gives both counts.

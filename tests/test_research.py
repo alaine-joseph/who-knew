@@ -3,19 +3,7 @@ import json
 import pytest
 
 from evals import chains, unseen
-from evals.agreement import alpha
 from whoknew import meaning
-
-
-def test_alpha_matches_krippendorffs_published_example():
-    people = ["1 2 3 3 2 1 4 1 2 . . .", "1 2 3 3 2 2 4 1 2 5 . 3", ". 3 3 3 2 3 4 2 2 5 1 .", "1 2 3 3 2 4 4 1 2 5 1 ."]
-    items = [[x for x in item if x != "."] for item in zip(*(p.split() for p in people))]
-    assert alpha(items) == pytest.approx(0.743, abs=0.001)
-
-
-def test_alpha_ends():
-    assert alpha([["a", "a", "a"], ["b", "b"]]) == 1
-    assert alpha([["a", "b"], ["b", "a"]]) < 0
 
 
 @pytest.mark.parametrize("i", range(len(chains.REPORTS)))

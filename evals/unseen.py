@@ -3,7 +3,7 @@
     git clone https://github.com/DISL-Lab/UniSumEval-v1.0
     python -m evals.unseen UniSumEval-v1.0
 
-UniSumEval (Lee et al., EMNLP 2024): 225 texts, 9 summarisers, and people's majority answer to "is this key fact in the summary?".
+UniSumEval (Lee et al., Findings of EMNLP 2024): 225 texts, 9 summarisers, and people's majority answer to "is this key fact in the summary?".
 whoknew/facts.py was fixed before this data was opened. PROTOCOL.md says what is measured. The data is not copied into this repository.
 """
 import json

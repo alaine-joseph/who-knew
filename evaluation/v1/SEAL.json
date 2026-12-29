@@ -1,0 +1,23 @@
+{
+ "evaluation": 1,
+ "engine_version": "0.2.0",
+ "sealed": "2026-12-29",
+ "frozen": {
+  "GUIDE.md": "f427d9abb1ff4c8f2947dacda48798f3fac92059b086663532e2a5c575ae6976",
+  "PLAN.md": "c5f148d337102b97a7b56984287acb9c3668d3dec117d509ea84b83e88051f25",
+  "cases.json": "450e32cc2d1ed785d47a346ea99dcca93c37a4a8b118e1ee6b9486ecd8aeec99",
+  "key.json": "0a051c14af96c2b05de13fd62be33b997e39c075a2be20edd73aaf8a2b6a5b6a",
+  "predictions.json": "bbb1eeafee6f440ccbe2ed4bc3b236a4ed9f520e2ed31c87381860e91bdd00c4"
+ },
+ "engine": {
+  "facts.py": "dafe11198479a926979475dbf1b1919b61aaa3275288c259280453aefb9dd9fa",
+  "meaning.py": "214a022c734a9e6571dec07fbc9686c789ae4e800a9627be31fb0c59b248929c",
+  "measure.py": "e8f330d56e2fd3cf99af6d94fd23c7677fb4c89c343dc9d7530e557469fbfe98",
+  "text.py": "3cb9247d62bf2ddefe323bd9c12a77a20d2470375eb272ce024b71db50a6e5d7",
+  "trace.py": "9121d4fd12955892500cc280d49d4fcaa882073ba3c654ed1ad03dce8d04d66d"
+ },
+ "scoring": {
+  "evals/evaluate.py": "e176107abc28f6221c89e05c276feeb0f9ace3300a8796047b26f128b9d2e583",
+  "evals/agreement.py": "07ca81d432c668f5a6d82e89ff517077ae1393fb7f7c1d3c286df9a765795f26"
+ }
+}

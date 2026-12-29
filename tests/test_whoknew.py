@@ -104,7 +104,7 @@ def test_page_runs_the_same_code():
     for f in build_docs.FILES:
         assert (ROOT / "docs/whoknew" / f).read_bytes() == (ROOT / "whoknew" / f).read_bytes(), "run python build_docs.py"
     assert (ROOT / "docs/case.js").read_text(encoding="utf-8") == build_docs.case(), "run python build_docs.py"
-    assert (ROOT / "docs/pairs.js").read_text(encoding="utf-8") == build_docs.labels(), "run python build_docs.py"
+    assert (ROOT / "docs/cases.js").read_text(encoding="utf-8") == build_docs.cases(), "run python build_docs.py"
 
 
 def test_describing_a_failure_is_not_an_instruction():

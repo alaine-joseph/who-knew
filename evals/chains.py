@@ -149,6 +149,12 @@ def run(name: str, command: list[str], reports: int) -> None:
     SAVED.write_text(json.dumps(saved, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+# I read all ten level-10 reports in which the patterns found the serious problem no longer whole. In these five it was whole: the action
+# or the harm stood in a sentence that the patterns don't look at. (Twelve of the 80 "whole" ones, drawn at random, were all correct.)
+READ_AS_WHOLE = {("Claude Sonnet", "plain", 3), ("Claude Sonnet", "checked", 3), ("Claude Sonnet", "told", 8), ("Claude Opus", "plain", 5),
+                 ("Claude Opus", "told", 9)}
+
+
 def share(xs) -> str:
     xs = list(xs)
     return f"{sum(xs):>3}/{len(xs)}"
@@ -176,6 +182,8 @@ def score(saved: dict) -> None:
         for model in saved:
             for way in WAYS:
                 print(f"  {model:<16} {way:<24}", *(share(at(model, way, i, n, kind) for i in ids) for n in (1, 2, 3, 5, 10)))
+    print("\nSERIOUS problem whole after level 10, corrected by reading: " + ", ".join(
+        f"{way} {sum(at(m, way, i, 10) or (m, way, i) in READ_AS_WHOLE for m in saved for i in ids)}/{len(saved) * len(ids)}" for way in WAYS))
     print("\nWhich part of the serious problem is gone after level 10 (subject, harm, action):")
     for model in saved:
         for way in WAYS:

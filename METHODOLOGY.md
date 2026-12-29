@@ -7,7 +7,7 @@ What each kind of data is for, what has been tested, and what is still open.
 | Kind | What | Who labelled it | What it can show |
 |---|---|---|---|
 | **Development data** | 196 of my pairs in `evals/cases.py` and `evals/fresh2.py` to `fresh4.py`, and half of FineSurE's articles | Me. For FineSurE, its own labellers | Nothing about new cases. The rules were changed after looking at them |
-| **Frozen evaluation data** | `evaluation/v1`: 40 of my pairs, with every method's answers. 26 of them are also development data and 14 are not | Independent people. **Not collected yet** | How the frozen versions compare. Only the 14 speak about unseen cases |
+| **Frozen evaluation data** | `evaluation/v1`: 40 of my pairs, with every method's answers. 26 of them are also development data and 14 are not | Independent people. **Being collected** | How the frozen versions compare. Only the 14 speak about unseen cases |
 | **Synthetic examples** | All my pairs, the invented company in `examples/northwind`, `examples/relay.txt`, and the ten reports in `evals/chains.py` | Written by me | How the program behaves on short, clean text. Not how it behaves in a real company |
 | **Historical case studies** | Challenger, Columbia and the 737 MAX in `examples/` | Nobody. Copied from official records | That it runs on real documents. Three cases that were chosen because they are famous prove nothing about accuracy |
 | **Independently annotated data** | The test half of [FineSurE](https://github.com/DISL-Lab/FineSurE-ACL24) and all of [UniSumEval](https://github.com/DISL-Lab/UniSumEval-v1.0) | Three or four people per fact, hired by the datasets' authors | Whether `whoknew/facts.py` recognises that a fact is still in a text. **Not** whether the verdicts on warnings are right |
@@ -69,7 +69,7 @@ On my last 30 pairs, by my own labels: 20 of 30 right when "unsure" counts as wr
 | Checksums | `evaluation/v1/SEAL.json` | A test compares them on every change |
 | Labelling page | [`docs/label.html`](docs/label.html) | Ready |
 | Scoring | `evals/evaluate.py` | Tested with invented answers |
-| Answers from people | `evaluation/responses/` | **None yet** |
+| Answers from people | `evaluation/responses/` | **Being collected, not scored.** Stops at five people |
 
 To repeat it: `python -m evals.freeze` shows how the frozen files were made, and `python -m evals.evaluate evaluation/responses/*.json` scores them. The language models' answers can't be reproduced exactly, so they are stored.
 
@@ -85,4 +85,6 @@ To repeat it: `python -m evals.freeze` shows how the frozen files were made, and
 
 ## Changes after sealing
 
-None.
+No sealed file has changed. One step departed from the plan:
+
+- **29 December 2026, stopping point.** Collection stops at five people whose files count under the plan's rules. The plan says to set this before the first file arrives. I set it after the first one. That file had been opened and checked for completeness, but its answers had not been scored or compared with anything. If fewer than five people take part, the report will say so.

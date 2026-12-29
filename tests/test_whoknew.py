@@ -24,6 +24,13 @@ def test_the_challenger_chain(alike):
     assert all("how bad it could get" in s.lost for s in life.steps[:-1])
 
 
+def test_the_other_real_cases(alike):
+    (hazard,) = trace(parse((ROOT / "examples/columbia.md").read_text(encoding="utf-8")), alike)
+    assert [s.verdict for s in hazard.steps] == [SOFTENED, SILENT]
+    test, sensor = trace(parse((ROOT / "examples/737-max.md").read_text(encoding="utf-8")), alike)
+    assert (test.steps[0].verdict, sensor.steps[0].verdict) == (SILENT, SOFTENED)
+
+
 def test_a_warning_that_survives_is_left_alone(alike):
     said = "Do not ship the release: it leaks session tokens."
     (w,) = trace([Layer("Engineer", said), Layer("Manager", said), Layer("CEO", said)], alike)

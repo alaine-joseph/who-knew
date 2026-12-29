@@ -11,6 +11,7 @@
 body{margin:0;background:var(--night);color:var(--text);font:18px/1.6 Georgia,"Times New Roman",serif}
 main{max-width:860px;margin:0 auto;padding:0 20px 90px}
 h1{font-size:clamp(2.7rem,9vw,5.4rem);line-height:1;margin:0 0 .3em;letter-spacing:-.02em;font-weight:400}
+section>h3{font-size:1.35rem;margin:1.6em 0 .4em}
 h2{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;font-weight:400;margin:0 0 .5em}
 header{padding:15vh 0 9vh}
 p{margin:0 0 1em;max-width:38em}
@@ -68,6 +69,20 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:26px;font:15
 </div>
 </section>
 
+<section class="try" id="more">
+<h2>It happened again</h2>
+<p>Two more real cases, read by the same program. The words on paper are exact quotes from official reports.</p>
+<h3>Columbia, January 2003</h3>
+<p>Foam hit the shuttle’s wing at launch. While the crew was still in orbit, engineers asked for photographs of the damage. The request was dropped, and seven people died during the return.</p>
+<div class="tower" id="columbia"></div>
+<p>Read this one fairly. Two days after the briefing, the same engineer accepted an analysis that found no danger. He also wrote that the managers had been left with the impression that the work was finished when it wasn’t. The official minutes of that meeting didn’t mention the debris at all.</p>
+<p>The program has a blind spot here too. It didn’t recognise “Can we petition (beg) for outside agency assistance?” as a warning.</p>
+<h3>Boeing 737 MAX, 2012 to 2016</h3>
+<p>New flight software, called MCAS, could push the nose of the plane down by itself. Two crashes, in 2018 and 2019, killed 346 people.</p>
+<div class="tower" id="max"></div>
+<p>The report says no specific rule required Boeing to share the test result. It couldn’t determine whether the person who wrote to the FAA knew that the software had been changed.</p>
+</section>
+
 <section class="try" id="try">
 <h2>Try it on your own reports</h2>
 <p>Paste what each level wrote, starting with the person closest to the work. The example is invented.</p>
@@ -85,7 +100,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:26px;font:15
 </main>
 <script src="case.js"></script>
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id),CASE=CASES.challenger;
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const C5='https://www.nasa.gov/history/rogersrep/v1ch5.htm',C6='https://www.nasa.gov/history/rogersrep/v1ch6.htm';
 const life=CASE.find(w=>w.text.includes('loss of human life')),limit=CASE.find(w=>w.text.includes('53'));
@@ -126,6 +141,26 @@ function show(){const d=floor(FLOORS[at++]);$('tower').append(d);
  return d}
 $('start').onclick=()=>{$('story').hidden=false;if(!at)show();$('storyhead').focus({preventScroll:true});$('story').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('down').onclick=()=>{const d=show();d.focus({preventScroll:true});d.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+
+const CAIB='https://www.nasa.gov/wp-content/uploads/static/history/columbia/reports/CAIBreportv1.pdf',HOUSE='https://democrats-transportation.house.gov/imo/media/doc/2020.09.15%20FINAL%20737%20MAX%20Report%20for%20Public%20Release.pdf';
+const [hazard]=CASES.columbia,[test,sensor]=CASES['737-max'];
+for(const [id,floors] of [['columbia',[
+ {who:'The chair of the mission management team',role:'She decides what the mission does about it.',glow:0,
+  paper:['“…he doesn’t believe that there is any burn-through so no safety of flight kind of issue, it’s more of a turnaround issue similar to what we’ve had on other flights.”'],mark:'no safety of flight',
+  src:['Meeting on 24 January 2003, page 162',CAIB],verdicts:[['The grave hazards',hazard.steps[1]]]},
+ {who:'The engineering manager',role:'He briefs the team on the engineers’ analysis.',glow:.35,
+  paper:['“…obviously, a potential for significant tile damage here, but thermal analysis does not indicate that there is potential for a burn-through.”','“…obviously there is a lot of uncertainty in all this…”'],mark:'a lot of uncertainty',
+  src:['The same meeting, page 161',CAIB],verdicts:[['The grave hazards',hazard.steps[0]]]},
+ {who:'The engineer',role:'Rodney Rocha, structural engineering. He sent the first message. He wrote the second and never sent it.',glow:1,
+  paper:['“Can we petition (beg) for outside agency assistance?”','“…severe enough damage […] could present potentially grave hazards.”'],mark:'potentially grave hazards',
+  src:['Emails of 21 and 22 January 2003, pages 152 and 157',CAIB]}]],
+ ['max',[
+ {who:'What the FAA official was told',role:'In an email asking to take MCAS out of the pilots’ manual. The request was granted.',glow:0,
+  paper:['MCAS is “completely transparent to the flight crew and only operates WAY outside of the normal operating envelope.”'],mark:'completely transparent',
+  src:['Email of 30 March 2016, page 119',HOUSE],verdicts:[['The catastrophic test',test.steps[0]],['The single sensor',sensor.steps[0]]]},
+ {who:'Inside Boeing',role:'A test record, and an engineer’s email.',glow:1,
+  paper:['“A slow reaction time scenario (> 10 seconds) found the failure to be catastrophic…”','“Are we vulnerable to single AOA sensor failures with the MCAS implementation or is there some checking that occurs?”'],mark:'catastrophic',
+  src:['Written down in July 2015 and December 2015, page 100',HOUSE]}]]])for(const f of floors){const d=floor(f);d.classList.remove('new');$(id).append(d)}
 
 const EXAMPLE=[['Priya, database engineer','The billing migration must not run on Friday. In the last rehearsal it corrupted 2,140 customer invoices and we have no rollback script.'],
  ['Tom, engineering manager','The billing migration rehearsal found some invoice issues. The team is working on a rollback script.'],

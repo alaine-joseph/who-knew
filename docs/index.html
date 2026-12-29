@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who Knew?</title>
+<meta name="description" content="Somebody usually knew. Follow a warning up the chain of command and see the layer where it died.">
+<style>
+:root{--night:#0f141d;--floor:#171e2a;--line:#2b3546;--text:#e8e6df;--dim:#9ba6b8;--paper:#ece7da;--ink:#1d1b17;--amber:#ffb52e;--red:#ff6b61;--glow:0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font:18px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 90px}
+h1{font-size:clamp(2.7rem,9vw,5.4rem);line-height:1;margin:0 0 .3em;letter-spacing:-.02em;font-weight:400}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;font-weight:400;margin:0 0 .5em}
+header{padding:15vh 0 9vh}
+p{margin:0 0 1em;max-width:38em}
+a{color:var(--amber)}
+.dim{color:var(--dim)}
+button{font:600 16px/1 system-ui,sans-serif;padding:15px 22px;border:0;border-radius:4px;background:var(--amber);color:#1b1300;cursor:pointer}
+button.quiet{background:none;color:var(--text);box-shadow:inset 0 0 0 1px #56627a}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #8fc7ff;outline-offset:3px}
+.tower{border:1px solid var(--line);border-bottom-width:6px;margin:0 0 30px}
+.floor{padding:28px clamp(18px,4vw,36px);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgb(255 181 46/calc(var(--glow)*.2)),transparent 75%),var(--floor)}
+.floor:last-child{border-bottom:0}
+.floor h3{font-size:1.25rem;margin:0;font-weight:600}
+.floor .role{font:15px/1.4 system-ui,sans-serif;color:var(--dim);margin:2px 0 18px}
+.paper{background:var(--paper);color:var(--ink);font:16px/1.55 "Courier New",Courier,monospace;padding:18px 20px;margin:0 0 16px;max-width:43em}
+.paper p{margin:0 0 .7em}.paper p:last-child{margin:0}
+.paper mark{background:#ffd98a;color:inherit;padding:0 2px}
+.src{font:14px/1.45 system-ui,sans-serif;color:var(--dim);margin:0 0 14px}
+.verdict{font:16px/1.5 system-ui,sans-serif;margin:8px 0 0;padding:0 0 0 14px;border-left:3px solid var(--c,var(--dim));max-width:42em}
+.verdict b{color:var(--c)}
+.INTACT{--c:#7ddc9a}.SOFTENED{--c:var(--amber)}.REVERSED{--c:var(--red)}.SILENT{--c:#a9b4c6}
+.end{padding:6px 0 60px}
+blockquote{margin:0 0 1em;font-size:1.3rem;line-height:1.5;border-left:3px solid var(--amber);padding-left:20px}
+section.try{border-top:1px solid var(--line);padding-top:56px}
+.layer{margin:0 0 18px}
+.layer input,.layer textarea{width:100%;font:16px/1.5 system-ui,sans-serif;background:var(--floor);color:var(--text);border:1px solid #46536a;border-radius:4px;padding:10px 12px}
+.layer input{margin-bottom:6px;font-weight:600}
+.layer textarea{min-height:92px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
+.card{background:var(--floor);border:1px solid var(--line);padding:20px 22px;margin:0 0 16px}
+.card q{font-size:1.12rem}
+.ask{font:16px/1.5 system-ui,sans-serif;margin:16px 0 0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:26px;font:15px/1.6 system-ui,sans-serif;color:var(--dim)}
+@media (prefers-reduced-motion:no-preference){.floor.new{animation:in .5s ease-out}@keyframes in{from{opacity:0;transform:translateY(-14px)}}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Somebody knew.</h1>
+<p>When something goes badly wrong, there is often a person who saw it coming and said so. The warning went up one level, then another, and somewhere on the way it got smaller, or stopped.</p>
+<p>This page follows one real warning, using the documents in the official record. You start where the decision was made.</p>
+<button id="start">Take the top chair</button>
+</header>
+
+<section id="story" hidden aria-live="polite">
+<h2 tabindex="-1" id="storyhead">27 January 1986. The space shuttle Challenger launches in the morning.</h2>
+<div class="tower" id="tower"></div>
+<div id="next"><button id="down">Go down one floor</button></div>
+<div class="end" id="end" hidden>
+<h2>Seven people died the next morning.</h2>
+<blockquote>If the decisionmakers had known all of the facts, it is highly unlikely that they would have decided to launch 51-L on January 28, 1986.</blockquote>
+<p class="src">Report of the Presidential Commission on the Space Shuttle Challenger Accident, <a href="https://www.nasa.gov/history/rogersrep/v1ch5.htm">chapter V</a></p>
+<p>The coloured verdicts are not mine. They come from a program that read those documents and compared each one with the warning below it. It can do the same with yours.</p>
+</div>
+</section>
+
+<section class="try" id="try">
+<h2>Try it on your own reports</h2>
+<p>Paste what each level wrote, starting with the person closest to the work. The example is invented.</p>
+<p class="dim">Everything runs in this tab and nothing you paste is sent anywhere. The first run downloads about 45 MB.</p>
+<div id="layers"></div>
+<div class="row"><button id="run">Find where it died</button><button class="quiet" id="add">Add a level</button></div>
+<p id="status" role="status" class="dim"></p>
+<div id="results"></div>
+</section>
+
+<footer>
+<p>It compares text. It can't tell whether a warning was right, or whether someone dealt with it by phone. Treat a result as a question to ask, never as proof that a person hid something.</p>
+<p><a href="https://github.com/alaine-joseph/who-knew">Code, test results and known failures</a>. Built by <a href="https://github.com/alaine-joseph">Alaine Joseph</a>.</p>
+</footer>
+</main>
+<script src="case.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const C5='https://www.nasa.gov/history/rogersrep/v1ch5.htm',C6='https://www.nasa.gov/history/rogersrep/v1ch6.htm';
+const life=CASE.find(w=>w.text.includes('loss of human life')),limit=CASE.find(w=>w.text.includes('53'));
+const step=(w,part)=>w.steps.find(s=>s.who.includes(part));
+const FLOORS=[
+ {who:'You',role:'NASA Associate Administrator for Space Flight. The final decision is yours.',glow:0,
+  paper:['Were you told that the engineers objected to the launch?','“I did not.”'],
+  src:['Jesse Moore, who held this post. The first line paraphrases the question he was asked.',C5]},
+ {who:'The program manager',role:'One level below you. He reports to you.',glow:0,
+  paper:['“I informed Mr. Aldrich that the weather in the recovery area could preclude immediate recovery of the SRBs…”','“I did not discuss with Mr. Aldrich the conversations that we had just completed with Morton Thiokol.”'],mark:'I did not discuss',
+  src:['Lawrence Mulloy, booster project manager, testifying about his call at about 11:30 that night',C5],
+  verdicts:[['The temperature limit',step(limit,'program manager')],['The risk to life',step(life,'program manager')]]},
+ {who:'The contractor’s management',role:'Morton Thiokol built the boosters. This is the fax its vice president signed that night.',glow:.35,
+  paper:['TEMPERATURE DATA NOT CONCLUSIVE ON PREDICTING PRIMARY O-RING BLOW-BY','IF THE PRIMARY SEAL DOES NOT SEAT, THE SECONDARY SEAL WILL SEAT','MTI RECOMMENDS STS-51L LAUNCH PROCEED ON 28 JANUARY 1986'],mark:'RECOMMENDS',
+  src:['Excerpt. The program read the whole fax.',C5],
+  verdicts:[['The temperature limit',step(limit,'fax')],['The risk to life',step(life,'fax')]]},
+ {who:'The engineers’ charts',role:'Shown to NASA by telephone conference a few hours earlier.',glow:.75,
+  paper:['O-RING TEMP MUST BE ≥ 53 °F AT LAUNCH'],mark:'MUST BE ≥ 53 °F',
+  src:['Thiokol’s first recommendation. The O-rings were expected to be about 20° colder than on the flight behind that number.',C5],
+  verdicts:[['The risk to life',step(life,'charts')]]},
+ {who:'The engineer',role:'Roger Boisjoly, writing to his vice president six months earlier.',glow:1,
+  paper:['“…it is a jump ball whether as to the success or failure of the joint…”','“The result would be a catastrophe of the highest order-loss of human life.”'],mark:'loss of human life',
+  src:['Memo, 31 July 1985',C6]}];
+const SAY={INTACT:()=>'passed on whole',SOFTENED:s=>'softened. Left out: '+s.lost.join(', '),REVERSED:()=>'reversed. The objection became a go-ahead',SILENT:()=>'gone. Nothing here mentions it'};
+let at=0;
+function floor(f){
+ const d=el('article','floor new');d.style.setProperty('--glow',f.glow);d.tabIndex=-1;
+ d.append(el('h3','',f.who),el('p','role',f.role));
+ const p=el('div','paper');
+ for(const line of f.paper){const q=el('p');const i=f.mark?line.indexOf(f.mark):-1;
+  if(i<0)q.textContent=line;else q.append(line.slice(0,i),el('mark','',f.mark),line.slice(i+f.mark.length));p.append(q)}
+ const s=el('p','src',f.src[0]+'. '.replace('. ',/[.]$/.test(f.src[0])?' ':'. '));const a=el('a','','Official report');a.href=f.src[1];s.append(a);
+ d.append(p,s);
+ for(const [name,v] of f.verdicts||[]){const r=el('p','verdict '+v.verdict);r.append(name+': ',el('b','',SAY[v.verdict](v)));d.append(r)}
+ return d}
+function show(){const d=floor(FLOORS[at++]);$('tower').append(d);
+ if(at===FLOORS.length){$('next').hidden=true;$('end').hidden=false}
+ return d}
+$('start').onclick=()=>{$('story').hidden=false;if(!at)show();$('storyhead').focus({preventScroll:true});$('story').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('down').onclick=()=>{const d=show();d.focus({preventScroll:true});d.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+
+const EXAMPLE=[['Priya, database engineer','The billing migration must not run on Friday. In the last rehearsal it corrupted 2,140 customer invoices and we have no rollback script.'],
+ ['Tom, engineering manager','The billing migration rehearsal found some invoice issues. The team is working on a rollback script.'],
+ ['Dana, VP Engineering','Billing migration is on track for Friday. Rehearsal complete.'],
+ ['Board update','Platform modernisation is green across all workstreams.']];
+function layer(who='',text=''){const d=el('div','layer'),i=el('input'),t=el('textarea');const n=$('layers').children.length+1;
+ i.value=who;t.value=text;i.placeholder='Who wrote this';t.placeholder='What they wrote';i.setAttribute('aria-label','Level '+n+': who wrote it');t.setAttribute('aria-label','Level '+n+': what they wrote');d.append(i,t);$('layers').append(d);return i}
+EXAMPLE.forEach(x=>layer(...x));$('add').onclick=()=>layer().focus();
+
+const PY='https://cdn.jsdelivr.net/npm/pyodide@314.0.8/',ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
+const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>no(Error('Could not load '+src));document.head.append(s)});
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error('Could not load '+u);return r};
+let engine;
+async function boot(){
+ await Promise.all([script(PY+'pyodide.js'),script(ORT+'ort.wasm.min.js')]);
+ ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=1;
+ const files=['__init__.py','text.py','trace.py','meaning.py','web.py'];
+ const [py,model,vocab,...src]=await Promise.all([loadPyodide({indexURL:PY}),get('model/model.onnx').then(r=>r.arrayBuffer()),get('model/vocab.txt').then(r=>r.text()),...files.map(f=>get('whoknew/'+f).then(r=>r.text()))]);
+ py.FS.mkdirTree('/app/whoknew');files.forEach((f,i)=>py.FS.writeFile('/app/whoknew/'+f,src[i]));
+ py.runPython('import sys; sys.path.insert(0,"/app")');
+ return {web:py.pyimport('whoknew.web'),session:await ort.InferenceSession.create(model),vocab}}
+async function vector({session},ids){
+ const t=a=>new ort.Tensor('int64',BigInt64Array.from(a,BigInt),[1,a.length]);
+ const feed={input_ids:t(ids),attention_mask:t(ids.map(()=>1)),token_type_ids:t(ids.map(()=>0))};
+ const out=(await session.run(Object.fromEntries(session.inputNames.map(n=>[n,feed[n]]))))[session.outputNames[0]];
+ const w=out.dims.at(-1),n=out.data.length/w,v=Array(w).fill(0);
+ out.data.forEach((x,i)=>v[i%w]+=x/n);const len=Math.hypot(...v);return v.map(x=>x/len)}
+$('run').onclick=async()=>{
+ const layers=[...document.querySelectorAll('.layer')].map((d,i)=>({who:d.querySelector('input').value.trim()||'Level '+(i+1),text:d.querySelector('textarea').value.trim()})).filter(x=>x.text);
+ $('results').replaceChildren();
+ if(layers.length<2){$('status').textContent='Fill in at least two levels.';return}
+ $('run').disabled=true;
+ try{
+  $('status').textContent=engine?'Reading…':'Loading the engine…';
+  engine??=await boot().catch(e=>{throw e});
+  const L=JSON.stringify(layers),ids=JSON.parse(engine.web.plan(L,engine.vocab)),vec={};
+  for(const s in ids)vec[s]=await vector(engine,ids[s]);
+  const found=JSON.parse(engine.web.run(L,JSON.stringify(vec))),top=layers.at(-1).who;
+  const dead=found.filter(w=>w.question).length;
+  $('status').textContent=!found.length?'I found no warnings below the top level.':dead?`${dead} of ${found.length} warnings did not reach “${top}” whole.`:`Every warning reached “${top}” whole.`;
+  for(const w of found){const c=el('div','card');c.append(el('q','',w.text),el('p','src',w.who));
+   for(const s of w.steps){const r=el('p','verdict '+s.verdict);r.append(s.who+': ',el('b','',SAY[s.verdict](s)));c.append(r)}
+   if(w.question){const a=el('p','ask');a.append(el('b','','Ask: '),w.question.slice(w.question.indexOf(`(${w.who}) `)+w.who.length+3));c.append(a)}
+   $('results').append(c)}
+ }catch(e){$('status').textContent=e.message+'. Check your connection and try again.'}
+ $('run').disabled=false};
+</script>
+</body>
+</html>

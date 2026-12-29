@@ -4,7 +4,7 @@
 
 Give it what each level of an organisation wrote about the same work, from the person closest to it up to the top. It follows every warning upward and says what each layer did to it: passed it on, softened it, reversed it, or dropped it. Then it gives the person at the top one question to ask.
 
-**[Take the top chair on the night before Challenger](https://alaine-joseph.github.io/who-knew/)**, using the documents in the official record. Then try it on your own reports. Nothing you paste leaves your browser.
+**[Take the top chair on the night before Challenger](https://alaine-joseph.github.io/who-knew/)**, using the documents in the official record. Then see [Columbia and the Boeing 737 MAX](CASE-STUDIES.md), and try it on your own reports. Nothing you paste leaves your browser.
 
 ```
 "O-ring temp must be ≥ 53 °F at launch"

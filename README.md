@@ -2,7 +2,7 @@
 
 **Somebody usually knew. This finds the layer where the warning died.**
 
-Give it what each level of an organisation wrote about the same work, from the person closest to it up to the top. It follows every warning upward and says what each layer did to it: passed it on, softened it, reversed it, or dropped it. Then it gives the person at the top one question to ask.
+Give it what each level of an organisation wrote about the same work, or a folder with your Slack export, Jira issues, emails and reports. It follows every warning upward and says what each level did to it: passed it on, softened it, reversed it, or dropped it. It checks whether somebody close to the work really fixed the problem. Then it gives the person at the top one question to ask.
 
 **[Take the top chair on the night before Challenger](https://alaine-joseph.github.io/who-knew/)**, using the documents in the official record. Then see [Columbia and the Boeing 737 MAX](CASE-STUDIES.md), and try it on your own reports. Nothing you paste leaves your browser.
 
@@ -24,32 +24,114 @@ People soften bad news for their boss. Do that four times and "this will fail" a
 git clone https://github.com/alaine-joseph/who-knew && cd who-knew
 pip install -e ".[dev]"
 python -m whoknew examples/challenger.md
+python -m whoknew examples/northwind
 ```
 
-A chain is one text file, bottom layer first, with a `## Name` heading for each layer. The command exits with 1 if a warning didn't reach the top whole. The model is in the repository, so it runs offline.
+The first example is one text file, bottom level first, with a `## Name` heading for each level. The second is a folder. The command exits with 1 if a warning was lost. The model is in the repository, so it runs offline.
+
+## What it measures
+
+Four things, each on its own, so "softened" always comes with a reason:
+
+| | From | To |
+|---|---|---|
+| Severity | 0, nothing wrong | 3, lives or the company |
+| Urgency | 0, no time given | 2, a deadline or now |
+| Certainty | 0, not said | 2, stated as fact |
+| Action | 0, none | 2, stop it or fix it |
+
+| Verdict | Meaning |
+|---|---|
+| `INTACT` | Everything the warning had is still there |
+| `SOFTENED` | Something is gone, **and** the report plays it down |
+| `REVERSED` | The warning said stop, and this report says all is well |
+| `SILENT` | Nothing here mentions it |
+| `UNSURE` | It is said in other words, and the program can't tell whether anything was lost. Read both |
+| `SAID FIXED` | This report says it was fixed, and nobody close to the work recorded that |
+| `RESOLVED` | Somebody close to the work recorded the fix, so silence is fine |
+| `NO REPORT` | This level has written nothing since the warning |
+
+## Use your own Slack, Jira and email
+
+Put these in one folder. Only `levels.txt` is required.
+
+| What | How to get it |
+|---|---|
+| `levels.txt` | One line per level, closest to the work first: `Engineers: Priya Rao, Sam Lee`. Use the names people have in Slack, Jira and email |
+| A folder with the Slack export | Unzip the export. It contains `users.json` and one folder per channel |
+| `jira.json` or `jira.csv` | The answer of Jira's search API (add `expand=changelog` to see who closed an issue), or "Export issues" as CSV |
+| `.eml` or `.mbox` files | Save them from your mail program |
+| Reports as `.md` or `.txt` | Start each with `From: name` and `Date: 2026-05-07`, then an empty line |
+
+```
+LOST: "Partner API exposes customer addresses. We must close the endpoint."
+  04 May 13:40  Engineers        Jira SEC-88                        raised: ...
+  06 May 16:20  Managers         Jira SEC-88                        closed without a fix: Closed as "Won't Do"
+  06 May 17:00  Managers         Email: Weekly engineering summary  said to be fixed: The partner API customer address issue has been resolved.
+  ASK: The ticket was closed without a fix (Jira SEC-88, Tom Becker). A later report from Managers says it was fixed. Who accepted the risk?
+```
+
+A report is never blamed for a warning that came after it. A fix counts only if someone as close to the work as the person who raised it wrote it down. If the problem is raised again, it is open again. The readers were tested on small files that I made in these formats, not on a real company's data.
+
+## Test an AI model
+
+Reports are now often written by AI. This lets any model summarise a report three times in a row, like three managers would, and follows each warning:
+
+```bash
+python -m whoknew.relay examples/relay.txt --ai "your-ai-command" --levels 3
+```
+
+The command must read a prompt on standard input and print the answer. I haven't published results for current models, because I haven't run any.
 
 ## Does it work?
 
-I wrote every test case myself, as pairs of a warning and the report above it. They are small sets. Run them with `python -m evals.run`.
+### On labels that aren't mine
 
-| Test set | Exact verdict | Damaged warnings caught | Same, by keyword check | False alarms |
-|---|---|---|---|---|
-| Same vocabulary | 36/36 | 27/27 | 19/27 | 0/9 |
-| Same vocabulary, report also mentions an unrelated problem | 36/36 | 27/27 | 0/27 | 0/9 |
-| Reworded (used during development) | 7/16 | 8/8 | 8/8 | 2/8 |
-| Reworded (fresh) | 19/24 | 16/16 | 16/16 | 3/8 |
-| Reworded (fresh), report also mentions an unrelated problem | 19/24 | 16/16 | 0/16 | 3/8 |
+[FineSurE](https://github.com/DISL-Lab/FineSurE-ACL24) contains 2,500 summaries by 25 AI systems, and for each one, people marked which key facts it kept. I chose the rule on half of the articles. These are the results on the other half, 12,400 judgements:
 
-- **First try on the fresh reworded set** was 19/24 exact, 14/16 caught and 2/8 false alarms. I then fixed an error it exposed, so the current numbers for that set are no longer a clean held-out result.
-- **The keyword check** flags a report that contains no risk word at all. On one-line reports it does as well as my engine at reworded warnings. It stops working as soon as the report mentions any other problem, which real reports do.
-- **The first version matched words only** and scored 0/16 on reworded warnings. That is why there is a language model in it.
+| Was the fact kept? | Dropped facts noticed | Kept facts recognised | Correct |
+|---|---|---|---|
+| Version 0.1's rule | 16% | 98% | 52% |
+| This version | 79% | 75% | 77% |
+| One human labeller | 92% | 91% | 92% |
+
+This tests whether a fact is still in a text (`whoknew/facts.py`, used by the AI test above). It doesn't test the verdicts on hierarchies. For those I know of no public data.
+
+**What those AI systems did:** they kept 47% of the facts about serious harm and 44% of the others. The difference is well within chance (95% interval −7 to +9 points). Bad news got no special care. The systems are from 2017 to 2020 and the texts are news articles, so this says nothing certain about today's models or about company reports.
+
+Run it with `python -m evals.ai_summaries PATH-TO-FineSurE`.
+
+### On my own cases
+
+I wrote 226 pairs of a warning and the report above it. The last 30 were written after the rules were fixed, and scored once:
+
+| 30 clean cases | Version 0.1 | This version |
+|---|---|---|
+| Healthy warnings wrongly accused | 7 of 12 | 2 of 12, and 3 unsure |
+| Damaged warnings called fine | 1 of 18 | 0 of 18, and 1 unsure |
+| Exact verdict | 15 of 30 | 20 of 30 |
+
+Three earlier sets were clean when I first used them, and those results were worse. They are why the rules changed:
+
+| First run on | Exact, 0.1 → new | Wrongly accused, 0.1 → new | Called fine, 0.1 → new |
+|---|---|---|---|
+| Set 3, 40 cases | 24 → 31 | 4 → 4 of 12 | 1 → 0 of 28 |
+| Set 4, 36 cases | 20 → 23 | 5 → 5 of 15 | 0 → 1 of 21 |
+| Set 5, 30 cases | 19 → 18 | 1 → 1 of 12 | 2 → 3 of 18 |
+
+After the clean run I changed one rule, because it called a real Boeing email fine. None of the 30 results changed. Run everything with `python -m evals.run`.
+
+### Help me: label the cases
+
+My labels are one person's opinion. **[Label forty cases without seeing my answers](https://alaine-joseph.github.io/who-knew/label.html)**, which takes about ten minutes. `python -m evals.agreement *.json` then shows how far people agree with each other, with me and with the program. Nobody has done this yet.
 
 ## Where it fails
 
-- **It accuses too easily when a manager rewords a warning.** That is the false alarm column, and the most important weakness.
-- It compares text. A warning handled by phone looks the same as one that was dropped.
+- **It still accuses some managers who only reworded a warning.** That was 2 of 12 in the clean set. It is much better than before, and not good enough to rely on alone.
+- When it isn't sure, it says so, and a person has to read both. In the clean set that was 4 of 30.
+- It sees only what was written. A warning handled by phone looks the same as one that was dropped.
 - It doesn't know whether a warning was right.
-- English only, and it relies on a list of words for how serious something sounds.
+- English only.
 
 So use it to decide what to ask, never to decide who to blame.
 

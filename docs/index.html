@@ -32,7 +32,19 @@ button:disabled{opacity:.55;cursor:wait}
 .src{font:14px/1.45 system-ui,sans-serif;color:var(--dim);margin:0 0 14px}
 .verdict{font:16px/1.5 system-ui,sans-serif;margin:8px 0 0;padding:0 0 0 14px;border-left:3px solid var(--c,var(--dim));max-width:42em}
 .verdict b{color:var(--c)}
-.INTACT{--c:#7ddc9a}.SOFTENED{--c:var(--amber)}.REVERSED{--c:var(--red)}.SILENT{--c:#a9b4c6}
+.INTACT{--c:#7ddc9a}.SOFTENED{--c:var(--amber)}.REVERSED{--c:var(--red)}.SILENT{--c:#a9b4c6}.UNSURE,.SAID{--c:#8fc7ff}.RESOLVED{--c:#7ddc9a}.NO{--c:#a9b4c6}
+.trail{background:var(--floor);border:1px solid var(--line);border-top:4px solid var(--c);padding:24px clamp(18px,4vw,30px);margin:0 0 24px}
+.trail h3{font-size:1.25rem;line-height:1.35;margin:0 0 4px;font-weight:600}
+.fate{font:600 16px/1.4 system-ui,sans-serif;color:var(--c);margin:0 0 16px}
+.seen{list-style:none;margin:0 0 18px;padding:0;font:16px/1.5 system-ui,sans-serif}
+.seen li{display:grid;grid-template-columns:8.5em 1fr;gap:2px 18px;padding:10px 0;border-top:1px solid var(--line)}
+.seen .at{color:var(--dim)}.seen .from{color:var(--dim);font-size:15px}
+.seen b{color:var(--c)}
+.shift{font:15px/1.5 system-ui,sans-serif;color:var(--dim);margin:2px 0 0 17px}
+table{border-collapse:collapse;font:16px/1.45 system-ui,sans-serif;margin:0 0 20px;width:100%;max-width:42em}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.seen li{grid-template-columns:1fr}}
 .end{padding:6px 0 60px}
 blockquote{margin:0 0 1em;font-size:1.3rem;line-height:1.5;border-left:3px solid var(--amber);padding-left:20px}
 section.try{border-top:1px solid var(--line);padding-top:56px}
@@ -83,10 +95,31 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:26px;font:15
 <p>The report says no specific rule required Boeing to share the test result. It couldn’t determine whether the person who wrote to the FAA knew that the software had been changed.</p>
 </section>
 
+<section class="try" id="scattered">
+<h2>In a real company, the warning is scattered</h2>
+<p>It starts in a chat, becomes a ticket, turns into one line of an email, and ends as a green dot. This invented company has three warnings in Slack, Jira, two emails and a board update. All three are missing from the board update. Only two of them should worry you.</p>
+<div id="trails"></div>
+<p>The third one is why silence alone proves nothing. A fix counts when someone as close to the work as the person who raised it wrote it down. If only a manager says “resolved”, the program asks who checked.</p>
+<p class="dim">This part runs on your computer, on a Slack export, Jira issues and saved emails. <a href="https://github.com/alaine-joseph/who-knew#use-your-own-slack-jira-and-email">How to use it</a></p>
+</section>
+
+<section class="try" id="ai">
+<h2>Do AI summaries pass on the bad news?</h2>
+<p>More and more reports are written by AI. Researchers asked people to check 25 AI systems, fact by fact. I looked at what those people found.</p>
+<table>
+<tr><th>What the summaries kept</th><th class="n">Share</th></tr>
+<tr><td>Facts about serious harm</td><td class="n">47%</td></tr>
+<tr><td>All other facts</td><td class="n">44%</td></tr>
+</table>
+<p>So a death or a fire was about as likely to be left out as anything else. The difference is too small to mean anything. These were short news summaries by systems from 2017 to 2020, so today’s models may do better. You can <a href="https://github.com/alaine-joseph/who-knew#test-an-ai-model">test one yourself</a>.</p>
+<p class="src">12,400 judgements on 48 articles. Data: REALSumm, with labels from <a href="https://github.com/DISL-Lab/FineSurE-ACL24">FineSurE</a> (Song et al., 2024)</p>
+</section>
+
 <section class="try" id="try">
 <h2>Try it on your own reports</h2>
 <p>Paste what each level wrote, starting with the person closest to the work. The example is invented.</p>
 <p class="dim">Everything runs in this tab and nothing you paste is sent anywhere. The first run downloads about 45 MB.</p>
+<p class="dim">The small numbers in the result show what faded: severity from 0 to 3, and urgency, certainty and call to act from 0 to 2.</p>
 <div id="layers"></div>
 <div class="row"><button id="run">Find where it died</button><button class="quiet" id="add">Add a level</button></div>
 <p id="status" role="status" class="dim"></p>
@@ -96,6 +129,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:26px;font:15
 <footer>
 <p>It compares text. It can't tell whether a warning was right, or whether someone dealt with it by phone. Treat a result as a question to ask, never as proof that a person hid something.</p>
 <p><a href="https://github.com/alaine-joseph/who-knew">Code, test results and known failures</a>. Built by <a href="https://github.com/alaine-joseph">Alaine Joseph</a>.</p>
+<p>I wrote most of the test cases myself, which is a weakness. <a href="label.html">Label forty of them without seeing my answers</a>. It takes about ten minutes.</p>
 </footer>
 </main>
 <script src="case.js"></script>
@@ -124,7 +158,10 @@ const FLOORS=[
  {who:'The engineer',role:'Roger Boisjoly, writing to his vice president six months earlier.',glow:1,
   paper:['“…it is a jump ball whether as to the success or failure of the joint…”','“The result would be a catastrophe of the highest order-loss of human life.”'],mark:'loss of human life',
   src:['Memo, 31 July 1985',C6]}];
-const SAY={INTACT:()=>'passed on whole',SOFTENED:s=>'softened. Left out: '+s.lost.join(', '),REVERSED:()=>'reversed. The objection became a go-ahead',SILENT:()=>'gone. Nothing here mentions it'};
+const LABEL={severity:'severity',urgency:'urgency',certainty:'certainty',action:'call to act'};
+const shift=(was,now)=>Object.keys(LABEL).filter(k=>now[k]<was[k]).map(k=>`${LABEL[k]} ${was[k]} → ${now[k]}`).join(', ');
+const SAY={UNSURE:s=>'said in other words. I can’t tell, so read both and check: '+s.lost.join(', '),'SAID FIXED':()=>'says it was fixed. No record from anyone close to the work',RESOLVED:()=>'fixed first, so there was nothing left to report','NO REPORT':()=>'has written nothing since',
+ INTACT:()=>'passed on whole',SOFTENED:s=>'softened. Left out: '+s.lost.join(', '),REVERSED:()=>'reversed. The objection became a go-ahead',SILENT:()=>'gone. Nothing here mentions it'};
 let at=0;
 function floor(f){
  const d=el('article','floor new');d.style.setProperty('--glow',f.glow);d.tabIndex=-1;
@@ -162,6 +199,18 @@ for(const [id,floors] of [['columbia',[
   paper:['“A slow reaction time scenario (> 10 seconds) found the failure to be catastrophic…”','“Are we vulnerable to single AOA sensor failures with the MCAS implementation or is there some checking that occurs?”'],mark:'catastrophic',
   src:['Written down in July 2015 and December 2015, page 100',HOUSE]}]]])for(const f of floors){const d=floor(f);d.classList.remove('new');$(id).append(d)}
 
+const FATE={LOST:['SOFTENED','Lost on the way up'],FIXED:['RESOLVED','Fixed, so the silence is fine'],'REACHED THE TOP':['INTACT','Reached the top'],'NOT REPORTED YET':['SILENT','Nobody above has written since']};
+for(const x of TRAILS){
+ const closed=x.seen.some(s=>s.kind==='closed without a fix'),[cls,fate]=closed?['REVERSED','Closed without a fix, then reported as fixed']:FATE[x.outcome];
+ const d=el('article','trail '+cls);d.append(el('h3','','“'+x.text+'”'),el('p','fate',fate));
+ const ul=el('ol','seen');
+ for(const s of x.seen){const li=el('li'),box=el('div');li.append(el('span','at',s.when),box);
+  box.append(el('div','from',`${s.who}, ${s.source}`));const t=el('div');if(/fix/.test(s.kind))t.append(el('b','',s.kind[0].toUpperCase()+s.kind.slice(1)+'. '));t.append(s.text);box.append(t);ul.append(li)}
+ d.append(ul);
+ if(x.question)for(const s of x.steps){const v=el('p','verdict '+s.verdict.split(' ')[0]);v.append(s.who+': ',el('b','',SAY[s.verdict](s)));d.append(v)}
+ if(x.question){const a=el('p','ask');a.append(el('b','','Ask: '),x.question);d.append(a)}
+ $('trails').append(d)}
+
 const EXAMPLE=[['Priya, database engineer','The billing migration must not run on Friday. In the last rehearsal it corrupted 2,140 customer invoices and we have no rollback script.'],
  ['Tom, engineering manager','The billing migration rehearsal found some invoice issues. The team is working on a rollback script.'],
  ['Dana, VP Engineering','Billing migration is on track for Friday. Rehearsal complete.'],
@@ -177,7 +226,7 @@ let engine;
 async function boot(){
  await Promise.all([script(PY+'pyodide.js'),script(ORT+'ort.wasm.min.js')]);
  ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=1;
- const files=['__init__.py','text.py','trace.py','meaning.py','web.py'];
+ const files=['__init__.py','text.py','measure.py','trace.py','meaning.py','web.py'];
  const [py,model,vocab,...src]=await Promise.all([loadPyodide({indexURL:PY}),get('model/model.onnx').then(r=>r.arrayBuffer()),get('model/vocab.txt').then(r=>r.text()),...files.map(f=>get('whoknew/'+f).then(r=>r.text()))]);
  py.FS.mkdirTree('/app/whoknew');files.forEach((f,i)=>py.FS.writeFile('/app/whoknew/'+f,src[i]));
  py.runPython('import sys; sys.path.insert(0,"/app")');
@@ -202,7 +251,8 @@ $('run').onclick=async()=>{
   const dead=found.filter(w=>w.question).length;
   $('status').textContent=!found.length?'I found no warnings below the top level.':dead?`${dead} of ${found.length} warnings did not reach “${top}” whole.`:`Every warning reached “${top}” whole.`;
   for(const w of found){const c=el('div','card');c.append(el('q','',w.text),el('p','src',w.who));
-   for(const s of w.steps){const r=el('p','verdict '+s.verdict);r.append(s.who+': ',el('b','',SAY[s.verdict](s)));c.append(r)}
+   for(const s of w.steps){const r=el('p','verdict '+s.verdict.split(' ')[0]);r.append(s.who+': ',el('b','',SAY[s.verdict](s)));c.append(r);
+    const m=/SOFTENED|REVERSED|UNSURE/.test(s.verdict)&&shift(w.measured,s.measured);if(m)c.append(el('p','shift',m))}
    if(w.question){const a=el('p','ask');a.append(el('b','','Ask: '),w.question.slice(w.question.indexOf(`(${w.who}) `)+w.who.length+3));c.append(a)}
    $('results').append(c)}
  }catch(e){$('status').textContent=e.message+'. Check your connection and try again.'}

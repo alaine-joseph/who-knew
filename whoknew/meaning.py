@@ -51,7 +51,7 @@ def load():
     names = [i.name for i in session.get_inputs()]
     tokenizer = WordPiece((MODEL_DIR / "vocab.txt").read_text(encoding="utf-8"))
 
-    @lru_cache(maxsize=4096)
+    @lru_cache(maxsize=65536)
     def vector(text: str):
         ids = tokenizer.encode(text)
         feed = {"input_ids": ids, "attention_mask": [1] * len(ids), "token_type_ids": [0] * len(ids)}

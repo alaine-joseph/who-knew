@@ -15,6 +15,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from evals.agreement import alpha
 from whoknew import meaning
 from whoknew.facts import kept
 from whoknew.text import level
@@ -59,6 +60,7 @@ def main():
     alike = meaning.load()
     truth = [2 * sum(v) > len(v) for *_, v in rows]
     print(f"{len(rows)} judgements, {len({r[0] for r in rows})} articles, {len({r[1] for r in rows})} AI systems\n")
+    print(f"The labellers agree with each other: Krippendorff's alpha {alpha([list(map(str, map(int, v))) for *_, v in rows]):.2f}\n")
     print("Was the fact kept? Compared with the majority of the labellers:")
     print("  one labeller       ", rate((v[i], 2 * sum(rest) > len(rest)) for *_, v in rows for i in range(len(v))
                                          if 2 * sum(rest := v[:i] + v[i + 1:]) != len(rest)))

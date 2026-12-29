@@ -30,10 +30,23 @@ def compare_two(a: dict[str, str], b: dict[str, str]) -> tuple[int, int, float] 
     return sum(p == q for p, q in zip(x, y)), len(both), kappa(x, y)
 
 
+def alpha(items: list[list[str]]) -> float:
+    """Krippendorff's alpha for categories: agreement of any number of people beyond chance. People may skip items. 1 is perfect, 0 is chance."""
+    items = [Counter(v) for v in items if len(v) > 1]
+    total = sum(items, Counter())
+    n = sum(total.values())
+    differ = sum((sum(c.values()) ** 2 - sum(k * k for k in c.values())) / (sum(c.values()) - 1) for c in items) / n if n else 0.0
+    chance = (n * n - sum(k * k for k in total.values())) / (n * (n - 1)) if n > 1 else 0.0
+    return 1.0 if chance == 0 else 1 - differ / chance
+
+
 def main(files: list[str]) -> None:
     people = {Path(f).stem: json.loads(Path(f).read_text(encoding="utf-8"))["labels"] for f in files}
     cases, alike = to_label(), meaning.load()
     ids = [str(i) for i in range(len(cases))]
+    if len(people) > 1:
+        votes = [[p[i] for p in people.values() if p.get(i) in VERDICTS] for i in ids]
+        print(f"{len(people)} people, without me and the program: Krippendorff's alpha {alpha(votes):.2f}\n")
     people["(author)"] = {i: c[2] for i, c in zip(ids, cases)}
     people["(program)"] = {i: compare(c[0], c[1], alike=alike).verdict for i, c in zip(ids, cases)}
     for a, b in combinations(people, 2):

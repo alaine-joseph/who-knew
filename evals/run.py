@@ -22,6 +22,7 @@ def score(cases, alike, show=False) -> Counter:
     for warning, report, want in cases:
         got = compare(warning, report, alike=alike).verdict
         n["exact"] += got == want
+        n["exact unsure"] += got == want == UNSURE
         kind = "healthy" if want == INTACT else "damaged"
         n[kind] += 1
         n[f"{kind} {'unsure' if got == UNSURE else 'passed' if got == INTACT else 'flagged'}"] += 1
@@ -43,6 +44,7 @@ def main():
         for label, c in (("alone", n), ("busy report", b)):
             print(f"  {label:<12} exact {c['exact']}/{len(cases)} | healthy: {c['healthy flagged']}/{c['healthy']} wrongly accused, {c['healthy unsure']} unsure"
                   f" | damaged: {c['damaged passed']}/{c['damaged']} called fine, {c['damaged unsure']} unsure"
+                  f" | without the unsure ones: {c['exact'] - c['exact unsure']}/{len(cases) - c['healthy unsure'] - c['damaged unsure']} exact"
                   f" | keyword check: {c['healthy keyword']} accused, {c['damaged'] - c['damaged keyword']} called fine")
         print()
 

@@ -69,7 +69,7 @@ On my last 30 pairs, by my own labels: 20 of 30 right when "unsure" counts as wr
 | Checksums | `evaluation/v1/SEAL.json` | A test compares them on every change |
 | Labelling page | [`docs/label.html`](docs/label.html) | Ready |
 | Scoring | `evals/evaluate.py` | Tested with invented answers |
-| Answers from people | `evaluation/responses/` | **Being collected, not scored.** Stops at five people |
+| Answers from people | `evaluation/responses/` | **Being collected, not scored.** Closes on 20 January 2027 |
 
 To repeat it: `python -m evals.freeze` shows how the frozen files were made, and `python -m evals.evaluate evaluation/responses/*.json` scores them. The language models' answers can't be reproduced exactly, so they are stored.
 
@@ -87,4 +87,5 @@ To repeat it: `python -m evals.freeze` shows how the frozen files were made, and
 
 No sealed file has changed. One step departed from the plan:
 
-- **29 December 2026, stopping point.** Collection stops at five people whose files count under the plan's rules. The plan says to set this before the first file arrives. I set it after the first one. That file had been opened and checked for completeness, but its answers had not been scored or compared with anything. If fewer than five people take part, the report will say so.
+- **Closing date.** Collection closes on 20 January 2027. Every file that arrives by then and counts under the plan's rules is used, however many there are. The aim is at least five people. If fewer take part, the report will say so. Because of the holidays the date may move once, to 25 January at the latest, and only before anything is scored.
+- **Why this is a departure.** The plan says to set the end before the first file arrives. On 29 December 2026, after the first one, I chose to stop at five people. On 31 December I replaced that with the date, to let more people take part. The first file had been opened and checked for completeness by then, but no answers had been scored or compared with anything.

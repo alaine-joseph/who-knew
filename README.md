@@ -85,7 +85,7 @@ The command must read a prompt on standard input and print the answer. I tried s
 
 ## Does it work?
 
-**Not settled.** It recognises whether a fact is still in a text better than counting words does. Whether its verdicts on warnings are right, and whether it beats simpler methods or a language model, is an open question. An independent evaluation is [planned and sealed](evaluation/v1/PLAN.md), and answers are being collected until five people have taken part. Nothing has been scored yet. [METHODOLOGY.md](METHODOLOGY.md) says which data is which.
+**Not settled.** It recognises whether a fact is still in a text better than counting words does. Whether its verdicts on warnings are right, and whether it beats simpler methods or a language model, is an open question. An independent evaluation is [planned and sealed](evaluation/v1/PLAN.md), and answers are being collected until 20 January 2027. Nothing has been scored yet. [METHODOLOGY.md](METHODOLOGY.md) says which data is which.
 
 ### On labels that aren't mine
 

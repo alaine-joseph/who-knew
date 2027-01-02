@@ -12,7 +12,7 @@ Read in December 2026. I read the papers below in full text, except where a row 
 | Objective | Does information distort when a model processes its own output again and again? | Find omissions cheaply, without a large model | Say what each report in a chain did to one warning |
 | Method | Up to 100 rounds of translating there and back, or rephrasing. No summarising | Word embeddings and anomaly detection on the report and its summary | Rules for severity, urgency, certainty and action, with a small sentence model |
 | Data | 150 documents from each of three sets: book summaries, scripts, news | 1,348 synthetic French medical reports with summaries. Omissions made by removing about half of the sentences | 226 invented pairs, three historical chains, two public datasets of labelled summaries |
-| Judged by | Similarity measures, and FActScore with an AI as judge | Labels known from how the data was made. Two surgeons checked a part (κ = 0.82) | My labels so far. Independent labels are planned |
+| Judged by | Similarity measures, and FActScore with an AI as judge | Labels known from how the data was made. Two surgeons checked a part (κ = 0.82) | Ten independent people on 40 pairs (α 0.47, or 0.55 for the primary five). My labels on the rest |
 | Finding | Distortion builds up. A low temperature and a tighter prompt reduce it | F1 0.91, against 0.85 for the best GPT-based method tested | See [METHODOLOGY.md](METHODOLOGY.md) |
 | Limits | Models with 7 to 9 billion parameters, general texts, one overall score. It doesn't ask whether *critical* facts fare differently | Large artificial omissions in one field and language. Present or missing, no milder forms | Small, invented, one author, English, and no proof yet that it beats simpler methods |
 
@@ -50,3 +50,5 @@ Each is a gap in what I found, not a proof that nobody has done it.
 ## What would show that the method contributes something
 
 It has to beat the simple methods, the entailment model and a language model with the same instructions, on labels from independent people. [The plan](evaluation/v1/PLAN.md) sets that bar in advance. If a language model does better, then the honest contribution is the task, the data and the comparison, not the rules.
+
+**That is what happened.** In [the evaluation](REPORT.md) the rules beat none of the seven other methods by the plan's standard, and language models did much better.

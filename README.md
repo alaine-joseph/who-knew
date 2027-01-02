@@ -85,7 +85,20 @@ The command must read a prompt on standard input and print the answer. I tried s
 
 ## Does it work?
 
-**Not settled.** It recognises whether a fact is still in a text better than counting words does. Whether its verdicts on warnings are right, and whether it beats simpler methods or a language model, is an open question. An independent evaluation is [planned and sealed](evaluation/v1/PLAN.md), and ten people have answered. Nothing has been scored yet. [METHODOLOGY.md](METHODOLOGY.md) says which data is which.
+**Not as well as a language model.** In January 2027 ten people labelled forty sealed cases. Five of them, drawn by a fixed rule, decide the main result. On the 38 cases where they had a majority:
+
+| | Same verdict as people | On the 14 cases never used in development |
+|---|---|---|
+| This version | 20 of 38 (53%) | 9 |
+| Version 0.1 | 20 of 38 (53%) | 8 |
+| Claude Haiku, Sonnet, Opus with the same guide | 32, 36 and 36 of 38 (84%, 95%, 95%) | 12, 13, 13 |
+
+- **My latest changes didn't help** (0 points, 95% interval −17 to +17, p = 1.00).
+- **It doesn't add measurable value** by the rule I had set beforehand. An entailment model and a sentence-vector threshold also separated healthy from damaged warnings better.
+- It called none of the 19 damaged warnings fine. But it recognised only 7 of the 19 healthy ones, accused 5 and was unsure about 7. Overall it was unsure on 9 of 38.
+- People agreed only moderately (α 0.55), so none of this is firm. All ten people together give the same conclusions.
+
+**[Read the report](REPORT.md)**, with every method, interval and limitation, or [the one-page summary](SUMMARY.md). If you need the best verdict on a single pair of texts today, ask a language model with [the guide](evaluation/v1/GUIDE.md).
 
 ### On labels that aren't mine
 
@@ -105,7 +118,9 @@ This tests whether a fact is still in a text (`whoknew/facts.py`, used by the AI
 
 On UniSumEval it was 40% and 43%, which is also within chance. Run them with `python -m evals.ai_summaries PATH` and `python -m evals.unseen PATH`.
 
-### On my own cases
+### On my own cases, with my own labels
+
+These looked better than the independent evaluation did. Trust that one.
 
 I wrote 226 pairs of a warning and the report above it. The last 30 were written after the rules were fixed, and scored once:
 
@@ -127,14 +142,10 @@ After the clean run I changed one rule, because it called a real Boeing email fi
 
 "Unsure" doesn't just hide the hard cases. On the 26 of 30 that this version answered, it was right on 20, and version 0.1 on 13.
 
-### Help me: label the cases
-
-My labels are one person's opinion. **[Label forty cases](https://alaine-joseph.github.io/who-knew/label.html)** without seeing anybody's answers. It takes 10 to 15 minutes and asks for no personal details. If you have read this far, please say on the page that you have seen the project. `python -m evals.evaluate` then compares the people with each other, with both versions of this program, and with seven other methods, language models included. I had already used 26 of the forty while developing the rules, so the report shows those apart.
-
 ## Where it fails
 
-- **It still accuses some managers who only reworded a warning.** That was 2 of 12 in the clean set. It is much better than before, and not good enough to rely on alone.
-- When it isn't sure, it says so, and a person has to read both. In the clean set that was 4 of 30.
+- **It accuses managers who only reworded a warning:** 5 of 19 in the independent evaluation. That isn't good enough to rely on alone.
+- When it isn't sure, it says so, and a person has to read both. That was 9 of 38.
 - It sees only what was written. A warning handled by phone looks the same as one that was dropped.
 - It doesn't know whether a warning was right.
 - English only.
@@ -145,6 +156,6 @@ So use it to decide what to ask, never to decide who to blame.
 
 Parts of it, and better: finding omissions in summaries, weighing them by importance, and studying what happens when AI rewrites a text again and again. [LITERATURE.md](LITERATURE.md) compares thirteen papers with this project and says what I didn't find. I make no claim to be first. If you know of related work, please open an issue.
 
-More detail: [DOCUMENTATION.md](DOCUMENTATION.md), [METHODOLOGY.md](METHODOLOGY.md), [LITERATURE.md](LITERATURE.md)
+More detail: [REPORT.md](REPORT.md), [DOCUMENTATION.md](DOCUMENTATION.md), [METHODOLOGY.md](METHODOLOGY.md), [LITERATURE.md](LITERATURE.md)
 
 The model in `docs/model` is [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), Apache 2.0. The rest is MIT.

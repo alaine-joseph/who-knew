@@ -4,6 +4,6 @@ __pycache__/
 .ruff_cache/
 .venv/
 
-# private until everybody has finished labelling
+# participants' files stay private
 evaluation/responses/*
 !evaluation/responses/README.md

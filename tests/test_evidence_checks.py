@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from evals.evaluate import read
-from experiments.evidence_checks import data, local, prompts, resolution, run, score, seal, stats
+from experiments.evidence_checks import analysis, data, local, prompts, resolution, run, score, seal, stats, tables
 from experiments.evidence_checks.checks import Objection, amounts, authentic, object_to, settled
 
 PAIRS = data.pairs()
@@ -229,3 +229,74 @@ def test_published_predictions_follow_from_the_raw_answers(part, tmp_path):
         cases = run.part(part)
         rows = run.as_in_evaluation_1(asker, cases) if part == "evaluation1" else run.run(asker, cases, once=name not in run.SMALL)
         assert rows == [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
+
+
+# the published documents
+
+RESULTS = run.HERE / "results"
+
+
+def stored(name):
+    return json.loads((RESULTS / name).read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("part", ["resolution", "feasibility"])
+def test_plain_counting_gives_the_same_scores(part):
+    """analysis.py counts again without score.py."""
+    found, systems = analysis.analyse()[part]["counted again"], stored(f"{part}/scores.json")["systems"]
+    assert set(found) == set(systems) - {"rules", "entailment"}
+    for k, mine in found.items():
+        d = systems[k]
+        assert mine == {"missed": d["missed, of damaged"]["k"], "damaged": d["missed, of damaged"]["n"], "accused": d["accused, of healthy"]["k"], "healthy": d["accused, of healthy"]["n"],
+                        "missed critical": d["missed, of damaged critical"]["k"], "balanced error %": d["balanced error"]["%"], "answered": d["answered, of all"]["k"],
+                        "exact": d["exact verdict, of all"]["k"], "calls": d["calls"], "input_tokens": d["input_tokens"], "output_tokens": d["output_tokens"]}, k
+
+
+def test_scores_follow_from_the_published_predictions():
+    """Everything except the entailment model, which isn't in the repository."""
+    critical = set(json.loads((run.HERE / "critical.json").read_text(encoding="utf-8"))["groups"])
+    rows = [json.loads(x) for f in sorted((RESULTS / "feasibility").glob("predictions-*.jsonl")) for x in f.read_text(encoding="utf-8").splitlines()]
+    cases, published = PAIRS["feasibility"], stored("feasibility/scores.json")
+    found = json.loads(json.dumps(score.score(cases, rows, critical, {"rules": score.rules(cases)})))
+    assert found["decision"] == published["decision"] and not found["decision"]["all hold"]
+    assert found["systems"] == {k: v for k, v in published["systems"].items() if k != "entailment"}
+    assert found["small models together, checked against"] == {k: v for k, v in published["small models together, checked against"].items() if k != "entailment"}
+
+
+def test_tables_and_extra_counts_are_up_to_date():
+    speed = "speed without a writing model, on the computer of the main run"
+    assert json.loads(json.dumps(analysis.analyse())) == {k: v for k, v in stored("analysis.json").items() if k != speed}
+    assert (run.HERE / "TABLES.md").read_text(encoding="utf-8") == tables.write()
+
+
+def test_the_report_states_the_stored_numbers():
+    text, s = (run.HERE / "REPORT.md").read_text(encoding="utf-8"), stored("feasibility/scores.json")
+    short = {"rules": "Old rules", "entailment": "Entailment model", "granite-3b": "Granite", "ministral-3b": "Ministral", "gemma-12b": "Gemma"}
+    lines = [x.replace("**", "") for x in text.splitlines()]
+    for k, d in s["systems"].items():
+        if "checked, " in k:
+            continue
+        who, _, how = k.partition(", ")
+        label = f"| {short[who]}{' ' + how if how else ''} |"
+        b, of = d["balanced error"], (lambda name, d=d: f"{d[name]['k']}/{d[name]['n']}")
+        ci = "" if b["interval"] == [0, 0] else f" [{b['interval'][0]}, {b['interval'][1]}]"
+        exact = f"{d['exact verdict, of all']['k']} | {d['macro F1 %']}%" if "macro F1 %" in d else "– | –"
+        assert (f"{label} {d['missed, of damaged']['k']} | {d['accused, of healthy']['k']} | {b['%']}%{ci} | {of('really damaged (precision), of called damaged')}, "
+                f"{of('damage caught (recall), of damaged')} | {exact} |") in lines
+        if "calls" in d:
+            assert (f"{label} {d['calls']} | {d['input_tokens']:,} | {d['output_tokens']:,} | {d['seconds'] / 60:.0f} | "
+                    f"{d['seconds per case, median']} / {d['seconds per case, 95th percentile']} |") in lines
+
+    def points(v, sign="+"):
+        return f"{v:{sign}.1f}".replace("-", "−").replace("+0.0", "0.0")
+    names = {"rules": "Old rules", "entailment": "Entailment model", "once": "Once", "twice": "Twice", "twice, same budget": "Twice, same budget", "gemma-12b, once": "Gemma once"}
+    for k, label in names.items():
+        d = s["small models together, checked against"][k]
+        cells = [f"{points(d[f'difference in {w}, points'])} [{', '.join(points(x, '') for x in d[f'interval of {w}'])}]" for w in ("missed", "accused", "balanced error")]
+        assert any(x.startswith(f"| {label} | {' | '.join(cells)} |") for x in lines), (k, cells)
+
+
+def test_links_between_the_documents_work():
+    for path in [*run.HERE.glob("*.md"), *(run.HERE.parent.parent / n for n in ("README.md", "SUMMARY.md", "DOCUMENTATION.md"))]:
+        for link in re.findall(r"\]\((?!http|#|mailto)([^)#\s]+)", path.read_text(encoding="utf-8")):
+            assert (path.parent / link).exists(), (path.name, link)

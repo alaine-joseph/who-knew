@@ -1,5 +1,7 @@
 # How the original and the hybrid work
 
+**Result: the hybrid did worse, see the [report](REPORT.md). It was never built into the program.**
+
 Both answer the same question: **a warning went up one level. Is it still in the report, or was it softened, reversed or dropped?**
 
 ## The original: rules decide

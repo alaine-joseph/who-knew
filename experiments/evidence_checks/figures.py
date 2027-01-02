@@ -63,7 +63,7 @@ def main() -> None:
     shown = [s for s in ("rules", "entailment") if s in systems] + [f"{m}, {s}" for m in SMALL for s in ("once", "twice", "twice, same budget", "checked")]
     shown += [f"{m}, once" for m in CONFIG["models"] if m not in SMALL and f"{m}, once" in systems]
     checked = [ORANGE if s.endswith(", checked") else BLUE for s in shown]
-    panels = [(h, range(0, 101, 25), [(systems[s][k]["%"], systems[s][k]["interval"], c) for s, c in zip(shown, checked, strict=True)])
+    panels = [(h, range(0, 51, 10), [(systems[s][k]["%"], systems[s][k]["interval"], c) for s, c in zip(shown, checked, strict=True)])
               for h, k in (("Missed, % of damaged", "missed, of damaged"), ("Accused, % of healthy", "accused, of healthy"), ("Balanced error, %", "balanced error"))]
     (out / "errors.svg").write_text(dots("Errors on the 147 old pairs, lower is better", f"{n['damaged']} damaged and {n['all'] - n['damaged']} healthy pairs, the author's labels. "
                                          "Lines are 95% intervals. Orange: with checks", [name(s) for s in shown], panels, decimals=1), encoding="utf-8")

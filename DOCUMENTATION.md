@@ -58,6 +58,7 @@ A Slack thread that names exactly one ticket is treated as the same conversation
 | `evals/study.py`, `evaluation/results/v1.json` | The draw of five, both analyses and every published number. See [REPORT.md](REPORT.md) |
 | `docs/label.html` | Blind labelling for other people |
 | `evals/evaluate.py`, `evals/agreement.py` | Scoring against people, with agreement measures and intervals |
+| `experiments/evidence_checks/` | The final experiment: sealed plan, code, every raw answer, report. The program doesn't use it |
 | `build_docs.py` | Copies the engine into `docs/`. A test fails if the copy is out of date |
 
 ## Use it from Python
@@ -100,8 +101,16 @@ See "Where it fails" in the README. Also: the test cases are short and mine, one
 
 Comparing texts word by word with the model's word vectors was barely better than counting shared words on the FineSurE development half (75% correct against 74%). It would also have made the page slower. I left it out.
 
-## What I would add next
+## The final experiment
 
-1. A language model for the verdicts, because it did better in the [independent evaluation](REPORT.md). The rules would stay for finding warnings and following them across sources.
-2. An entailment model as the offline choice, for reports that can't leave a company.
-3. New cases, and labels from other people on real reports. The forty are used up.
+After the [independent evaluation](REPORT.md) one idea was left: let a language model give the verdict, and let fixed checks question it. I tested it with small open models on an ordinary processor. It didn't help, and a larger local model alone did better. The code is in [`experiments/evidence_checks`](experiments/evidence_checks), apart from the program, which doesn't use it. Start with [one page](experiments/evidence_checks/SUMMARY.md) or [the diagrams of both designs](experiments/evidence_checks/ARCHITECTURE.md).
+
+| | Status |
+|---|---|
+| Following warnings through reports, Slack, Jira and email, in Python and in the browser | Works, tested on small files that I made |
+| Verdicts by rules | Work, but matched independent people on only 20 of 38 cases |
+| A language model with evidence checks | Experiment only. It made two small models worse |
+| Claude or GPT with evidence checks | Never tested |
+| Use on a company's real reports | Never tested |
+
+**Development ends here.** The program stays as published. If you need the best verdict on a pair of texts, ask a strong language model with [the guide](evaluation/v1/GUIDE.md).

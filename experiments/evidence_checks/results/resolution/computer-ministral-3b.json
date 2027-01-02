@@ -1,0 +1,32 @@
+{
+ "model": {
+  "role": "small",
+  "repo": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+  "revision": "eb599d408350ea2bb60452cb86be7c7b2fc28227",
+  "file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+  "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+  "license": "Apache-2.0",
+  "parameters": "3.4 billion",
+  "quantization": "Q4_K_M"
+ },
+ "settings": {
+  "context": 3072,
+  "threads": 4,
+  "max_output_tokens": 300,
+  "temperature": 0,
+  "seed": 1
+ },
+ "processor": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+ "cores": 4,
+ "system": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "packages": {
+  "llama-cpp-python": "0.3.38",
+  "numpy": "2.6.0",
+  "onnxruntime": "1.32.0"
+ },
+ "most memory used, GB": 4.2,
+ "answers": 54,
+ "hours of inference": 0.16,
+ "finished": "2027-01-02T14:04:27+00:00"
+}

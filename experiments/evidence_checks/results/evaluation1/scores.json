@@ -1,0 +1,104 @@
+{
+ "what this is": "One question, asked once. The cases are public now, so a newer model may have seen them",
+ "cases": 38,
+ "healthy": 19,
+ "damaged": 19,
+ "methods": {
+  "archived: who-knew-0.2": {
+   "right, of 38": 20,
+   "macro F1 %": 58.3,
+   "damaged called fine": 0,
+   "healthy accused": 5,
+   "unsure": 9,
+   "balanced accuracy, %": 63.2
+  },
+  "archived: keywords": {
+   "right, of 38": null,
+   "macro F1 %": null,
+   "damaged called fine": 2,
+   "healthy accused": 16,
+   "unsure": 0,
+   "balanced accuracy, %": 52.6
+  },
+  "archived: words": {
+   "right, of 38": null,
+   "macro F1 %": null,
+   "damaged called fine": 0,
+   "healthy accused": 9,
+   "unsure": 0,
+   "balanced accuracy, %": 76.3
+  },
+  "archived: meaning": {
+   "right, of 38": null,
+   "macro F1 %": null,
+   "damaged called fine": 3,
+   "healthy accused": 2,
+   "unsure": 0,
+   "balanced accuracy, %": 86.8
+  },
+  "archived: who-knew-0.1": {
+   "right, of 38": 20,
+   "macro F1 %": 38.2,
+   "damaged called fine": 0,
+   "healthy accused": 8,
+   "unsure": 0,
+   "balanced accuracy, %": 78.9
+  },
+  "archived: claude-haiku": {
+   "right, of 38": 32,
+   "macro F1 %": 81.3,
+   "damaged called fine": 3,
+   "healthy accused": 0,
+   "unsure": 0,
+   "balanced accuracy, %": 92.1
+  },
+  "archived: claude-sonnet": {
+   "right, of 38": 36,
+   "macro F1 %": 91.6,
+   "damaged called fine": 0,
+   "healthy accused": 0,
+   "unsure": 0,
+   "balanced accuracy, %": 100.0
+  },
+  "archived: claude-opus": {
+   "right, of 38": 36,
+   "macro F1 %": 91.6,
+   "damaged called fine": 0,
+   "healthy accused": 0,
+   "unsure": 0,
+   "balanced accuracy, %": 100.0
+  },
+  "archived: nli": {
+   "right, of 38": null,
+   "macro F1 %": null,
+   "damaged called fine": 0,
+   "healthy accused": 1,
+   "unsure": 0,
+   "balanced accuracy, %": 97.4
+  },
+  "local: gemma-12b": {
+   "right, of 38": 35,
+   "macro F1 %": 88.4,
+   "damaged called fine": 0,
+   "healthy accused": 0,
+   "unsure": 0,
+   "balanced accuracy, %": 100.0
+  },
+  "local: granite-3b": {
+   "right, of 38": 32,
+   "macro F1 %": 75.9,
+   "damaged called fine": 0,
+   "healthy accused": 1,
+   "unsure": 0,
+   "balanced accuracy, %": 97.4
+  },
+  "local: ministral-3b": {
+   "right, of 38": 24,
+   "macro F1 %": 58.9,
+   "damaged called fine": 1,
+   "healthy accused": 3,
+   "unsure": 8,
+   "balanced accuracy, %": 68.4
+  }
+ }
+}

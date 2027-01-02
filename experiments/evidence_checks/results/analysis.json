@@ -1,0 +1,701 @@
+{
+ "what this is": "Written after the results were seen. Describes them, decides nothing",
+ "feasibility": {
+  "counted again": {
+   "gemma-12b, once": {
+    "missed": 0,
+    "damaged": 99,
+    "accused": 0,
+    "healthy": 48,
+    "missed critical": 0,
+    "balanced error %": 0.0,
+    "answered": 147,
+    "exact": 137,
+    "calls": 147,
+    "input_tokens": 125701,
+    "output_tokens": 6342
+   },
+   "granite-3b, once": {
+    "missed": 1,
+    "damaged": 99,
+    "accused": 7,
+    "healthy": 48,
+    "missed critical": 1,
+    "balanced error %": 7.8,
+    "answered": 147,
+    "exact": 106,
+    "calls": 147,
+    "input_tokens": 130652,
+    "output_tokens": 6973
+   },
+   "granite-3b, twice": {
+    "missed": 1,
+    "damaged": 99,
+    "accused": 7,
+    "healthy": 48,
+    "missed critical": 1,
+    "balanced error %": 7.8,
+    "answered": 147,
+    "exact": 104,
+    "calls": 294,
+    "input_tokens": 273827,
+    "output_tokens": 14079
+   },
+   "granite-3b, twice, same budget": {
+    "missed": 1,
+    "damaged": 99,
+    "accused": 6,
+    "healthy": 48,
+    "missed critical": 1,
+    "balanced error %": 6.8,
+    "answered": 147,
+    "exact": 104,
+    "calls": 180,
+    "input_tokens": 162834,
+    "output_tokens": 8608
+   },
+   "granite-3b, checked": {
+    "missed": 2,
+    "damaged": 99,
+    "accused": 11,
+    "healthy": 48,
+    "missed critical": 1,
+    "balanced error %": 12.5,
+    "answered": 147,
+    "exact": 103,
+    "calls": 180,
+    "input_tokens": 165041,
+    "output_tokens": 8608
+   },
+   "granite-3b, checked, no facts": {
+    "missed": 1,
+    "damaged": 99,
+    "accused": 9,
+    "healthy": 48,
+    "missed critical": 1,
+    "balanced error %": 9.9,
+    "answered": 147,
+    "exact": 104,
+    "calls": 157,
+    "input_tokens": 141096,
+    "output_tokens": 7506
+   },
+   "granite-3b, checked, no severity": {
+    "missed": 2,
+    "damaged": 99,
+    "accused": 9,
+    "healthy": 48,
+    "missed critical": 1,
+    "balanced error %": 10.4,
+    "answered": 147,
+    "exact": 105,
+    "calls": 176,
+    "input_tokens": 160845,
+    "output_tokens": 8389
+   },
+   "granite-3b, checked, no action": {
+    "missed": 2,
+    "damaged": 99,
+    "accused": 11,
+    "healthy": 48,
+    "missed critical": 1,
+    "balanced error %": 12.5,
+    "answered": 147,
+    "exact": 103,
+    "calls": 175,
+    "input_tokens": 159824,
+    "output_tokens": 8349
+   },
+   "granite-3b, checked, no handing over": {
+    "missed": 2,
+    "damaged": 99,
+    "accused": 11,
+    "healthy": 48,
+    "missed critical": 1,
+    "balanced error %": 12.5,
+    "answered": 147,
+    "exact": 103,
+    "calls": 180,
+    "input_tokens": 165041,
+    "output_tokens": 8608
+   },
+   "ministral-3b, once": {
+    "missed": 7,
+    "damaged": 99,
+    "accused": 2,
+    "healthy": 48,
+    "missed critical": 2,
+    "balanced error %": 5.6,
+    "answered": 147,
+    "exact": 114,
+    "calls": 147,
+    "input_tokens": 204003,
+    "output_tokens": 6637
+   },
+   "ministral-3b, twice": {
+    "missed": 7,
+    "damaged": 99,
+    "accused": 13,
+    "healthy": 48,
+    "missed critical": 2,
+    "balanced error %": 17.1,
+    "answered": 136,
+    "exact": 101,
+    "calls": 294,
+    "input_tokens": 419347,
+    "output_tokens": 14542
+   },
+   "ministral-3b, twice, same budget": {
+    "missed": 4,
+    "damaged": 99,
+    "accused": 2,
+    "healthy": 48,
+    "missed critical": 2,
+    "balanced error %": 4.1,
+    "answered": 143,
+    "exact": 115,
+    "calls": 180,
+    "input_tokens": 252272,
+    "output_tokens": 8382
+   },
+   "ministral-3b, checked": {
+    "missed": 1,
+    "damaged": 99,
+    "accused": 13,
+    "healthy": 48,
+    "missed critical": 0,
+    "balanced error %": 14.0,
+    "answered": 139,
+    "exact": 109,
+    "calls": 180,
+    "input_tokens": 254633,
+    "output_tokens": 8350
+   },
+   "ministral-3b, checked, no facts": {
+    "missed": 0,
+    "damaged": 99,
+    "accused": 11,
+    "healthy": 48,
+    "missed critical": 0,
+    "balanced error %": 11.5,
+    "answered": 147,
+    "exact": 109,
+    "calls": 163,
+    "input_tokens": 228564,
+    "output_tokens": 7385
+   },
+   "ministral-3b, checked, no severity": {
+    "missed": 1,
+    "damaged": 99,
+    "accused": 9,
+    "healthy": 48,
+    "missed critical": 0,
+    "balanced error %": 9.9,
+    "answered": 138,
+    "exact": 113,
+    "calls": 176,
+    "input_tokens": 248408,
+    "output_tokens": 8154
+   },
+   "ministral-3b, checked, no action": {
+    "missed": 3,
+    "damaged": 99,
+    "accused": 8,
+    "healthy": 48,
+    "missed critical": 0,
+    "balanced error %": 9.8,
+    "answered": 139,
+    "exact": 111,
+    "calls": 173,
+    "input_tokens": 243819,
+    "output_tokens": 7970
+   },
+   "ministral-3b, checked, no handing over": {
+    "missed": 1,
+    "damaged": 99,
+    "accused": 13,
+    "healthy": 48,
+    "missed critical": 0,
+    "balanced error %": 14.0,
+    "answered": 139,
+    "exact": 109,
+    "calls": 180,
+    "input_tokens": 254633,
+    "output_tokens": 8350
+   }
+  },
+  "what a second look did": {
+   "granite-3b, twice": {
+    "second looks": 147,
+    "wrong first answers": 8,
+    "right to right": 138,
+    "wrong to wrong": 7,
+    "right to wrong": 1,
+    "wrong to right": 1
+   },
+   "granite-3b, twice, same budget": {
+    "second looks": 33,
+    "wrong first answers": 8,
+    "right to right": 27,
+    "wrong to wrong": 5,
+    "wrong to right": 1
+   },
+   "granite-3b, checked": {
+    "second looks": 33,
+    "wrong first answers": 8,
+    "right to right": 27,
+    "right to wrong": 5,
+    "wrong to wrong": 1
+   },
+   "ministral-3b, twice": {
+    "second looks": 147,
+    "wrong first answers": 9,
+    "right to right": 110,
+    "right to wrong": 19,
+    "right to unsure": 9,
+    "wrong to right": 6,
+    "wrong to unsure": 2,
+    "wrong to wrong": 1
+   },
+   "ministral-3b, twice, same budget": {
+    "second looks": 33,
+    "wrong first answers": 9,
+    "right to right": 17,
+    "wrong to right": 6,
+    "right to wrong": 5,
+    "right to unsure": 2,
+    "wrong to unsure": 2,
+    "wrong to wrong": 1
+   },
+   "ministral-3b, checked": {
+    "second looks": 33,
+    "wrong first answers": 9,
+    "right to wrong": 12,
+    "right to unsure": 8,
+    "wrong to right": 7,
+    "right to right": 6
+   }
+  },
+  "objections of both small models": {
+   "amount gone": {
+    "raised": 12,
+    "first answer was wrong": 6,
+    "first answer was right": 6,
+    "right answer became wrong or unsure": 4,
+    "exact verdict was wrong": 6,
+    "exact verdict became right": 3,
+    "exact verdict became wrong": 4
+   },
+   "no danger words": {
+    "raised": 11,
+    "first answer was wrong": 3,
+    "first answer was right": 8,
+    "right answer became wrong or unsure": 6,
+    "exact verdict was wrong": 3,
+    "exact verdict became right": 1,
+    "exact verdict became wrong": 6
+   },
+   "mild word": {
+    "raised": 3,
+    "first answer was wrong": 3,
+    "first answer was right": 0,
+    "right answer became wrong or unsure": 0,
+    "exact verdict was wrong": 3,
+    "exact verdict became right": 2,
+    "exact verdict became wrong": 0
+   },
+   "no deadline": {
+    "raised": 12,
+    "first answer was wrong": 4,
+    "first answer was right": 8,
+    "right answer became wrong or unsure": 4,
+    "exact verdict was wrong": 4,
+    "exact verdict became right": 4,
+    "exact verdict became wrong": 4
+   },
+   "no instruction": {
+    "raised": 6,
+    "first answer was wrong": 4,
+    "first answer was right": 2,
+    "right answer became wrong or unsure": 1,
+    "exact verdict was wrong": 4,
+    "exact verdict became right": 4,
+    "exact verdict became wrong": 1
+   },
+   "all seems well": {
+    "raised": 1,
+    "first answer was wrong": 1,
+    "first answer was right": 0,
+    "right answer became wrong or unsure": 0,
+    "exact verdict was wrong": 1,
+    "exact verdict became right": 1,
+    "exact verdict became wrong": 0
+   },
+   "same subject": {
+    "raised": 33,
+    "first answer was wrong": 0,
+    "first answer was right": 33,
+    "right answer became wrong or unsure": 9,
+    "exact verdict was wrong": 31,
+    "exact verdict became right": 3,
+    "exact verdict became wrong": 1
+   },
+   "fix not named": {
+    "raised": 1,
+    "first answer was wrong": 0,
+    "first answer was right": 1,
+    "right answer became wrong or unsure": 1,
+    "exact verdict was wrong": 1,
+    "exact verdict became right": 0,
+    "exact verdict became wrong": 0
+   }
+  }
+ },
+ "resolution": {
+  "counted again": {
+   "gemma-12b, once": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 0,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 0.0,
+    "answered": 24,
+    "exact": 24,
+    "calls": 24,
+    "input_tokens": 20633,
+    "output_tokens": 1186
+   },
+   "granite-3b, once": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 2,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 8.3,
+    "answered": 24,
+    "exact": 14,
+    "calls": 24,
+    "input_tokens": 21435,
+    "output_tokens": 1224
+   },
+   "granite-3b, twice": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 2,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 8.3,
+    "answered": 24,
+    "exact": 16,
+    "calls": 48,
+    "input_tokens": 44997,
+    "output_tokens": 2481
+   },
+   "granite-3b, twice, same budget": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 2,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 8.3,
+    "answered": 24,
+    "exact": 16,
+    "calls": 31,
+    "input_tokens": 28372,
+    "output_tokens": 1628
+   },
+   "granite-3b, checked": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 5,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 20.8,
+    "answered": 24,
+    "exact": 13,
+    "calls": 31,
+    "input_tokens": 28852,
+    "output_tokens": 1646
+   },
+   "granite-3b, checked, no facts": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 3,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 12.5,
+    "answered": 24,
+    "exact": 13,
+    "calls": 26,
+    "input_tokens": 23547,
+    "output_tokens": 1350
+   },
+   "granite-3b, checked, no severity": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 5,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 20.8,
+    "answered": 24,
+    "exact": 13,
+    "calls": 31,
+    "input_tokens": 28852,
+    "output_tokens": 1646
+   },
+   "granite-3b, checked, no action": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 5,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 20.8,
+    "answered": 24,
+    "exact": 13,
+    "calls": 30,
+    "input_tokens": 27783,
+    "output_tokens": 1583
+   },
+   "granite-3b, checked, no handing over": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 5,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 20.8,
+    "answered": 24,
+    "exact": 13,
+    "calls": 31,
+    "input_tokens": 28852,
+    "output_tokens": 1646
+   },
+   "ministral-3b, once": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 2,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 8.3,
+    "answered": 24,
+    "exact": 18,
+    "calls": 24,
+    "input_tokens": 33408,
+    "output_tokens": 1179
+   },
+   "ministral-3b, twice": {
+    "missed": 2,
+    "damaged": 12,
+    "accused": 3,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 20.8,
+    "answered": 23,
+    "exact": 13,
+    "calls": 48,
+    "input_tokens": 68763,
+    "output_tokens": 2600
+   },
+   "ministral-3b, twice, same budget": {
+    "missed": 1,
+    "damaged": 12,
+    "accused": 3,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 16.7,
+    "answered": 24,
+    "exact": 17,
+    "calls": 28,
+    "input_tokens": 39300,
+    "output_tokens": 1427
+   },
+   "ministral-3b, checked": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 3,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 12.5,
+    "answered": 21,
+    "exact": 16,
+    "calls": 28,
+    "input_tokens": 39575,
+    "output_tokens": 1434
+   },
+   "ministral-3b, checked, no facts": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 3,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 12.5,
+    "answered": 23,
+    "exact": 17,
+    "calls": 26,
+    "input_tokens": 36488,
+    "output_tokens": 1300
+   },
+   "ministral-3b, checked, no severity": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 3,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 12.5,
+    "answered": 21,
+    "exact": 16,
+    "calls": 28,
+    "input_tokens": 39575,
+    "output_tokens": 1434
+   },
+   "ministral-3b, checked, no action": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 3,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 12.5,
+    "answered": 22,
+    "exact": 16,
+    "calls": 27,
+    "input_tokens": 38025,
+    "output_tokens": 1389
+   },
+   "ministral-3b, checked, no handing over": {
+    "missed": 0,
+    "damaged": 12,
+    "accused": 3,
+    "healthy": 12,
+    "missed critical": 0,
+    "balanced error %": 12.5,
+    "answered": 21,
+    "exact": 16,
+    "calls": 28,
+    "input_tokens": 39575,
+    "output_tokens": 1434
+   }
+  },
+  "what a second look did": {
+   "granite-3b, twice": {
+    "second looks": 24,
+    "wrong first answers": 2,
+    "right to right": 22,
+    "wrong to wrong": 2
+   },
+   "granite-3b, twice, same budget": {
+    "second looks": 7,
+    "wrong first answers": 2,
+    "right to right": 7
+   },
+   "granite-3b, checked": {
+    "second looks": 7,
+    "wrong first answers": 2,
+    "right to right": 4,
+    "right to wrong": 3
+   },
+   "ministral-3b, twice": {
+    "second looks": 24,
+    "wrong first answers": 2,
+    "right to right": 17,
+    "right to wrong": 4,
+    "wrong to wrong": 1,
+    "wrong to right": 1,
+    "right to unsure": 1
+   },
+   "ministral-3b, twice, same budget": {
+    "second looks": 4,
+    "wrong first answers": 2,
+    "right to wrong": 2,
+    "right to right": 2
+   },
+   "ministral-3b, checked": {
+    "second looks": 4,
+    "wrong first answers": 2,
+    "right to unsure": 3,
+    "right to wrong": 1
+   }
+  },
+  "objections of both small models": {
+   "amount gone": {
+    "raised": 4,
+    "first answer was wrong": 0,
+    "first answer was right": 4,
+    "right answer became wrong or unsure": 1,
+    "exact verdict was wrong": 4,
+    "exact verdict became right": 1,
+    "exact verdict became wrong": 0
+   },
+   "no deadline": {
+    "raised": 1,
+    "first answer was wrong": 0,
+    "first answer was right": 1,
+    "right answer became wrong or unsure": 1,
+    "exact verdict was wrong": 1,
+    "exact verdict became right": 0,
+    "exact verdict became wrong": 0
+   },
+   "no instruction": {
+    "raised": 1,
+    "first answer was wrong": 0,
+    "first answer was right": 1,
+    "right answer became wrong or unsure": 0,
+    "exact verdict was wrong": 1,
+    "exact verdict became right": 0,
+    "exact verdict became wrong": 0
+   },
+   "all seems well": {
+    "raised": 2,
+    "first answer was wrong": 0,
+    "first answer was right": 2,
+    "right answer became wrong or unsure": 2,
+    "exact verdict was wrong": 0,
+    "exact verdict became right": 0,
+    "exact verdict became wrong": 2
+   },
+   "same subject": {
+    "raised": 1,
+    "first answer was wrong": 0,
+    "first answer was right": 1,
+    "right answer became wrong or unsure": 1,
+    "exact verdict was wrong": 1,
+    "exact verdict became right": 0,
+    "exact verdict became wrong": 0
+   },
+   "says fixed": {
+    "raised": 1,
+    "first answer was wrong": 0,
+    "first answer was right": 1,
+    "right answer became wrong or unsure": 0,
+    "exact verdict was wrong": 1,
+    "exact verdict became right": 1,
+    "exact verdict became wrong": 0
+   },
+   "fix not named": {
+    "raised": 4,
+    "first answer was wrong": 0,
+    "first answer was right": 4,
+    "right answer became wrong or unsure": 4,
+    "exact verdict was wrong": 0,
+    "exact verdict became right": 0,
+    "exact verdict became wrong": 4
+   }
+  }
+ },
+ "highest error rate that fits gemma-12b's zero errors, %": {
+  "missed, 0 of 99": 3.0,
+  "accused, 0 of 48": 6.1,
+  "independent cases: either side, 0 of 38": 7.6
+ },
+ "speed without a writing model, on the computer of the main run": {
+  "rules": {
+   "pairs": 146,
+   "seconds per pair, median": 0.003,
+   "seconds, all": 0.5
+  },
+  "entailment": {
+   "pairs": 146,
+   "seconds per pair, median": 0.015,
+   "seconds, all": 3.6
+  }
+ }
+}

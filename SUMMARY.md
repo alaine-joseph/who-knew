@@ -19,10 +19,14 @@
 - My program never called a damaged warning fine (0 of 19), but it recognised only 7 of 19 healthy ones that were reworded. It said "unsure" on 24% of cases.
 - People agreed only moderately (α 0.55), so all of this is tentative.
 
-**What I take from it.** My own tests had looked better: 20 of 30 against 15 of 30. Independent people and stronger comparisons changed the conclusion. I would now use a language model for the verdict, or an entailment model where data can't leave the company, and test the tracing across sources next.
+**What I take from it.** My own tests had looked better: 20 of 30 against 15 of 30. Independent people and stronger comparisons changed the conclusion. I would now use a language model for the verdict, or an entailment model where data can't leave the company.
 
 **Limits.** Forty short, invented cases that I wrote with Claude's help, 26 of them used in development. Three of the methods are Claude models. The stopping rule changed twice before scoring. [Full report](REPORT.md)
+
+**The last experiment.** Do fixed evidence checks help a small language model? No. At the same number of calls, two 3-billion-parameter models had a balanced error 8.3 points higher with checks (95% interval 4.0 to 13.0). A 12-billion-parameter model on the same computer, asked once, put all 147 pairs on the right side. Those are old pairs with my own labels, not an independent test. [One page](experiments/evidence_checks/SUMMARY.md)
 
 ## For a CV
 
 > Built a tool that traces how warnings get lost between reporting levels, and compared nine methods with independent human labels in a sealed evaluation (ten annotators, five of them in the primary analysis). Published the negative result: language models matched the human consensus on 84–95% of cases, my rules on 53%.
+
+> Ran an ablation study of three open language models on a 4-core processor, with a sealed protocol and no paid service: 147 pairs, eight systems per small model, a compute-matched baseline and cluster bootstrap intervals. Rule-based evidence checks raised balanced error by 8.3 points against the same number of calls without them, so I rejected the design.

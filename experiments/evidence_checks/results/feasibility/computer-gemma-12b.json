@@ -1,0 +1,32 @@
+{
+ "model": {
+  "role": "larger",
+  "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
+  "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+  "file": "gemma-4-12b-it-qat-q4_0.gguf",
+  "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+  "license": "Apache-2.0",
+  "parameters": "11.9 billion",
+  "quantization": "Q4_0, trained for it (QAT)"
+ },
+ "settings": {
+  "context": 3072,
+  "threads": 4,
+  "max_output_tokens": 300,
+  "temperature": 0,
+  "seed": 1
+ },
+ "processor": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+ "cores": 4,
+ "system": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "packages": {
+  "llama-cpp-python": "0.3.38",
+  "numpy": "2.6.0",
+  "onnxruntime": "1.32.0"
+ },
+ "most memory used, GB": 13.8,
+ "answers": 147,
+ "hours of inference": 0.75,
+ "finished": "2027-01-02T13:41:41+00:00"
+}

@@ -100,6 +100,18 @@ The command must read a prompt on standard input and print the answer. I tried s
 
 **[Read the report](REPORT.md)**, with every method, interval and limitation, or [the one-page summary](SUMMARY.md). If you need the best verdict on a single pair of texts today, ask a language model with [the guide](evaluation/v1/GUIDE.md).
 
+### Would a language model with checks do better?
+
+**Not in my final experiment.** Two small open models gave a verdict, and fixed checks made them look again where an amount, the danger or the deadline seemed lost. Everything ran on an ordinary processor, without paid services, and the plan was sealed first. On 147 old pairs with my own labels, so **not an independent test**:
+
+| | Once | With checks | Same number of calls, no checks |
+|---|---|---|---|
+| Granite 3B, balanced error | 7.8% | 12.5% | 6.8% |
+| Ministral 3B, balanced error | 5.6% | 14.0% | 4.1% |
+| Gemma 12B, balanced error | **0.0%** | not tested | not tested |
+
+The checks objected to harmless rewording, and the small models often gave in. So the extra architecture isn't justified by this evidence, and it isn't part of Who Knew? GPT and Claude were never tested with these checks. [One page](experiments/evidence_checks/SUMMARY.md) · [Report](experiments/evidence_checks/REPORT.md) · [Cases](experiments/evidence_checks/ERRORS.md)
+
 ### On labels that aren't mine
 
 [FineSurE](https://github.com/DISL-Lab/FineSurE-ACL24) contains 2,500 summaries by 25 AI systems, and for each one, people marked which key facts it kept. I chose the rule on half of the articles. These are the results on the other half, 12,400 judgements:
@@ -156,6 +168,6 @@ So use it to decide what to ask, never to decide who to blame.
 
 Parts of it, and better: finding omissions in summaries, weighing them by importance, and studying what happens when AI rewrites a text again and again. [LITERATURE.md](LITERATURE.md) compares thirteen papers with this project and says what I didn't find. I make no claim to be first. If you know of related work, please open an issue.
 
-More detail: [REPORT.md](REPORT.md), [DOCUMENTATION.md](DOCUMENTATION.md), [METHODOLOGY.md](METHODOLOGY.md), [LITERATURE.md](LITERATURE.md)
+More detail: [REPORT.md](REPORT.md), [the final experiment](experiments/evidence_checks), [DOCUMENTATION.md](DOCUMENTATION.md), [METHODOLOGY.md](METHODOLOGY.md), [LITERATURE.md](LITERATURE.md)
 
 The model in `docs/model` is [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), Apache 2.0. The rest is MIT.

@@ -1,0 +1,14 @@
+{
+ "status": "feasibility only, on open models that run on this computer. No paid service is used and the code can't call one",
+ "runtime": "llama-cpp-python 0.3.38, processor only",
+ "context": 3072,
+ "threads": 4,
+ "max_output_tokens": 300,
+ "temperature": 0,
+ "seed": 1,
+ "models": {
+  "granite-3b": {"role": "small", "repo": "ibm-granite/granite-4.2-3b-GGUF", "revision": "c40945d71cd90f249a56985e8155551a9188dc30", "file": "granite-4.2-3b-Q4_K_M.gguf", "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5", "license": "Apache-2.0", "parameters": "3.7 billion", "quantization": "Q4_K_M"},
+  "ministral-3b": {"role": "small", "repo": "mistralai/Ministral-3-3B-Instruct-2512-GGUF", "revision": "eb599d408350ea2bb60452cb86be7c7b2fc28227", "file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf", "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8", "license": "Apache-2.0", "parameters": "3.4 billion", "quantization": "Q4_K_M"},
+  "gemma-12b": {"role": "larger", "repo": "google/gemma-4-12B-it-qat-q4_0-gguf", "revision": "29d097773436b69ff9feafd636ab4cf873786537", "file": "gemma-4-12b-it-qat-q4_0.gguf", "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b", "license": "Apache-2.0", "parameters": "11.9 billion", "quantization": "Q4_0, trained for it (QAT)"}
+ }
+}

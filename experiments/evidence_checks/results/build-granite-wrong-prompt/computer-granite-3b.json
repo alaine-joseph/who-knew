@@ -1,0 +1,32 @@
+{
+ "model": {
+  "role": "small",
+  "repo": "ibm-granite/granite-4.2-3b-GGUF",
+  "revision": "c40945d71cd90f249a56985e8155551a9188dc30",
+  "file": "granite-4.2-3b-Q4_K_M.gguf",
+  "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+  "license": "Apache-2.0",
+  "parameters": "3.7 billion",
+  "quantization": "Q4_K_M"
+ },
+ "settings": {
+  "context": 3072,
+  "threads": 4,
+  "max_output_tokens": 300,
+  "temperature": 0,
+  "seed": 1
+ },
+ "processor": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+ "cores": 4,
+ "system": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "packages": {
+  "llama-cpp-python": "0.3.38",
+  "numpy": "2.6.0",
+  "onnxruntime": "1.32.0"
+ },
+ "most memory used, GB": 4.1,
+ "answers": 94,
+ "hours of inference": 0.23,
+ "finished": "2027-01-02T11:02:03+00:00"
+}

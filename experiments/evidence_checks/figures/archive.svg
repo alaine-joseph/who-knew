@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif">
+<title>One question, no checks: same verdict as independent people</title>
+<rect width="720" height="372" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">One question, no checks: same verdict as independent people</text>
+<text x="20.0" y="51.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Cases out of 38. Blue: archived answers. Orange: local models. No system here uses the evidence checks</text>
+<text x="218.0" y="116.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">claude-sonnet (archived)</text>
+<text x="218.0" y="146.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">claude-opus (archived)</text>
+<text x="218.0" y="176.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">gemma-12b (local)</text>
+<text x="218.0" y="206.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">claude-haiku (archived)</text>
+<text x="218.0" y="236.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">granite-3b (local)</text>
+<text x="218.0" y="266.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">ministral-3b (local)</text>
+<text x="218.0" y="296.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">who-knew-0.2 (archived)</text>
+<text x="218.0" y="326.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">who-knew-0.1 (archived)</text>
+<text x="232.0" y="82.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Right</text>
+<line x1="232.0" y1="96.0" x2="232.0" y2="336.0" stroke="#e4e4e4" stroke-width="1.0"/><text x="232.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="342.5" y1="96.0" x2="342.5" y2="336.0" stroke="#e4e4e4" stroke-width="1.0"/><text x="342.5" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="453.1" y1="96.0" x2="453.1" y2="336.0" stroke="#e4e4e4" stroke-width="1.0"/><text x="453.1" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="563.6" y1="96.0" x2="563.6" y2="336.0" stroke="#e4e4e4" stroke-width="1.0"/><text x="563.6" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<line x1="652.0" y1="96.0" x2="652.0" y2="336.0" stroke="#e4e4e4" stroke-width="1.0"/><text x="652.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">38</text>
+<circle cx="629.9" cy="111" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="116.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">36</text>
+<circle cx="629.9" cy="141" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="146.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">36</text>
+<circle cx="618.8" cy="171" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="176.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">35</text>
+<circle cx="585.7" cy="201" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="206.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">32</text>
+<circle cx="585.7" cy="231" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="236.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">32</text>
+<circle cx="497.3" cy="261" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="266.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">24</text>
+<circle cx="453.1" cy="291" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="296.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">20</text>
+<circle cx="453.1" cy="321" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="326.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">20</text>
+</svg>

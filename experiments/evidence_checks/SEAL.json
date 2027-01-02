@@ -1,0 +1,30 @@
+{
+ "sealed": "2027-01-02T11:28:04+00:00",
+ "files": {
+  "experiments/evidence_checks/PROTOCOL.md": "ab6dbb24c6ade44f8bd693828a21da2a232804b84930d63adffab1acb28a32a0",
+  "experiments/evidence_checks/GUIDE.md": "7a011f822e97be3da5a05f147708df25c0bb46a88305b3b60d357094e964eb0a",
+  "experiments/evidence_checks/config.json": "ad4e4db9f75e9ad81f31a37ca1d3e58b36d281ad5e153e9d6982a77013045e57",
+  "experiments/evidence_checks/critical.json": "cca9f24fbfdf1130da3a67f871447d02477a0d8570b8c6dcfa7724381adb3caf",
+  "experiments/evidence_checks/checks.py": "63a089e0a910538482b957c1335bde08cab4d2f801700e3143fa68c1e7623077",
+  "experiments/evidence_checks/data.py": "60fe39fd48c12951325ba0f831aee3fd1a8eb906f2f89417ec9448ef4336c993",
+  "experiments/evidence_checks/local.py": "105771ec76515f294f997cebf35a184cc3790d52419593cd67143cc900c00cd0",
+  "experiments/evidence_checks/prompts.py": "d00439d3fd42792e7945c9e98f5f49d29d0a5b21a279ff60e90d041d839a6d22",
+  "experiments/evidence_checks/resolution.py": "cdec94bf51260522e05c28974643124295f994089e1dbef27362416d58fd9679",
+  "experiments/evidence_checks/run.py": "c89f6f1845a5da8268ff1600de0692eb9864bb145e9b4750fa64b957559c8c0c",
+  "experiments/evidence_checks/score.py": "bf3ac2e3389d1de25beef9e26492ff940d2523283b33368d847ab3b68f50a7b2",
+  "experiments/evidence_checks/stats.py": "7c91e67e82ffb955bdf247a6c42ced4f76138d913c6a1b47d1828a7d5679d81c",
+  "evals/nli.py": "481f362ff330bcca8f048259a501afb8eb721a07563520278c696be2cd127133",
+  "evals/freeze.py": "6e91597a94653ae9f9575c793bd34af5b16585099dd2b76d7a0a7d62be3e39aa",
+  "evals/evaluate.py": "e176107abc28f6221c89e05c276feeb0f9ace3300a8796047b26f128b9d2e583",
+  "whoknew/text.py": "3cb9247d62bf2ddefe323bd9c12a77a20d2470375eb272ce024b71db50a6e5d7",
+  "whoknew/measure.py": "e8f330d56e2fd3cf99af6d94fd23c7677fb4c89c343dc9d7530e557469fbfe98",
+  "whoknew/trace.py": "9121d4fd12955892500cc280d49d4fcaa882073ba3c654ed1ad03dce8d04d66d",
+  "whoknew/meaning.py": "214a022c734a9e6571dec07fbc9686c789ae4e800a9627be31fb0c59b248929c"
+ },
+ "cases": {
+  "build": "22c8af2cfe494eb499802565f8d6d73d089755e120fc843e7557964d0dd1238a",
+  "resolution": "e418aacb059ef3a9289094209722b30184fa053843400a0f85b34e7809f51466",
+  "feasibility": "1684e0bf54292c8feef24107702069440e024a8d469fe1c61f38b5e4f5709f95",
+  "evaluation1": "7041927417fc715a8ab29b594e883d6135434ae9b09f7aa95504c52801e8ed94"
+ }
+}

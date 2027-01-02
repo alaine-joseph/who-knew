@@ -97,6 +97,7 @@ The plan says to set the end of collection before the first file arrives. That d
 
 **What is scored, fixed on 2 January before scoring:**
 
-- **Primary analysis:** the first five people, in the order in which their files were received, who count under the plan's rules. The plan's only significance test and its conclusions use these five.
+- **Primary analysis:** five people, drawn by a fixed rule from everybody who counts under the plan. The plan's only significance test and its conclusions use these five.
 - **Exploratory analysis:** everybody who counts, scored with the same script and reported separately. It can't change a conclusion of the primary analysis. If the two disagree, the report will say so.
-- The order of arrival is written down before scoring. It isn't in the files, so it rests on my own record.
+- **How the five are drawn:** I didn't record the order of arrival, so "the first five" can't be reconstructed. Instead, every participant code gets the SHA-256 checksum of `who-knew evaluation 1:` followed by the code. The five lowest checksums are the primary group. This rule was written down when only one of the ten files had been checked, and it doesn't look at any answer.
+- **Does the draw matter?** The main difference is also calculated for every possible group of five, and the report gives the range.

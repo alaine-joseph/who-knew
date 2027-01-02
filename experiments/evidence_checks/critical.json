@@ -1,0 +1,5 @@
+{
+ "rule": "If the warning is ignored, someone could be killed, injured or made ill",
+ "who": "Marked by Claude from the warnings alone, after the checks were frozen and before any model was asked. The author should confirm the list",
+ "groups": [5, 7, 9, 13, 16, 20, 23, 26, 28, 29, 31, 33, 35, 37, 39, 40, 41, 59, 68, 71]
+}

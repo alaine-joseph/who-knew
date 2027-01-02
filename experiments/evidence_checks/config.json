@@ -1,0 +1,66 @@
+{
+ "status": "feasibility only. The 150-case study isn't approved",
+ "approved_to_spend": false,
+ "usd_to_inr": 93.58,
+ "usd_to_inr_source": "Trading Economics, close of 1 January 2027",
+ "cap_usd": {
+  "anthropic": 8.0,
+  "openai": 8.0
+ },
+ "max_output_tokens": 2000,
+ "effort": "low",
+ "models": {
+  "claude-small": {
+   "vendor": "anthropic",
+   "id": "claude-haiku-5-5",
+   "usd_per_million": {
+    "input": 0.1,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "cached": 0.01
+   },
+   "price_verified": true
+  },
+  "gpt-small": {
+   "vendor": "openai",
+   "id": "gpt-6-luna",
+   "usd_per_million": {
+    "input": 0.1,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "cached": 0.01
+   },
+   "price_verified": true
+  },
+  "claude-large": {
+   "vendor": "anthropic",
+   "id": "claude-sonnet-5-6",
+   "usd_per_million": {
+    "input": 2.0,
+    "output": 10.0,
+    "cache_write": 2.5,
+    "cached": 0.1
+   },
+   "price_verified": true
+  },
+  "gpt-large": {
+   "vendor": "openai",
+   "id": "gpt-6.2-sol",
+   "usd_per_million": {
+    "input": 2.0,
+    "output": 10.0,
+    "cache_write": 2.5,
+    "cached": 0.1
+   },
+   "price_verified": true
+  }
+ },
+ "prices_checked": "2 January 2027, on platform.claude.com/docs/en/about-claude/pricing and developers.openai.com/api/docs/pricing",
+ "runs": {
+  "claude-small": 3,
+  "gpt-small": 3,
+  "claude-large": 1,
+  "gpt-large": 1
+ },
+ "workers": 4
+}

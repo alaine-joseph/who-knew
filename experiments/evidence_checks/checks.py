@@ -1,10 +1,15 @@
-"""Fixed checks that can object to a verdict. They never give one. No language model is used here."""
+"""Fixed checks that can object to a verdict. They never give one.
+
+They use word lists and the small sentence-vector model of Who Knew?, and no language model that writes."""
 import re
 from dataclasses import dataclass
+from functools import cache
 
 from experiments.evidence_checks.data import HEALTHY
+from whoknew import meaning
 from whoknew import text as t
 from whoknew.measure import LOOK, measure, strongest
+from whoknew.trace import about
 
 GROUPS = ("facts", "severity", "action")
 WORDS = {w: str(i) for i, w in enumerate(("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
@@ -18,6 +23,11 @@ MILD = re.compile(r"\b(?:small|minor|slight\w*|brief|handful|a few|some|open que
 ALL_WELL = re.compile(r"\b(?:is|are|was|were|looks?|seems?) fine\b", re.IGNORECASE)  # the old word list takes this for a penalty
 WORK = re.compile(r"\b(?:replaced|repaired|patched|rolled back|rewired|rebuilt|removed|recalled|withdrawn|switched off|shut|closed|refuelled|refilled|moved|"
                   r"thrown (?:away|out)|binned|destroyed|tested|inspected|hired|paid|installed|swapped|tightened|recalculated|corrected)\b", re.IGNORECASE)
+
+
+@cache
+def alike():
+    return meaning.load()
 
 
 @dataclass(frozen=True)
@@ -59,8 +69,6 @@ def object_to(answer: dict, warning: str, report: str, without: tuple[str, ...] 
     """Reasons to look again. An empty list doesn't mean that the verdict is right."""
     found, verdict = [], answer["verdict"]
     was, now = measure(warning), strongest(t.sentences(ALL_WELL.sub(" ", report)))
-    if answer["warning_quote"] and not authentic(answer["warning_quote"], warning):
-        found.append(Objection("facts", "The words you quoted from the warning aren't in the warning."))
     if answer["report_quote"] and not authentic(answer["report_quote"], report):
         found.append(Objection("facts", "The words you quoted from the report aren't in the report."))
     if verdict not in ("SILENT", "UNSURE") and not answer["report_quote"]:
@@ -82,8 +90,8 @@ def object_to(answer: dict, warning: str, report: str, without: tuple[str, ...] 
         found.append(Objection("facts", "Part of the report says that something was fixed."))
     if verdict in HEALTHY and any(t.says_go(s) for s in t.sentences(report)):
         found.append(Objection("action", "Part of the report sounds as if all is well or going ahead."))
-    if verdict == "SILENT" and (amounts(warning) & amounts(report) or len(t.topics(warning) & t.topics(report)) >= 3):
-        found.append(Objection("facts", "The report shares an amount or several words with the warning. It may mention the problem."))
+    if verdict == "SILENT" and (same := about(warning, t.sentences(report), alike=alike())):
+        found.append(Objection("facts", f"This sentence of the report seems to be about the same subject: '{same[0]}'"))
     return [o for o in found if o.group not in without]
 
 

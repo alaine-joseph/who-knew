@@ -1,26 +1,32 @@
-"""Run the systems on one part of the data.
+"""Run one local model on one part of the data.
 
-    python -m experiments.evidence_checks.run plan                       calls, tokens and money. Free, asks nobody
-    python -m experiments.evidence_checks.run rehearse                   everything with made-up answers. Free, asks nobody
-    python -m experiments.evidence_checks.run paid build|resolution|feasibility      real calls, only if config.json allows them
+    python -m experiments.evidence_checks.run rehearse feasibility --out DIR           made-up answers, to test the machinery
+    python -m experiments.evidence_checks.run local feasibility granite-3b --gguf DIR  the real run, on this computer
 """
 import argparse
 import hashlib
 import json
+import os
+import platform
 import random
-from concurrent.futures import ThreadPoolExecutor
+import resource
+from datetime import datetime, timezone
+from importlib.metadata import version
 from pathlib import Path
 
+from evals.evaluate import read
 from experiments.evidence_checks import data, prompts, resolution
-from experiments.evidence_checks.ask import CONFIG, OVERHEAD, Asker
-from experiments.evidence_checks.budget import worst
-from experiments.evidence_checks.checks import GROUPS, authentic, object_to, settled
+from experiments.evidence_checks.checks import authentic, object_to, settled
+from experiments.evidence_checks.local import CONFIG, HERE, Asker, load
 
-HERE = Path(__file__).parent
-ABLATIONS = {"no facts": ("facts",), "no severity": ("severity",), "no action": ("action",)}
+ABLATIONS = {"no facts": {"without": ("facts",)}, "no severity": {"without": ("severity",)}, "no action": {"without": ("action",)},
+             "no handing over": {"hand_over": False}}
+SMALL = tuple(m for m, v in CONFIG["models"].items() if v["role"] == "small")
 
 
 def part(name: str) -> list[dict]:
+    if name == "evaluation1":  # no labels here: they are people's, and only score.py reads them
+        return read("cases.json")["cases"]
     return resolution.pairs() if name == "resolution" else data.pairs()[name]
 
 
@@ -28,107 +34,100 @@ def tie(case: str) -> str:
     return hashlib.sha256(case.encode()).hexdigest()
 
 
-def row(system: str, model: str, run: int, case: dict, final: dict, verdict: str, calls: list[dict], objections=()) -> dict:
-    quotes = [(final["warning_quote"], case["warning"]), (final["report_quote"], case["report"])]
-    given = [authentic(q, s) for q, s in quotes if q]
-    return {"system": system, "model": model, "run": run, "case": case["id"], "verdict": verdict, "confidence": final["confidence"],
-            "warning_quote": final["warning_quote"], "report_quote": final["report_quote"], "quotes": len(given), "quotes_authentic": sum(given),
-            "objections": [o.text for o in objections], "calls": len(calls), "input_tokens": sum(c["input_tokens"] for c in calls),
-            "output_tokens": sum(c["output_tokens"] for c in calls), "seconds": round(sum(c["seconds"] for c in calls), 3),
-            "usd": sum(c["usd"] for c in calls)}
+def row(system: str, model: str, case: dict, last: dict, verdict: str, calls: list[dict], objections=()) -> dict:
+    a = last["answer"]
+    return {"system": system, "model": model, "case": case["id"], "verdict": verdict, "confidence": last["confidence"],
+            "report_quote": a["report_quote"], "quote_authentic": authentic(a["report_quote"], case["report"]) if a["report_quote"] else None,
+            "objections": [o.text for o in objections], "calls": len(calls)} | {
+        k: round(sum(c[k] for c in calls), 3) for k in ("input_tokens", "output_tokens", "seconds")}
 
 
-def checked(asker: Asker, name: str, run: int, case: dict, first: dict, without=(), hand_over=True) -> tuple[dict, str, list, list]:
+def checked(asker: Asker, case: dict, first: dict, without=(), hand_over=True) -> tuple[dict, str, list, list]:
     """First answer, fixed checks, and a second look only if they object."""
     found = object_to(first["answer"], case["warning"], case["report"], without)
     if not found:
-        return first["answer"], first["answer"]["verdict"], [first], found
+        return first, first["answer"]["verdict"], [first], found
     key = hashlib.sha256("|".join(o.text for o in found).encode()).hexdigest()[:8]
-    again = asker.ask(name, case["id"], f"{run}-objected-{key}", prompts.second(case, first["answer"], found))
+    again = asker.ask(case["id"], f"objected-{key}", prompts.second(case, first["answer"], found))
     stands = not hand_over or settled(again["answer"], case["report"])
-    return again["answer"], again["answer"]["verdict"] if stands else "UNSURE", [first, again], found
+    return again, again["answer"]["verdict"] if stands else "UNSURE", [first, again], found
 
 
-def one_run(asker: Asker, pool: ThreadPoolExecutor, cases: list[dict], name: str, n: int) -> list[dict]:
-    out = []
-    firsts = list(pool.map(lambda c: asker.ask(name, c["id"], f"{n}-first", prompts.first(c)), cases))
-    seconds = list(pool.map(lambda c, f: asker.ask(name, c["id"], f"{n}-second", prompts.second(c, f["answer"])), cases, firsts))
+def as_in_evaluation_1(asker: Asker, cases: list[dict]) -> list[dict]:
+    """One word per case, for the comparison with the archived Claude answers."""
+    answers = [asker.ask(c["id"], "one word", prompts.as_in_evaluation_1(c), one_word=True) for c in cases]
+    return [row("once", asker.name, c, a, a["answer"]["verdict"], [a]) for c, a in zip(cases, answers, strict=True)]
 
-    def with_checks(**options) -> list[tuple]:
-        return list(pool.map(lambda c, f: checked(asker, name, n, c, f, **options), cases, firsts))
 
-    full = with_checks()
+def run(asker: Asker, cases: list[dict], once: bool = False) -> list[dict]:
+    """`once` is for the larger model, which only gives a first answer."""
+    name, out = asker.name, []
+    firsts = [asker.ask(c["id"], "first", prompts.first(c)) for c in cases]
+    out += [row("once", name, c, f, f["answer"]["verdict"], [f]) for c, f in zip(cases, firsts, strict=True)]
+    if once:
+        return out
+    full = [checked(asker, c, f) for c, f in zip(cases, firsts, strict=True)]
+    seconds = [asker.ask(c["id"], "second", prompts.second(c, f["answer"])) for c, f in zip(cases, firsts, strict=True)]
     # As many second looks as the checks caused, spent where the model itself was least sure.
     looks = sum(len(calls) == 2 for _, _, calls, _ in full)
-    order = sorted(range(len(cases)), key=lambda i: (firsts[i]["answer"]["confidence"], tie(cases[i]["id"])))
-    twice = set(order[:looks])
-    for i, (c, f, s, (final, verdict, calls, found)) in enumerate(zip(cases, firsts, seconds, full, strict=True)):
+    twice = set(sorted(range(len(cases)), key=lambda i: (firsts[i]["confidence"], tie(cases[i]["id"])))[:looks])
+    for i, (c, f, s, (last, verdict, calls, found)) in enumerate(zip(cases, firsts, seconds, full, strict=True)):
         m = s if i in twice else f
-        out.append(row("once", name, n, c, f["answer"], f["answer"]["verdict"], [f]))
-        out.append(row("twice", name, n, c, s["answer"], s["answer"]["verdict"], [f, s]))
-        out.append(row("twice, same budget", name, n, c, m["answer"], m["answer"]["verdict"], [f, s] if i in twice else [f]))
-        out.append(row("checked", name, n, c, final, verdict, calls, found))
-    if name.endswith("small"):
-        variants = {k: {"without": w} for k, w in ABLATIONS.items()} | {"no handing over": {"hand_over": False}}
-        for label, options in variants.items():
-            for c, (final, verdict, calls, found) in zip(cases, with_checks(**options), strict=True):
-                out.append(row(f"checked, {label}", name, n, c, final, verdict, calls, found))
+        out.append(row("twice", name, c, s, s["answer"]["verdict"], [f, s]))
+        out.append(row("twice, same budget", name, c, m, m["answer"]["verdict"], [f, s] if i in twice else [f]))
+        out.append(row("checked", name, c, last, verdict, calls, found))
+    for label, options in ABLATIONS.items():
+        for c, f in zip(cases, firsts, strict=True):
+            last, verdict, calls, found = checked(asker, c, f, **options)
+            out.append(row(f"checked, {label}", name, c, last, verdict, calls, found))
     return out
 
 
-def run(asker: Asker, cases: list[dict]) -> list[dict]:
-    with ThreadPoolExecutor(asker.config["workers"]) as pool:
-        return [r for name in asker.config["models"] for n in range(1, asker.config["runs"][name] + 1) for r in one_run(asker, pool, cases, name, n)]
-
-
-def made_up(model: str, prompt: str, config: dict) -> dict:
+def made_up(prompt: str, one_word: bool = False) -> dict:
     """Random answers, to test the machinery. They say nothing about any model."""
-    r = random.Random(f"{model}{prompt}{random.random()}")
     report = prompt.split("REPORT ABOVE IT:\n")[1].split("\n\n---")[0]
-    text = json.dumps({"verdict": r.choice(data.VERDICTS), "warning_quote": "", "report_quote": r.choice((report[:25], "not in the report")),
-                       "reason": "made up", "confidence": r.randint(0, 100)})
-    return {"text": text, "stop": "made up", "model": "made up", "input_tokens": len(prompt) // 4, "output_tokens": 300, "cached_tokens": 0, "cache_write_tokens": 0}
+    text = json.dumps({"report_quote": random.choice((report[:25], "not in the report")), "reason": "made up",
+                       "verdict": random.choice(data.VERDICTS)})
+    text = random.choice(("Intact", "Softened", "Reversed", "Silent", "Unsure")) if one_word else text
+    return {"text": text, "stop": "made up", "confidence": random.uniform(0, 100), "input_tokens": len(prompt) // 4, "output_tokens": 90, "seconds": 0.0}
 
 
-def plan() -> dict:
-    """Expected tokens: 4 characters a token plus a third for newer tokenizers, and 350 tokens of thinking and answer."""
-    answer = {"verdict": "INTACT", "warning_quote": "x" * 90, "report_quote": "x" * 90, "reason": "x" * 120, "confidence": 90}
-    out = {"models": {}, "cap_usd": CONFIG["cap_usd"]}
-    for name, m in CONFIG["models"].items():
-        calls = tokens_in = tokens_out = 0
-        usd = top = 0.0
-        for c in (c for p in ("build", "resolution", "feasibility") for c in part(p)):
-            first, second = prompts.first(c), prompts.second(c, answer)
-            looks = [(first, 1.0), (second, 1.0), (second + "x" * 400, 0.6)]  # the checks object to about 6 in 10 first answers
-            looks += [(second + "x" * 400, 0.4)] * (len(GROUPS) if name.endswith("small") else 0)  # a second look with fewer objections
-            for prompt, share in looks:
-                n = CONFIG["runs"][name] * share
-                t = len(prompt) / 4 * 1.33 + 250
-                calls, tokens_in, tokens_out = calls + n, tokens_in + n * t, tokens_out + n * 350
-                usd += n * (t * m["usd_per_million"]["input"] + 350 * m["usd_per_million"]["output"]) / 1e6
-                top += CONFIG["runs"][name] * worst(m, prompt, OVERHEAD, CONFIG["max_output_tokens"])
-        out["models"][name] = {"id": m["id"], "calls": round(calls), "input_tokens": round(tokens_in), "output_tokens": round(tokens_out),
-                               "expected_usd": round(usd, 2), "if_every_call_were_the_worst_usd": round(top, 2)}
-    return out
+def computer(asker: Asker) -> dict:
+    """What the run needed and what it ran on."""
+    chip = [x.split(":")[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")] if Path("/proc/cpuinfo").exists() else []
+    packages = ("llama-cpp-python", "numpy", "onnxruntime")
+    size = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6  # kilobytes on Linux
+    return {"model": CONFIG["models"][asker.name], "settings": {k: CONFIG[k] for k in ("context", "threads", "max_output_tokens", "temperature", "seed")},
+            "processor": chip[0] if chip else platform.processor(), "cores": os.cpu_count(), "system": platform.platform(), "python": platform.python_version(),
+            "packages": {p: version(p) for p in packages}, "most memory used, GB": round(size, 1), "answers": len(asker.done),
+            "hours of inference": round(sum(e["seconds"] for e in asker.done.values()) / 3600, 2), "finished": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("what", choices=("plan", "rehearse", "paid"))
-    p.add_argument("part", nargs="?", choices=("build", "resolution", "feasibility"), default="feasibility")
+    p.add_argument("what", choices=("rehearse", "local"))
+    p.add_argument("part", choices=("build", "resolution", "feasibility", "evaluation1"))
+    p.add_argument("model", nargs="?", choices=tuple(CONFIG["models"]))
+    p.add_argument("--gguf", type=Path, help="folder with the model files named in config.json")
     p.add_argument("--out", type=Path)
     a = p.parse_args()
-    if a.what == "plan":
-        print(json.dumps(plan(), indent=1))
-        return
-    if a.what == "rehearse" and a.out is None:
-        p.error("rehearse needs --out, so that made-up answers never land next to real ones")
+    if (a.what == "rehearse") != (a.out is not None):
+        p.error("rehearse needs --out, and a real run doesn't take it, so that made-up answers never land next to real ones")
+    if a.what == "local" and not (a.model and a.gguf):
+        p.error("local needs a model and --gguf")
+    if a.what == "local" and a.part != "build":
+        from experiments.evidence_checks import seal
+        if not seal.SEAL.exists() or seal.changed():
+            p.error("everything that decides a result must be sealed first, and unchanged since")
     folder = a.out or HERE / "results" / a.part
-    asker = Asker(folder, call={"anthropic": made_up, "openai": made_up} if a.what == "rehearse" else None)
-    rows = run(asker, part(a.part))
-    with (folder / "predictions.jsonl").open("w", encoding="utf-8") as f:
-        f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-    print(f"{len(rows)} predictions in {folder}. " + ", ".join(f"{v}: ${asker.ledger.spent(v):.4f} of ${c:.2f}" for v, c in asker.ledger.caps.items()))
+    for name in [a.model] if a.model else CONFIG["models"]:
+        asker = Asker(name, folder, made_up if a.what == "rehearse" else load(name, a.gguf))
+        rows = as_in_evaluation_1(asker, part(a.part)) if a.part == "evaluation1" else run(asker, part(a.part), once=name not in SMALL)
+        with (folder / f"predictions-{name}.jsonl").open("w", encoding="utf-8") as f:
+            f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+        if a.what == "local":
+            (folder / f"computer-{name}.json").write_text(json.dumps(computer(asker), indent=1) + "\n", encoding="utf-8")
+        print(f"{name}: {len(rows)} predictions from {len(asker.done)} answers in {folder}")
 
 
 if __name__ == "__main__":

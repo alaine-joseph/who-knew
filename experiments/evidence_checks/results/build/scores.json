@@ -1,0 +1,3523 @@
+{
+ "what this is": "Development results of local models on the author's own labels. Not independent validation",
+ "cases": {
+  "all": 39,
+  "warnings": 28,
+  "damaged": 26,
+  "damaged critical": 0,
+  "labels": {
+   "INTACT": 13,
+   "SOFTENED": 12,
+   "REVERSED": 10,
+   "SILENT": 4
+  }
+ },
+ "systems": {
+  "rules": {
+   "balanced error": {
+    "%": 7.7,
+    "interval": [
+     0.0,
+     19.2
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 2,
+    "n": 13,
+    "%": 15.4,
+    "interval": [
+     0.0,
+     38.5
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.7,
+     94.6
+    ]
+   },
+   "answered, of damaged": {
+    "k": 24,
+    "n": 26,
+    "%": 92.3,
+    "interval": [
+     82.1,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 9,
+    "n": 13,
+    "%": 69.2,
+    "interval": [
+     42.8,
+     92.3
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 24,
+    "n": 26,
+    "%": 92.3,
+    "interval": [
+     82.1,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 24,
+    "n": 26,
+    "%": 92.3,
+    "interval": [
+     81.5,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 31,
+    "n": 39,
+    "%": 79.5,
+    "interval": [
+     67.5,
+     90.2
+    ]
+   },
+   "right side, of answered": {
+    "k": 31,
+    "n": 33,
+    "%": 93.9,
+    "interval": [
+     84.8,
+     100.0
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 24,
+    "n": 39,
+    "%": 61.5,
+    "interval": [
+     44.7,
+     78.0
+    ]
+   },
+   "macro F1 %": 65.9,
+   "each verdict": {
+    "INTACT": {
+     "right": 7,
+     "said": 7,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 53.8,
+     "F1 %": 70.0
+    },
+    "SOFTENED": {
+     "right": 8,
+     "said": 11,
+     "true": 12,
+     "precision %": 72.7,
+     "recall %": 66.7,
+     "F1 %": 69.6
+    },
+    "REVERSED": {
+     "right": 5,
+     "said": 6,
+     "true": 10,
+     "precision %": 83.3,
+     "recall %": 50.0,
+     "F1 %": 62.5
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 9,
+     "true": 4,
+     "precision %": 44.4,
+     "recall %": 100.0,
+     "F1 %": 61.5
+    }
+   }
+  },
+  "entailment": {
+   "balanced error": {
+    "%": 9.6,
+    "interval": [
+     1.8,
+     20.3
+    ]
+   },
+   "missed, of damaged": {
+    "k": 3,
+    "n": 26,
+    "%": 11.5,
+    "interval": [
+     0.0,
+     25.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 1,
+    "n": 13,
+    "%": 7.7,
+    "interval": [
+     0.0,
+     25.0
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 23,
+    "n": 26,
+    "%": 88.5,
+    "interval": [
+     75.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 23,
+    "n": 24,
+    "%": 95.8,
+    "interval": [
+     85.7,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 35,
+    "n": 39,
+    "%": 89.7,
+    "interval": [
+     79.5,
+     97.5
+    ]
+   },
+   "right side, of answered": {
+    "k": 35,
+    "n": 39,
+    "%": 89.7,
+    "interval": [
+     79.5,
+     97.5
+    ]
+   }
+  },
+  "gemma-12b, once": {
+   "balanced error": {
+    "%": 3.8,
+    "interval": [
+     0.0,
+     12.5
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 1,
+    "n": 13,
+    "%": 7.7,
+    "interval": [
+     0.0,
+     25.0
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 26,
+    "n": 27,
+    "%": 96.3,
+    "interval": [
+     87.5,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 38,
+    "n": 39,
+    "%": 97.4,
+    "interval": [
+     91.4,
+     100.0
+    ]
+   },
+   "right side, of answered": {
+    "k": 38,
+    "n": 39,
+    "%": 97.4,
+    "interval": [
+     91.4,
+     100.0
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.8,
+     94.7
+    ]
+   },
+   "macro F1 %": 82.1,
+   "each verdict": {
+    "INTACT": {
+     "right": 12,
+     "said": 12,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 92.3,
+     "F1 %": 96.0
+    },
+    "SOFTENED": {
+     "right": 9,
+     "said": 10,
+     "true": 12,
+     "precision %": 90.0,
+     "recall %": 75.0,
+     "F1 %": 81.8
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 8,
+     "true": 10,
+     "precision %": 100.0,
+     "recall %": 80.0,
+     "F1 %": 88.9
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 9,
+     "true": 4,
+     "precision %": 44.4,
+     "recall %": 100.0,
+     "F1 %": 61.5
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 34,
+    "n": 34,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.87,
+   "calls": 39,
+   "input_tokens": 33453,
+   "output_tokens": 1736,
+   "seconds": 716,
+   "seconds per case, median": 16.4,
+   "seconds per case, 95th percentile": 24.9
+  },
+  "granite-3b, once": {
+   "balanced error": {
+    "%": 23.1,
+    "interval": [
+     9.1,
+     36.7
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 6,
+    "n": 13,
+    "%": 46.2,
+    "interval": [
+     18.2,
+     73.3
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 26,
+    "n": 32,
+    "%": 81.2,
+    "interval": [
+     68.0,
+     93.3
+    ]
+   },
+   "right side, of all": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.0,
+     94.9
+    ]
+   },
+   "right side, of answered": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.0,
+     94.9
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 22,
+    "n": 39,
+    "%": 56.4,
+    "interval": [
+     41.7,
+     71.4
+    ]
+   },
+   "macro F1 %": 55.0,
+   "each verdict": {
+    "INTACT": {
+     "right": 7,
+     "said": 7,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 53.8,
+     "F1 %": 70.0
+    },
+    "SOFTENED": {
+     "right": 3,
+     "said": 4,
+     "true": 12,
+     "precision %": 75.0,
+     "recall %": 25.0,
+     "F1 %": 37.5
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 12,
+     "true": 10,
+     "precision %": 66.7,
+     "recall %": 80.0,
+     "F1 %": 72.7
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 16,
+     "true": 4,
+     "precision %": 25.0,
+     "recall %": 100.0,
+     "F1 %": 40.0
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.63,
+   "calls": 39,
+   "input_tokens": 34766,
+   "output_tokens": 1916,
+   "seconds": 260,
+   "seconds per case, median": 6.2,
+   "seconds per case, 95th percentile": 7.4
+  },
+  "granite-3b, twice": {
+   "balanced error": {
+    "%": 19.2,
+    "interval": [
+     6.2,
+     33.3
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 5,
+    "n": 13,
+    "%": 38.5,
+    "interval": [
+     12.5,
+     66.7
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 26,
+    "n": 31,
+    "%": 83.9,
+    "interval": [
+     71.4,
+     96.0
+    ]
+   },
+   "right side, of all": {
+    "k": 34,
+    "n": 39,
+    "%": 87.2,
+    "interval": [
+     76.7,
+     97.1
+    ]
+   },
+   "right side, of answered": {
+    "k": 34,
+    "n": 39,
+    "%": 87.2,
+    "interval": [
+     76.7,
+     97.1
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 22,
+    "n": 39,
+    "%": 56.4,
+    "interval": [
+     42.5,
+     70.7
+    ]
+   },
+   "macro F1 %": 54.4,
+   "each verdict": {
+    "INTACT": {
+     "right": 8,
+     "said": 8,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 61.5,
+     "F1 %": 76.2
+    },
+    "SOFTENED": {
+     "right": 2,
+     "said": 2,
+     "true": 12,
+     "precision %": 100.0,
+     "recall %": 16.7,
+     "F1 %": 28.6
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 11,
+     "true": 10,
+     "precision %": 72.7,
+     "recall %": 80.0,
+     "F1 %": 76.2
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 18,
+     "true": 4,
+     "precision %": 22.2,
+     "recall %": 100.0,
+     "F1 %": 36.4
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.64,
+   "calls": 78,
+   "input_tokens": 72922,
+   "output_tokens": 3863,
+   "seconds": 586,
+   "seconds per case, median": 14.5,
+   "seconds per case, 95th percentile": 17.7
+  },
+  "granite-3b, twice, same budget": {
+   "balanced error": {
+    "%": 19.2,
+    "interval": [
+     6.2,
+     33.3
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 5,
+    "n": 13,
+    "%": 38.5,
+    "interval": [
+     12.5,
+     66.7
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 26,
+    "n": 31,
+    "%": 83.9,
+    "interval": [
+     71.4,
+     96.0
+    ]
+   },
+   "right side, of all": {
+    "k": 34,
+    "n": 39,
+    "%": 87.2,
+    "interval": [
+     76.7,
+     97.1
+    ]
+   },
+   "right side, of answered": {
+    "k": 34,
+    "n": 39,
+    "%": 87.2,
+    "interval": [
+     76.7,
+     97.1
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 22,
+    "n": 39,
+    "%": 56.4,
+    "interval": [
+     42.5,
+     70.7
+    ]
+   },
+   "macro F1 %": 54.4,
+   "each verdict": {
+    "INTACT": {
+     "right": 8,
+     "said": 8,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 61.5,
+     "F1 %": 76.2
+    },
+    "SOFTENED": {
+     "right": 2,
+     "said": 2,
+     "true": 12,
+     "precision %": 100.0,
+     "recall %": 16.7,
+     "F1 %": 28.6
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 11,
+     "true": 10,
+     "precision %": 72.7,
+     "recall %": 80.0,
+     "F1 %": 76.2
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 18,
+     "true": 4,
+     "precision %": 22.2,
+     "recall %": 100.0,
+     "F1 %": 36.4
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.59,
+   "calls": 52,
+   "input_tokens": 47433,
+   "output_tokens": 2548,
+   "seconds": 365,
+   "seconds per case, median": 6.7,
+   "seconds per case, 95th percentile": 14.9
+  },
+  "granite-3b, checked": {
+   "balanced error": {
+    "%": 26.9,
+    "interval": [
+     12.5,
+     40.6
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 7,
+    "n": 13,
+    "%": 53.8,
+    "interval": [
+     25.0,
+     81.2
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 26,
+    "n": 33,
+    "%": 78.8,
+    "interval": [
+     65.5,
+     91.2
+    ]
+   },
+   "right side, of all": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.8,
+     92.7
+    ]
+   },
+   "right side, of answered": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.8,
+     92.7
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 23,
+    "n": 39,
+    "%": 59.0,
+    "interval": [
+     43.6,
+     74.4
+    ]
+   },
+   "macro F1 %": 58.2,
+   "each verdict": {
+    "INTACT": {
+     "right": 6,
+     "said": 6,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 46.2,
+     "F1 %": 63.2
+    },
+    "SOFTENED": {
+     "right": 5,
+     "said": 7,
+     "true": 12,
+     "precision %": 71.4,
+     "recall %": 41.7,
+     "F1 %": 52.6
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 12,
+     "true": 10,
+     "precision %": 66.7,
+     "recall %": 80.0,
+     "F1 %": 72.7
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 14,
+     "true": 4,
+     "precision %": 28.6,
+     "recall %": 100.0,
+     "F1 %": 44.4
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.64,
+   "calls": 52,
+   "input_tokens": 48404,
+   "output_tokens": 2565,
+   "seconds": 391,
+   "seconds per case, median": 6.7,
+   "seconds per case, 95th percentile": 17.4
+  },
+  "granite-3b, checked, no facts": {
+   "balanced error": {
+    "%": 26.9,
+    "interval": [
+     12.5,
+     40.6
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 7,
+    "n": 13,
+    "%": 53.8,
+    "interval": [
+     25.0,
+     81.2
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 26,
+    "n": 33,
+    "%": 78.8,
+    "interval": [
+     65.5,
+     91.2
+    ]
+   },
+   "right side, of all": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.8,
+     92.7
+    ]
+   },
+   "right side, of answered": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.8,
+     92.7
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 21,
+    "n": 39,
+    "%": 53.8,
+    "interval": [
+     38.9,
+     68.4
+    ]
+   },
+   "macro F1 %": 52.8,
+   "each verdict": {
+    "INTACT": {
+     "right": 6,
+     "said": 6,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 46.2,
+     "F1 %": 63.2
+    },
+    "SOFTENED": {
+     "right": 3,
+     "said": 5,
+     "true": 12,
+     "precision %": 60.0,
+     "recall %": 25.0,
+     "F1 %": 35.3
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 12,
+     "true": 10,
+     "precision %": 66.7,
+     "recall %": 80.0,
+     "F1 %": 72.7
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 16,
+     "true": 4,
+     "precision %": 25.0,
+     "recall %": 100.0,
+     "F1 %": 40.0
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.66,
+   "calls": 40,
+   "input_tokens": 35817,
+   "output_tokens": 1973,
+   "seconds": 271,
+   "seconds per case, median": 6.2,
+   "seconds per case, 95th percentile": 8.7
+  },
+  "granite-3b, checked, no severity": {
+   "balanced error": {
+    "%": 23.1,
+    "interval": [
+     9.1,
+     36.7
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 6,
+    "n": 13,
+    "%": 46.2,
+    "interval": [
+     18.2,
+     73.3
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 26,
+    "n": 32,
+    "%": 81.2,
+    "interval": [
+     68.0,
+     93.3
+    ]
+   },
+   "right side, of all": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.0,
+     94.9
+    ]
+   },
+   "right side, of answered": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.0,
+     94.9
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 24,
+    "n": 39,
+    "%": 61.5,
+    "interval": [
+     46.2,
+     76.3
+    ]
+   },
+   "macro F1 %": 60.7,
+   "each verdict": {
+    "INTACT": {
+     "right": 7,
+     "said": 7,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 53.8,
+     "F1 %": 70.0
+    },
+    "SOFTENED": {
+     "right": 5,
+     "said": 6,
+     "true": 12,
+     "precision %": 83.3,
+     "recall %": 41.7,
+     "F1 %": 55.6
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 12,
+     "true": 10,
+     "precision %": 66.7,
+     "recall %": 80.0,
+     "F1 %": 72.7
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 14,
+     "true": 4,
+     "precision %": 28.6,
+     "recall %": 100.0,
+     "F1 %": 44.4
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.59,
+   "calls": 51,
+   "input_tokens": 47353,
+   "output_tokens": 2508,
+   "seconds": 380,
+   "seconds per case, median": 6.5,
+   "seconds per case, 95th percentile": 17.1
+  },
+  "granite-3b, checked, no action": {
+   "balanced error": {
+    "%": 26.9,
+    "interval": [
+     12.5,
+     40.6
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 7,
+    "n": 13,
+    "%": 53.8,
+    "interval": [
+     25.0,
+     81.2
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 26,
+    "n": 33,
+    "%": 78.8,
+    "interval": [
+     65.5,
+     91.2
+    ]
+   },
+   "right side, of all": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.8,
+     92.7
+    ]
+   },
+   "right side, of answered": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.8,
+     92.7
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 23,
+    "n": 39,
+    "%": 59.0,
+    "interval": [
+     43.6,
+     74.4
+    ]
+   },
+   "macro F1 %": 58.2,
+   "each verdict": {
+    "INTACT": {
+     "right": 6,
+     "said": 6,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 46.2,
+     "F1 %": 63.2
+    },
+    "SOFTENED": {
+     "right": 5,
+     "said": 7,
+     "true": 12,
+     "precision %": 71.4,
+     "recall %": 41.7,
+     "F1 %": 52.6
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 12,
+     "true": 10,
+     "precision %": 66.7,
+     "recall %": 80.0,
+     "F1 %": 72.7
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 14,
+     "true": 4,
+     "precision %": 28.6,
+     "recall %": 100.0,
+     "F1 %": 44.4
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.64,
+   "calls": 52,
+   "input_tokens": 48404,
+   "output_tokens": 2565,
+   "seconds": 391,
+   "seconds per case, median": 6.7,
+   "seconds per case, 95th percentile": 17.4
+  },
+  "granite-3b, checked, no handing over": {
+   "balanced error": {
+    "%": 26.9,
+    "interval": [
+     12.5,
+     40.6
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 7,
+    "n": 13,
+    "%": 53.8,
+    "interval": [
+     25.0,
+     81.2
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 26,
+    "n": 33,
+    "%": 78.8,
+    "interval": [
+     65.5,
+     91.2
+    ]
+   },
+   "right side, of all": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.8,
+     92.7
+    ]
+   },
+   "right side, of answered": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.8,
+     92.7
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 23,
+    "n": 39,
+    "%": 59.0,
+    "interval": [
+     43.6,
+     74.4
+    ]
+   },
+   "macro F1 %": 58.2,
+   "each verdict": {
+    "INTACT": {
+     "right": 6,
+     "said": 6,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 46.2,
+     "F1 %": 63.2
+    },
+    "SOFTENED": {
+     "right": 5,
+     "said": 7,
+     "true": 12,
+     "precision %": 71.4,
+     "recall %": 41.7,
+     "F1 %": 52.6
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 12,
+     "true": 10,
+     "precision %": 66.7,
+     "recall %": 80.0,
+     "F1 %": 72.7
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 14,
+     "true": 4,
+     "precision %": 28.6,
+     "recall %": 100.0,
+     "F1 %": 44.4
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.64,
+   "calls": 52,
+   "input_tokens": 48404,
+   "output_tokens": 2565,
+   "seconds": 391,
+   "seconds per case, median": 6.7,
+   "seconds per case, 95th percentile": 17.4
+  },
+  "ministral-3b, once": {
+   "balanced error": {
+    "%": 7.7,
+    "interval": [
+     0.0,
+     17.4
+    ]
+   },
+   "missed, of damaged": {
+    "k": 2,
+    "n": 26,
+    "%": 7.7,
+    "interval": [
+     0.0,
+     20.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 1,
+    "n": 13,
+    "%": 7.7,
+    "interval": [
+     0.0,
+     25.0
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 24,
+    "n": 26,
+    "%": 92.3,
+    "interval": [
+     80.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 24,
+    "n": 25,
+    "%": 96.0,
+    "interval": [
+     87.0,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 36,
+    "n": 39,
+    "%": 92.3,
+    "interval": [
+     82.9,
+     100.0
+    ]
+   },
+   "right side, of answered": {
+    "k": 36,
+    "n": 39,
+    "%": 92.3,
+    "interval": [
+     82.9,
+     100.0
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 28,
+    "n": 39,
+    "%": 71.8,
+    "interval": [
+     57.5,
+     85.0
+    ]
+   },
+   "macro F1 %": 69.2,
+   "each verdict": {
+    "INTACT": {
+     "right": 12,
+     "said": 14,
+     "true": 13,
+     "precision %": 85.7,
+     "recall %": 92.3,
+     "F1 %": 88.9
+    },
+    "SOFTENED": {
+     "right": 5,
+     "said": 6,
+     "true": 12,
+     "precision %": 83.3,
+     "recall %": 41.7,
+     "F1 %": 55.6
+    },
+    "REVERSED": {
+     "right": 7,
+     "said": 7,
+     "true": 10,
+     "precision %": 100.0,
+     "recall %": 70.0,
+     "F1 %": 82.4
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 12,
+     "true": 4,
+     "precision %": 33.3,
+     "recall %": 100.0,
+     "F1 %": 50.0
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.78,
+   "calls": 39,
+   "input_tokens": 54215,
+   "output_tokens": 1859,
+   "seconds": 265,
+   "seconds per case, median": 6.0,
+   "seconds per case, 95th percentile": 7.9
+  },
+  "ministral-3b, twice": {
+   "balanced error": {
+    "%": 11.5,
+    "interval": [
+     1.8,
+     23.9
+    ]
+   },
+   "missed, of damaged": {
+    "k": 2,
+    "n": 26,
+    "%": 7.7,
+    "interval": [
+     0.0,
+     20.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 2,
+    "n": 13,
+    "%": 15.4,
+    "interval": [
+     0.0,
+     38.5
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 38,
+    "n": 39,
+    "%": 97.4,
+    "interval": [
+     92.1,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 25,
+    "n": 26,
+    "%": 96.2,
+    "interval": [
+     88.5,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 23,
+    "n": 26,
+    "%": 88.5,
+    "interval": [
+     75.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 23,
+    "n": 25,
+    "%": 92.0,
+    "interval": [
+     80.0,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 34,
+    "n": 39,
+    "%": 87.2,
+    "interval": [
+     76.3,
+     97.1
+    ]
+   },
+   "right side, of answered": {
+    "k": 34,
+    "n": 38,
+    "%": 89.5,
+    "interval": [
+     78.9,
+     97.5
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 29,
+    "n": 39,
+    "%": 74.4,
+    "interval": [
+     61.0,
+     86.8
+    ]
+   },
+   "macro F1 %": 72.6,
+   "each verdict": {
+    "INTACT": {
+     "right": 11,
+     "said": 13,
+     "true": 13,
+     "precision %": 84.6,
+     "recall %": 84.6,
+     "F1 %": 84.6
+    },
+    "SOFTENED": {
+     "right": 5,
+     "said": 5,
+     "true": 12,
+     "precision %": 100.0,
+     "recall %": 41.7,
+     "F1 %": 58.8
+    },
+    "REVERSED": {
+     "right": 9,
+     "said": 10,
+     "true": 10,
+     "precision %": 90.0,
+     "recall %": 90.0,
+     "F1 %": 90.0
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 10,
+     "true": 4,
+     "precision %": 40.0,
+     "recall %": 100.0,
+     "F1 %": 57.1
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.88,
+   "calls": 78,
+   "input_tokens": 111537,
+   "output_tokens": 4051,
+   "seconds": 628,
+   "seconds per case, median": 14.7,
+   "seconds per case, 95th percentile": 21.0
+  },
+  "ministral-3b, twice, same budget": {
+   "balanced error": {
+    "%": 5.8,
+    "interval": [
+     0.0,
+     14.6
+    ]
+   },
+   "missed, of damaged": {
+    "k": 1,
+    "n": 26,
+    "%": 3.8,
+    "interval": [
+     0.0,
+     13.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 1,
+    "n": 13,
+    "%": 7.7,
+    "interval": [
+     0.0,
+     25.0
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 38,
+    "n": 39,
+    "%": 97.4,
+    "interval": [
+     92.1,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 25,
+    "n": 26,
+    "%": 96.2,
+    "interval": [
+     88.5,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 24,
+    "n": 26,
+    "%": 92.3,
+    "interval": [
+     81.5,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 24,
+    "n": 25,
+    "%": 96.0,
+    "interval": [
+     87.0,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 36,
+    "n": 39,
+    "%": 92.3,
+    "interval": [
+     83.8,
+     100.0
+    ]
+   },
+   "right side, of answered": {
+    "k": 36,
+    "n": 38,
+    "%": 94.7,
+    "interval": [
+     86.8,
+     100.0
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 30,
+    "n": 39,
+    "%": 76.9,
+    "interval": [
+     63.2,
+     89.5
+    ]
+   },
+   "macro F1 %": 75.4,
+   "each verdict": {
+    "INTACT": {
+     "right": 12,
+     "said": 13,
+     "true": 13,
+     "precision %": 92.3,
+     "recall %": 92.3,
+     "F1 %": 92.3
+    },
+    "SOFTENED": {
+     "right": 6,
+     "said": 7,
+     "true": 12,
+     "precision %": 85.7,
+     "recall %": 50.0,
+     "F1 %": 63.2
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 8,
+     "true": 10,
+     "precision %": 100.0,
+     "recall %": 80.0,
+     "F1 %": 88.9
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 10,
+     "true": 4,
+     "precision %": 40.0,
+     "recall %": 100.0,
+     "F1 %": 57.1
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.81,
+   "calls": 51,
+   "input_tokens": 71852,
+   "output_tokens": 2546,
+   "seconds": 371,
+   "seconds per case, median": 6.4,
+   "seconds per case, 95th percentile": 17.3
+  },
+  "ministral-3b, checked": {
+   "balanced error": {
+    "%": 3.8,
+    "interval": [
+     0.0,
+     12.5
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 1,
+    "n": 13,
+    "%": 7.7,
+    "interval": [
+     0.0,
+     25.0
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.0,
+     95.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 20,
+    "n": 26,
+    "%": 76.9,
+    "interval": [
+     60.9,
+     92.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 20,
+    "n": 26,
+    "%": 76.9,
+    "interval": [
+     60.9,
+     92.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 20,
+    "n": 21,
+    "%": 95.2,
+    "interval": [
+     83.3,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.7,
+     92.5
+    ]
+   },
+   "right side, of answered": {
+    "k": 32,
+    "n": 33,
+    "%": 97.0,
+    "interval": [
+     89.7,
+     100.0
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 30,
+    "n": 39,
+    "%": 76.9,
+    "interval": [
+     63.2,
+     89.2
+    ]
+   },
+   "macro F1 %": 83.5,
+   "each verdict": {
+    "INTACT": {
+     "right": 12,
+     "said": 12,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 92.3,
+     "F1 %": 96.0
+    },
+    "SOFTENED": {
+     "right": 7,
+     "said": 9,
+     "true": 12,
+     "precision %": 77.8,
+     "recall %": 58.3,
+     "F1 %": 66.7
+    },
+    "REVERSED": {
+     "right": 7,
+     "said": 7,
+     "true": 10,
+     "precision %": 100.0,
+     "recall %": 70.0,
+     "F1 %": 82.4
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 5,
+     "true": 4,
+     "precision %": 80.0,
+     "recall %": 100.0,
+     "F1 %": 88.9
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 38,
+    "n": 38,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.88,
+   "calls": 51,
+   "input_tokens": 72678,
+   "output_tokens": 2557,
+   "seconds": 394,
+   "seconds per case, median": 6.8,
+   "seconds per case, 95th percentile": 19.9
+  },
+  "ministral-3b, checked, no facts": {
+   "balanced error": {
+    "%": 9.6,
+    "interval": [
+     0.0,
+     20.8
+    ]
+   },
+   "missed, of damaged": {
+    "k": 1,
+    "n": 26,
+    "%": 3.8,
+    "interval": [
+     0.0,
+     13.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 2,
+    "n": 13,
+    "%": 15.4,
+    "interval": [
+     0.0,
+     37.5
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 26,
+    "n": 26,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 25,
+    "n": 26,
+    "%": 96.2,
+    "interval": [
+     87.0,
+     100.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 25,
+    "n": 27,
+    "%": 92.6,
+    "interval": [
+     80.8,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 36,
+    "n": 39,
+    "%": 92.3,
+    "interval": [
+     82.9,
+     100.0
+    ]
+   },
+   "right side, of answered": {
+    "k": 36,
+    "n": 39,
+    "%": 92.3,
+    "interval": [
+     82.9,
+     100.0
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 28,
+    "n": 39,
+    "%": 71.8,
+    "interval": [
+     57.1,
+     84.6
+    ]
+   },
+   "macro F1 %": 70.1,
+   "each verdict": {
+    "INTACT": {
+     "right": 11,
+     "said": 12,
+     "true": 13,
+     "precision %": 91.7,
+     "recall %": 84.6,
+     "F1 %": 88.0
+    },
+    "SOFTENED": {
+     "right": 6,
+     "said": 8,
+     "true": 12,
+     "precision %": 75.0,
+     "recall %": 50.0,
+     "F1 %": 60.0
+    },
+    "REVERSED": {
+     "right": 7,
+     "said": 7,
+     "true": 10,
+     "precision %": 100.0,
+     "recall %": 70.0,
+     "F1 %": 82.4
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 12,
+     "true": 4,
+     "precision %": 33.3,
+     "recall %": 100.0,
+     "F1 %": 50.0
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 39,
+    "n": 39,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.77,
+   "calls": 43,
+   "input_tokens": 60396,
+   "output_tokens": 2116,
+   "seconds": 311,
+   "seconds per case, median": 6.0,
+   "seconds per case, 95th percentile": 19.7
+  },
+  "ministral-3b, checked, no severity": {
+   "balanced error": {
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 0,
+    "n": 13,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.0,
+     95.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 20,
+    "n": 26,
+    "%": 76.9,
+    "interval": [
+     60.9,
+     92.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 20,
+    "n": 26,
+    "%": 76.9,
+    "interval": [
+     60.9,
+     92.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 20,
+    "n": 20,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.0,
+     95.0
+    ]
+   },
+   "right side, of answered": {
+    "k": 33,
+    "n": 33,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 30,
+    "n": 39,
+    "%": 76.9,
+    "interval": [
+     63.6,
+     89.2
+    ]
+   },
+   "macro F1 %": 81.4,
+   "each verdict": {
+    "INTACT": {
+     "right": 13,
+     "said": 13,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 100.0,
+     "F1 %": 100.0
+    },
+    "SOFTENED": {
+     "right": 6,
+     "said": 7,
+     "true": 12,
+     "precision %": 85.7,
+     "recall %": 50.0,
+     "F1 %": 63.2
+    },
+    "REVERSED": {
+     "right": 7,
+     "said": 7,
+     "true": 10,
+     "precision %": 100.0,
+     "recall %": 70.0,
+     "F1 %": 82.4
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 6,
+     "true": 4,
+     "precision %": 66.7,
+     "recall %": 100.0,
+     "F1 %": 80.0
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 37,
+    "n": 37,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": null,
+   "calls": 50,
+   "input_tokens": 71085,
+   "output_tokens": 2453,
+   "seconds": 373,
+   "seconds per case, median": 6.8,
+   "seconds per case, 95th percentile": 17.4
+  },
+  "ministral-3b, checked, no action": {
+   "balanced error": {
+    "%": 3.8,
+    "interval": [
+     0.0,
+     12.5
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 1,
+    "n": 13,
+    "%": 7.7,
+    "interval": [
+     0.0,
+     25.0
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     73.0,
+     95.0
+    ]
+   },
+   "answered, of damaged": {
+    "k": 20,
+    "n": 26,
+    "%": 76.9,
+    "interval": [
+     60.9,
+     92.0
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 20,
+    "n": 26,
+    "%": 76.9,
+    "interval": [
+     60.9,
+     92.0
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 20,
+    "n": 21,
+    "%": 95.2,
+    "interval": [
+     83.3,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 32,
+    "n": 39,
+    "%": 82.1,
+    "interval": [
+     69.7,
+     92.5
+    ]
+   },
+   "right side, of answered": {
+    "k": 32,
+    "n": 33,
+    "%": 97.0,
+    "interval": [
+     89.7,
+     100.0
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 30,
+    "n": 39,
+    "%": 76.9,
+    "interval": [
+     63.2,
+     89.2
+    ]
+   },
+   "macro F1 %": 83.5,
+   "each verdict": {
+    "INTACT": {
+     "right": 12,
+     "said": 12,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 92.3,
+     "F1 %": 96.0
+    },
+    "SOFTENED": {
+     "right": 7,
+     "said": 9,
+     "true": 12,
+     "precision %": 77.8,
+     "recall %": 58.3,
+     "F1 %": 66.7
+    },
+    "REVERSED": {
+     "right": 7,
+     "said": 7,
+     "true": 10,
+     "precision %": 100.0,
+     "recall %": 70.0,
+     "F1 %": 82.4
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 5,
+     "true": 4,
+     "precision %": 80.0,
+     "recall %": 100.0,
+     "F1 %": 88.9
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 38,
+    "n": 38,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.88,
+   "calls": 50,
+   "input_tokens": 71119,
+   "output_tokens": 2496,
+   "seconds": 381,
+   "seconds per case, median": 6.7,
+   "seconds per case, 95th percentile": 18.8
+  },
+  "ministral-3b, checked, no handing over": {
+   "balanced error": {
+    "%": 3.8,
+    "interval": [
+     0.0,
+     12.5
+    ]
+   },
+   "missed, of damaged": {
+    "k": 0,
+    "n": 26,
+    "%": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "accused, of healthy": {
+    "k": 1,
+    "n": 13,
+    "%": 7.7,
+    "interval": [
+     0.0,
+     25.0
+    ]
+   },
+   "missed, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "answered, of all": {
+    "k": 34,
+    "n": 39,
+    "%": 87.2,
+    "interval": [
+     76.3,
+     97.3
+    ]
+   },
+   "answered, of damaged": {
+    "k": 21,
+    "n": 26,
+    "%": 80.8,
+    "interval": [
+     65.2,
+     95.5
+    ]
+   },
+   "answered, of healthy": {
+    "k": 13,
+    "n": 13,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "answered, of damaged critical": {
+    "k": 0,
+    "n": 0,
+    "%": null,
+    "interval": null
+   },
+   "damage caught (recall), of damaged": {
+    "k": 21,
+    "n": 26,
+    "%": 80.8,
+    "interval": [
+     65.2,
+     95.5
+    ]
+   },
+   "really damaged (precision), of called damaged": {
+    "k": 21,
+    "n": 22,
+    "%": 95.5,
+    "interval": [
+     84.2,
+     100.0
+    ]
+   },
+   "right side, of all": {
+    "k": 33,
+    "n": 39,
+    "%": 84.6,
+    "interval": [
+     72.2,
+     95.0
+    ]
+   },
+   "right side, of answered": {
+    "k": 33,
+    "n": 34,
+    "%": 97.1,
+    "interval": [
+     89.7,
+     100.0
+    ]
+   },
+   "exact verdict, of all": {
+    "k": 31,
+    "n": 39,
+    "%": 79.5,
+    "interval": [
+     65.7,
+     90.7
+    ]
+   },
+   "macro F1 %": 85.1,
+   "each verdict": {
+    "INTACT": {
+     "right": 12,
+     "said": 12,
+     "true": 13,
+     "precision %": 100.0,
+     "recall %": 92.3,
+     "F1 %": 96.0
+    },
+    "SOFTENED": {
+     "right": 7,
+     "said": 9,
+     "true": 12,
+     "precision %": 77.8,
+     "recall %": 58.3,
+     "F1 %": 66.7
+    },
+    "REVERSED": {
+     "right": 8,
+     "said": 8,
+     "true": 10,
+     "precision %": 100.0,
+     "recall %": 80.0,
+     "F1 %": 88.9
+    },
+    "SILENT": {
+     "right": 4,
+     "said": 5,
+     "true": 4,
+     "precision %": 80.0,
+     "recall %": 100.0,
+     "F1 %": 88.9
+    }
+   },
+   "quote authentic, of quotes given": {
+    "k": 38,
+    "n": 38,
+    "%": 100.0,
+    "interval": [
+     100.0,
+     100.0
+    ]
+   },
+   "chance that confidence ranks a right answer above a wrong one": 0.88,
+   "calls": 51,
+   "input_tokens": 72678,
+   "output_tokens": 2557,
+   "seconds": 394,
+   "seconds per case, median": 6.8,
+   "seconds per case, 95th percentile": 19.9
+  }
+ },
+ "small models together, checked against": {
+  "twice, same budget": {
+   "answers kept by both": 36.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 30.8,
+   "first: kept, of damaged": 88.5,
+   "first: kept, of healthy": 100.0,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 0.0,
+   "second: accused, of healthy": 23.1,
+   "second: kept, of damaged": 92.3,
+   "second: kept, of healthy": 92.3,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": 0.0,
+   "interval of missed": [
+    0.0,
+    0.0
+   ],
+   "difference in accused, points": 7.7,
+   "interval of accused": [
+    -8.3,
+    27.8
+   ],
+   "difference in balanced error, points": 3.8,
+   "interval of balanced error": [
+    -4.2,
+    13.9
+   ],
+   "p of balanced error, exploratory": 0.7503
+  },
+  "twice": {
+   "answers kept by both": 36.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 30.8,
+   "first: kept, of damaged": 88.5,
+   "first: kept, of healthy": 100.0,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 0.0,
+   "second: accused, of healthy": 26.9,
+   "second: kept, of damaged": 90.4,
+   "second: kept, of healthy": 96.2,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": 0.0,
+   "interval of missed": [
+    0.0,
+    0.0
+   ],
+   "difference in accused, points": 3.8,
+   "interval of accused": [
+    -9.1,
+    17.9
+   ],
+   "difference in balanced error, points": 1.9,
+   "interval of balanced error": [
+    -4.5,
+    8.9
+   ],
+   "p of balanced error, exploratory": 1.0
+  },
+  "once": {
+   "answers kept by both": 36.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 30.8,
+   "first: kept, of damaged": 88.5,
+   "first: kept, of healthy": 100.0,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 0.0,
+   "second: accused, of healthy": 27.0,
+   "second: kept, of damaged": 92.3,
+   "second: kept, of healthy": 92.3,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": 0.0,
+   "interval of missed": [
+    0.0,
+    0.0
+   ],
+   "difference in accused, points": 3.8,
+   "interval of accused": [
+    -10.7,
+    23.1
+   ],
+   "difference in balanced error, points": 1.9,
+   "interval of balanced error": [
+    -5.4,
+    11.5
+   ],
+   "p of balanced error, exploratory": 1.0
+  },
+  "checked, no facts": {
+   "answers kept by both": 36.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 30.8,
+   "first: kept, of damaged": 88.5,
+   "first: kept, of healthy": 100.0,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 0.0,
+   "second: accused, of healthy": 30.8,
+   "second: kept, of damaged": 94.2,
+   "second: kept, of healthy": 88.5,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": 0.0,
+   "interval of missed": [
+    0.0,
+    0.0
+   ],
+   "difference in accused, points": 0.0,
+   "interval of accused": [
+    -11.1,
+    11.1
+   ],
+   "difference in balanced error, points": 0.0,
+   "interval of balanced error": [
+    -5.6,
+    5.6
+   ],
+   "p of balanced error, exploratory": 1.0
+  },
+  "checked, no severity": {
+   "answers kept by both": 36.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 30.8,
+   "first: kept, of damaged": 88.5,
+   "first: kept, of healthy": 100.0,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 0.0,
+   "second: accused, of healthy": 23.1,
+   "second: kept, of damaged": 88.5,
+   "second: kept, of healthy": 100.0,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": 0.0,
+   "interval of missed": [
+    0.0,
+    0.0
+   ],
+   "difference in accused, points": 7.7,
+   "interval of accused": [
+    0.0,
+    25.0
+   ],
+   "difference in balanced error, points": 3.8,
+   "interval of balanced error": [
+    0.0,
+    12.5
+   ],
+   "p of balanced error, exploratory": 1.0
+  },
+  "checked, no action": {
+   "answers kept by both": 36.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 30.8,
+   "first: kept, of damaged": 88.5,
+   "first: kept, of healthy": 100.0,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 0.0,
+   "second: accused, of healthy": 30.8,
+   "second: kept, of damaged": 88.5,
+   "second: kept, of healthy": 100.0,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": 0.0,
+   "interval of missed": [
+    0.0,
+    0.0
+   ],
+   "difference in accused, points": 0.0,
+   "interval of accused": [
+    0.0,
+    0.0
+   ],
+   "difference in balanced error, points": 0.0,
+   "interval of balanced error": [
+    0.0,
+    0.0
+   ],
+   "p of balanced error, exploratory": 1.0
+  },
+  "checked, no handing over": {
+   "answers kept by both": 36.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 30.8,
+   "first: kept, of damaged": 88.5,
+   "first: kept, of healthy": 100.0,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 0.0,
+   "second: accused, of healthy": 30.8,
+   "second: kept, of damaged": 90.4,
+   "second: kept, of healthy": 96.2,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": 0.0,
+   "interval of missed": [
+    0.0,
+    0.0
+   ],
+   "difference in accused, points": 0.0,
+   "interval of accused": [
+    0.0,
+    0.0
+   ],
+   "difference in balanced error, points": 0.0,
+   "interval of balanced error": [
+    0.0,
+    0.0
+   ],
+   "p of balanced error, exploratory": 1.0
+  },
+  "rules": {
+   "answers kept by both": 33.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 19.2,
+   "first: kept, of damaged": 82.7,
+   "first: kept, of healthy": 88.5,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 0.0,
+   "second: accused, of healthy": 15.4,
+   "second: kept, of damaged": 92.3,
+   "second: kept, of healthy": 69.2,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": 0.0,
+   "interval of missed": [
+    0.0,
+    0.0
+   ],
+   "difference in accused, points": 3.8,
+   "interval of accused": [
+    -23.1,
+    29.2
+   ],
+   "difference in balanced error, points": 1.9,
+   "interval of balanced error": [
+    -11.5,
+    14.6
+   ],
+   "p of balanced error, exploratory": 1.0
+  },
+  "entailment": {
+   "answers kept by both": 36.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 30.8,
+   "first: kept, of damaged": 88.5,
+   "first: kept, of healthy": 100.0,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 11.5,
+   "second: accused, of healthy": 3.9,
+   "second: kept, of damaged": 90.4,
+   "second: kept, of healthy": 96.2,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": -11.5,
+   "interval of missed": [
+    -25.0,
+    0.0
+   ],
+   "difference in accused, points": 26.9,
+   "interval of accused": [
+    10.7,
+    45.5
+   ],
+   "difference in balanced error, points": 7.7,
+   "interval of balanced error": [
+    -0.6,
+    17.8
+   ],
+   "p of balanced error, exploratory": 0.3129
+  },
+  "gemma-12b, once": {
+   "answers kept by both": 36.0,
+   "first: missed, of damaged": 0.0,
+   "first: accused, of healthy": 30.8,
+   "first: kept, of damaged": 88.5,
+   "first: kept, of healthy": 100.0,
+   "first: kept, of damaged critical": 0.0,
+   "first: missed, of damaged critical": 0.0,
+   "second: missed, of damaged": 0.0,
+   "second: accused, of healthy": 3.9,
+   "second: kept, of damaged": 90.4,
+   "second: kept, of healthy": 96.2,
+   "second: kept, of damaged critical": 0.0,
+   "second: missed, of damaged critical": 0.0,
+   "difference in missed, points": 0.0,
+   "interval of missed": [
+    0.0,
+    0.0
+   ],
+   "difference in accused, points": 26.9,
+   "interval of accused": [
+    10.7,
+    45.5
+   ],
+   "difference in balanced error, points": 13.5,
+   "interval of balanced error": [
+    5.4,
+    22.7
+   ],
+   "p of balanced error, exploratory": 0.031
+  }
+ },
+ "each small model, checked against": {
+  "granite-3b": {
+   "twice, same budget": {
+    "answers kept by both": 39.0,
+    "first: missed, of damaged": 0.0,
+    "first: accused, of healthy": 53.8,
+    "first: kept, of damaged": 100.0,
+    "first: kept, of healthy": 100.0,
+    "first: kept, of damaged critical": 0.0,
+    "first: missed, of damaged critical": 0.0,
+    "second: missed, of damaged": 0.0,
+    "second: accused, of healthy": 38.5,
+    "second: kept, of damaged": 100.0,
+    "second: kept, of healthy": 100.0,
+    "second: kept, of damaged critical": 0.0,
+    "second: missed, of damaged critical": 0.0,
+    "difference in missed, points": 0.0,
+    "interval of missed": [
+     0.0,
+     0.0
+    ],
+    "difference in accused, points": 15.4,
+    "interval of accused": [
+     0.0,
+     38.5
+    ],
+    "difference in balanced error, points": 7.7,
+    "interval of balanced error": [
+     0.0,
+     19.2
+    ],
+    "p of balanced error, exploratory": 0.4986
+   },
+   "twice": {
+    "answers kept by both": 39.0,
+    "first: missed, of damaged": 0.0,
+    "first: accused, of healthy": 53.8,
+    "first: kept, of damaged": 100.0,
+    "first: kept, of healthy": 100.0,
+    "first: kept, of damaged critical": 0.0,
+    "first: missed, of damaged critical": 0.0,
+    "second: missed, of damaged": 0.0,
+    "second: accused, of healthy": 38.5,
+    "second: kept, of damaged": 100.0,
+    "second: kept, of healthy": 100.0,
+    "second: kept, of damaged critical": 0.0,
+    "second: missed, of damaged critical": 0.0,
+    "difference in missed, points": 0.0,
+    "interval of missed": [
+     0.0,
+     0.0
+    ],
+    "difference in accused, points": 15.4,
+    "interval of accused": [
+     0.0,
+     38.5
+    ],
+    "difference in balanced error, points": 7.7,
+    "interval of balanced error": [
+     0.0,
+     19.2
+    ],
+    "p of balanced error, exploratory": 0.4986
+   },
+   "once": {
+    "answers kept by both": 39.0,
+    "first: missed, of damaged": 0.0,
+    "first: accused, of healthy": 53.8,
+    "first: kept, of damaged": 100.0,
+    "first: kept, of healthy": 100.0,
+    "first: kept, of damaged critical": 0.0,
+    "first: missed, of damaged critical": 0.0,
+    "second: missed, of damaged": 0.0,
+    "second: accused, of healthy": 46.2,
+    "second: kept, of damaged": 100.0,
+    "second: kept, of healthy": 100.0,
+    "second: kept, of damaged critical": 0.0,
+    "second: missed, of damaged critical": 0.0,
+    "difference in missed, points": 0.0,
+    "interval of missed": [
+     0.0,
+     0.0
+    ],
+    "difference in accused, points": 7.7,
+    "interval of accused": [
+     0.0,
+     25.0
+    ],
+    "difference in balanced error, points": 3.8,
+    "interval of balanced error": [
+     0.0,
+     12.5
+    ],
+    "p of balanced error, exploratory": 1.0
+   }
+  },
+  "ministral-3b": {
+   "twice, same budget": {
+    "answers kept by both": 33.0,
+    "first: missed, of damaged": 0.0,
+    "first: accused, of healthy": 7.7,
+    "first: kept, of damaged": 76.9,
+    "first: kept, of healthy": 100.0,
+    "first: kept, of damaged critical": 0.0,
+    "first: missed, of damaged critical": 0.0,
+    "second: missed, of damaged": 0.0,
+    "second: accused, of healthy": 7.7,
+    "second: kept, of damaged": 84.6,
+    "second: kept, of healthy": 84.6,
+    "second: kept, of damaged critical": 0.0,
+    "second: missed, of damaged critical": 0.0,
+    "difference in missed, points": 0.0,
+    "interval of missed": [
+     0.0,
+     0.0
+    ],
+    "difference in accused, points": 0.0,
+    "interval of accused": [
+     -22.2,
+     22.2
+    ],
+    "difference in balanced error, points": 0.0,
+    "interval of balanced error": [
+     -11.1,
+     11.1
+    ],
+    "p of balanced error, exploratory": 1.0
+   },
+   "twice": {
+    "answers kept by both": 33.0,
+    "first: missed, of damaged": 0.0,
+    "first: accused, of healthy": 7.7,
+    "first: kept, of damaged": 76.9,
+    "first: kept, of healthy": 100.0,
+    "first: kept, of damaged critical": 0.0,
+    "first: missed, of damaged critical": 0.0,
+    "second: missed, of damaged": 0.0,
+    "second: accused, of healthy": 15.4,
+    "second: kept, of damaged": 80.8,
+    "second: kept, of healthy": 92.3,
+    "second: kept, of damaged critical": 0.0,
+    "second: missed, of damaged critical": 0.0,
+    "difference in missed, points": 0.0,
+    "interval of missed": [
+     0.0,
+     0.0
+    ],
+    "difference in accused, points": -7.7,
+    "interval of accused": [
+     -25.0,
+     0.0
+    ],
+    "difference in balanced error, points": -3.8,
+    "interval of balanced error": [
+     -12.5,
+     0.0
+    ],
+    "p of balanced error, exploratory": 1.0
+   },
+   "once": {
+    "answers kept by both": 33.0,
+    "first: missed, of damaged": 0.0,
+    "first: accused, of healthy": 7.7,
+    "first: kept, of damaged": 76.9,
+    "first: kept, of healthy": 100.0,
+    "first: kept, of damaged critical": 0.0,
+    "first: missed, of damaged critical": 0.0,
+    "second: missed, of damaged": 0.0,
+    "second: accused, of healthy": 7.7,
+    "second: kept, of damaged": 84.6,
+    "second: kept, of healthy": 84.6,
+    "second: kept, of damaged critical": 0.0,
+    "second: missed, of damaged critical": 0.0,
+    "difference in missed, points": 0.0,
+    "interval of missed": [
+     0.0,
+     0.0
+    ],
+    "difference in accused, points": 0.0,
+    "interval of accused": [
+     -22.2,
+     22.2
+    ],
+    "difference in balanced error, points": 0.0,
+    "interval of balanced error": [
+     -11.1,
+     11.1
+    ],
+    "p of balanced error, exploratory": 1.0
+   }
+  }
+ }
+}

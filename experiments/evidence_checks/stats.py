@@ -47,10 +47,20 @@ def sign_flip(differences, clusters, seed: int = 0) -> float:
     return float((1 + np.sum(np.abs(signs @ d) >= abs(d.sum()) - 1e-9)) / (SIGNS + 1))
 
 
-def rate_interval(values, members, clusters, level: float = 0.95, seed: int = 0) -> tuple[float, float]:
-    """Interval for sum(values) / sum(members), drawing whole clusters again."""
-    v, m = by_cluster(values, clusters), by_cluster(members, clusters)
-    pick = np.random.default_rng(seed).integers(0, len(v), (SIGNS, len(v)))
-    below = m[pick].sum(1)
-    rates = v[pick].sum(1)[below > 0] / below[below > 0]
-    return tuple(float(x) for x in np.quantile(rates, ((1 - level) / 2, (1 + level) / 2)))
+def interval(columns, clusters, value, level: float = 0.95, seed: int = 0) -> tuple[float, float] | None:
+    """Percentile interval for value(sums of the columns), drawing whole clusters again. None if too few draws give a value."""
+    sums = np.array([by_cluster(c, clusters) for c in columns])
+    pick = np.random.default_rng(seed).integers(0, sums.shape[1], (SIGNS, sums.shape[1]))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        found = value(*sums[:, pick].sum(2))
+    found = found[np.isfinite(found)]
+    return tuple(float(x) for x in np.quantile(found, ((1 - level) / 2, (1 + level) / 2))) if len(found) > 0.9 * SIGNS else None
+
+
+def ranks_right_above_wrong(confidence, right) -> float | None:
+    """Chance that a right answer has a higher confidence than a wrong one, ties as half. 0.5 is useless. This isn't calibration."""
+    c, r = np.asarray(confidence, float), np.asarray(right, bool)
+    if r.all() or not r.any():
+        return None
+    gap = c[r][:, None] - c[~r][None, :]
+    return float(np.mean((gap > 0) + 0.5 * (gap == 0)))

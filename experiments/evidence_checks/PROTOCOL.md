@@ -1,32 +1,57 @@
-# Do evidence checks add anything to a language model? Protocol, version 2
+# Do evidence checks help a small local language model? Protocol, version 3
 
-2 January 2027. **Feasibility only. No model has been asked yet.** The larger study with new writers isn't approved, and this page doesn't ask for it.
+2 January 2027. Written before the main pairs were run. **Nothing here uses a paid service, and nobody was recruited.**
 
 > Can independent evidence verification improve the reliability, explainability or cost-effectiveness of LLM-based warning degradation classification?
 
-"No, a language model alone is enough" is a full answer and would be published the same way.
+Version 2 asked this about paid models of OpenAI and Anthropic. It was never run. This version asks it about **small open models on an ordinary computer**. "No" is a full answer and would be published the same way.
 
-## What these results can and can't show
+## What this can and can't show
 
-| | This experiment | An independent study |
-|---|---|---|
-| Cases | 147 old pairs, written by the project | New, written by people outside it |
-| Right answers | The author's own labels | Independent people |
-| Used before? | Yes. They set thresholds of older methods, and the rules were changed after seeing many of them | No |
-| What it can say | **Whether a study is worth doing** | Whether the checks work |
+| | |
+|---|---|
+| It can show | Whether fixed checks help two 3-billion-parameter models on old pairs, more than simply asking twice |
+| It can't show | Anything about GPT or Claude with checks. That was never measured |
+| It can't show | That the checks work on new cases. **The 147 pairs aren't an independent test set:** they are old, the original rules were developed on many of them, and the labels are the author's own |
 
-Every result file carries that label. p-values here are exploratory. The program, cases and results of [evaluation 1](../../evaluation/v1) aren't touched, and their seal is tested.
+Every result file says "development results". p-values are exploratory. [Evaluation 1](../../evaluation/v1), its cases and findings aren't touched, and their seal is tested.
 
-## Data
+## Two separate parts
 
-| Part | Pairs | Use |
+**Part A, the experiment: checks or no checks.** Local models only.
+
+| Data | Pairs | Use |
 |---|---|---|
 | `feasibility` | 147 pairs, 48 warnings: 48 healthy, 99 damaged | **Main analysis, run once** |
-| `build` | 39 pairs that share a warning with evaluation 1 | Used to write the checks. Reported separately |
+| `build` | 39 pairs that share a warning with evaluation 1 | Used to write the checks and prompts. Reported separately |
 | `resolution` | 24 pairs about fixes. **Claude wrote them and their labels** | Tests the two fix verdicts only. Never added to another score |
-| Evaluation 1 | 40 pairs | Not used |
 
-47 of the 99 damaged pairs are **critical**: if the warning is ignored, someone could be killed, injured or made ill. Claude marked these warnings before any model was asked ([list](critical.json)).
+47 damaged pairs are **critical**: if the warning is ignored, someone could be killed, injured or made ill. Claude marked these warnings before any model was asked ([list](critical.json)).
+
+**Part B, a reference: local models beside archived Claude answers.** No checks.
+
+The three local models get the 40 cases of evaluation 1, with exactly the question that Claude Haiku, Sonnet and Opus got in December. They answer freely in at most 20 tokens, and the first verdict they name counts. Their archived answers are reused, so nothing is paid. The right answers come from **independent people**. Two limits: the cases are public now, so a model could have seen them, and nothing says how the Claude models would do with checks. No GPT answers exist in the archive, so none are shown.
+
+The checks aren't run on these 40 cases, because they were written after the mistakes on them were known.
+
+## Models
+
+| Name | Size | Role |
+|---|---|---|
+| IBM Granite 4.2 3B | 2.2 GB | Small, with and without checks |
+| Mistral Ministral 3 3B | 2.1 GB | Small, with and without checks |
+| Google Gemma 4 12B | 7.0 GB | Larger local model, asked once |
+
+All three are open, Apache 2.0, and compressed to about 4 bits. They run with llama.cpp, the engine inside Ollama, on 4 processor cores. Exact files with checksums are in [config.json](config.json). The most likely word is always chosen, so one run is enough.
+
+| | |
+|---|---|
+| Runtime | `llama-cpp-python` 0.3.38, processor only, 4 threads |
+| Reasoning | Off for all three. Granite and Gemma can write long reasoning first, which would take several times as long. **They might do better with it, and that isn't measured** |
+| Settings | Temperature 0, seed 1, context of 3,072 tokens, at most 300 written tokens, answer forced into the JSON format |
+| Recorded | Every raw answer, tokens, seconds, most memory used, processor and package versions, in `results/*/computer-*.json` |
+
+Nothing else heavy runs at the same time as the main run, so that the seconds mean something.
 
 ## Verdicts, the same for every method
 
@@ -38,28 +63,26 @@ Every result file carries that label. p-values here are exploratory. The program
 | SOFTENED, REVERSED, SILENT | As in evaluation 1 | Damaged |
 | UNSURE | Handed to a person | Abstention |
 
-- **The old rules' SAID FIXED becomes CLAIMED_FIXED,** never RESOLVED, because one report gives those rules no proof. They will therefore accuse truly resolved cases. That is a limit of the rules and is counted against them.
+- **The old rules' SAID FIXED becomes CLAIMED_FIXED,** never RESOLVED, because one report gives those rules no proof. They will therefore accuse truly resolved cases. That is counted against them.
 - **Naming a fix isn't proof that it happened.** RESOLVED means that the report supports its claim, not that the claim is true.
 - The entailment model only says healthy or damaged, so it gets no score for the exact verdict.
 
-## Systems
-
-Every model gets the same [guide](GUIDE.md), the same two texts and the same answer format. All versions of a model start from the same stored first answer.
+## Systems in part A
 
 | System | What happens |
 |---|---|
-| `rules`, `entailment` | No language model. The entailment cut for each warning comes from the other warnings |
+| `rules`, `entailment` | No language model that writes. The entailment cut for each warning comes from the other warnings |
 | `once` | One call |
 | `twice` | Always a second, neutral call: "Please check it" |
 | `twice, same budget` | **As many second calls as the checks caused,** spent on the cases where the model was least sure |
 | `checked` | Fixed checks read the first answer. Only if they object is there a second call, which shows the objection |
 | `checked, no …` | One group of checks removed, or nothing handed over |
 
-A check never gives a verdict. After an objection, the model's second answer stands only if it quotes words that really are in the report. Otherwise the case goes to a person. SILENT needs no quote.
+All versions of a model share the same stored first answer. A check never gives a verdict. After an objection, the second answer stands only if it quotes words that really are in the report. Otherwise the case goes to a person. SILENT needs no quote.
 
-"Same budget" means the same number of calls. Prompts with an objection are slightly longer, so tokens, seconds and dollars are reported as they were.
+The checks look for lost facts and amounts, lost danger, lost deadlines and instructions, unnamed fixes, and a sentence on the same subject when the model said SILENT.
 
-Small models run three times and large ones once. Exact versions and settings are in [config.json](config.json). Large here means each vendor's $2 / $10 model, not its most expensive one.
+**Confidence** is the probability that the model gave to the words of its own verdict, before the answer format was enforced. **It is only a proxy, and it isn't calibrated:** 90% doesn't mean right nine times out of ten. It is used for ranking answers only. How well it ranks is reported, as the chance that a right answer has a higher value than a wrong one. In the first tests on `build` the models were often sure and wrong.
 
 ## Measures
 
@@ -71,45 +94,50 @@ Small models run three times and large ones once. Exact versions and settings ar
 | Accused: healthy, but called damaged | All healthy pairs |
 | **Balanced error: the mean of missed and accused** | **Main measure** |
 | Answered | All pairs, and separately damaged, healthy and damaged critical pairs |
-| Missed critical | All damaged critical pairs |
+| Precision and recall of damage | Precision: pairs called damaged. Recall: all damaged pairs |
 | Exact verdict, macro F1 | All pairs, with UNSURE as wrong |
 
-An abstention is neither a miss nor an accusation. It costs a person's time, so it has its own limit.
+Every rate is stored with its numerator and denominator. The 95% intervals draw whole warnings again, because pairs that share a warning aren't independent.
 
-**Equal coverage,** for two systems A and B on the same pairs:
+**Equal coverage,** for two systems on the same pairs:
 
 1. Count the answers of each, without UNSURE. Call the lower count n.
 2. Each system keeps its n most confident answers. The rest count as handed to a person.
-3. If several answers share the lowest confidence, each keeps an equal part of a place, so that order can't matter.
+3. If several answers share the lowest confidence, each keeps an equal part of a place.
 4. Missed and accused are then counted over **all** damaged and **all** healthy pairs.
-5. What was kept of damaged, healthy and critical pairs is shown next to it. Total coverage is equal, but these can differ, and then that is said.
+5. What was kept of damaged, healthy and critical pairs is shown next to it, because those can differ.
 
-Each model and run is matched on its own before averaging. Results without matching are published too.
+**Quotes, two separate questions.** Are the words really in the text? A program checks every quote. Do they support the verdict? Only a person can say. The experiment writes 60 quotes to `support.csv`. **Until someone judges them, support is "not measured".** A model's opinion won't replace it.
 
-**Quotes, two separate questions:**
+Also reported: calls, tokens, and the median and 95th percentile of seconds. The cost in money is zero, so time is the cost.
 
-| Question | Who answers |
-|---|---|
-| Are these words really in the text? | A program, for every quote |
-| Do they support the verdict? | A person, on 60 real quotes without the system's name or the label |
+## Rule, fixed before the main run
 
-The second needs someone to fill in `support.csv`. If the author does, it isn't independent. If nobody does, the result is "not measured". A model's opinion won't replace it.
+The idea is worth more work only if all five hold for the two small models together, on `feasibility`:
 
-Also reported: calls, tokens, dollars, and the median and 95th percentile of seconds, measured with four calls at a time.
-
-## Decision, fixed before the first call
-
-A larger study is only recommended if all five hold for the two small models together, averaged over their runs, on `feasibility`:
-
-1. Their first answers miss at least 10 damaged pairs per run. With fewer there is nothing to improve.
+1. Their first answers put at least 10 pairs on the wrong side. With fewer there is nothing to improve.
 2. `checked` has a lower balanced error than both `twice` and `twice, same budget`, at equal coverage.
-3. It also misses less than both.
-4. It accuses less than 10 points more than both.
+3. It doesn't miss more than either.
+4. It accuses less than 10 points more than either.
 5. It hands over at most 15%.
 
-If one fails, the recommendation is to stop and publish that. If a large model alone is as good at a similar cost, that is said first.
+**And it must matter.** If the entailment model, which is free, smaller and faster, or the larger local model asked once has a lower balanced error, the conclusion is to use that instead, even if all five hold.
 
-Nothing is changed after seeing the `feasibility` answers. A mistake in the code is written down and corrected in a separate, labelled analysis.
+### What the conclusion will say
+
+| Question | Yes, if |
+|---|---|
+| **Reliability** | The five tests above hold. If only the 95% interval of the balanced error includes zero, the text says that chance can't be ruled out |
+| **Efficiency** | `checked` needs fewer calls than `twice` and its balanced error is lower than that of `twice, same budget`. Fewer calls alone isn't a gain, because that baseline has equally few |
+| **Explainability** | `checked` has a higher share of authentic quotes among its answers than both ways of asking twice. This is a narrow meaning of the word: **whether quotes help or convince a person isn't tested** |
+
+If none holds, the text says that the extra architecture isn't justified by this evidence.
+
+### Frozen before the main run
+
+`seal.py` writes checksums and the time of this protocol, the prompts, settings, checks, cases and labels, scoring and baselines to [SEAL.json](SEAL.json). The sealed state is pushed to GitHub before the first main answer, so the order can be checked there. A test fails if anything sealed changes. The model files are checked against their own checksums on every run.
+
+Nothing changes after the `feasibility` answers are seen. A mistake in the code is written down and corrected in a separate, labelled analysis. **Whatever comes out, this is the last experiment planned.** The larger study with new writers isn't approved.
 
 ## Power, calculated again
 
@@ -122,38 +150,46 @@ Draft 1 promised a 55% to 92% chance of finding an effect if the checks catch ha
 | 300 cases, 15 writers | 27% | 63% | 11% |
 | 300 cases, 30 writers | 29% | 75% | 11% |
 
-Six writers are six clusters, and the smallest possible p-value is then 0.03. **The study in draft 1 would almost surely find nothing, even if the checks worked well.** The simulation rests on assumed error rates, written in the code. This experiment replaces the most important one: how often small models miss.
+Six writers are six clusters, and the smallest possible p-value is then 0.03. **The study in draft 1 would almost surely find nothing, even if the checks worked well.** The simulation rests on assumed error rates, written in the code. Together with the cost, this is why the larger study isn't planned.
 
-## Changes from draft 1
+## Changes
 
-- SAID FIXED no longer counts as Resolved.
-- The 39 pairs with shared warnings are out of the main analysis.
-- Equal coverage has exact rules, and a baseline with the same number of calls is added.
-- **Balanced error replaces missed damage as the main measure.** In rehearsals with random answers, the checks cut misses by about 10 points and added about 6 points of accusations. The old test saw only the first. Caught before any model was asked. As a control, meaningless objections gave no gain in 60 rehearsals.
-- After an objection, a real quote can now uphold the verdict. Draft 1 handed over every case in which an objection remained, which would punish good paraphrase.
+| From | Change |
+|---|---|
+| Draft 1 to version 2 | SAID FIXED no longer counts as Resolved. The 39 pairs with shared warnings left the main analysis. Equal coverage got exact rules and a baseline with the same number of calls. Balanced error replaced misses as the main measure, because a system that is only more suspicious misses less |
+| Version 2 to 3 | No paid models: local ones instead, and the code for paid calls is deleted. One run instead of three, because the answers don't vary. Confidence from probabilities. Only the report is quoted. SILENT is questioned more often and rule 3 became "doesn't miss more", because on `build` the small models mostly accused and rarely missed |
+
+## Left out, and why
+
+| What | Why |
+|---|---|
+| 39 of the 186 old pairs | They share a warning with evaluation 1. They became `build` |
+| 2 of the 40 cases in part B | People had no majority for them, so there is no right answer. The same 38 cases as in the published evaluation |
+| Checks on the 40 cases | The checks were written after the mistakes on them were known |
+| Paid models | Zero budget |
+| Ablations for the larger model | Hours of computing. It is only a comparison |
+
+**Failed and repeated on `build`:** in the first complete run, Granite's own template had opened a block for reasoning, so the enforced format began in the middle of its reasoning. That handicapped it. The run is kept in `results/build-granite-wrong-prompt` and isn't scored. In Part B, forcing one of five words made the small models say Intact almost always, so they now answer freely. Both were found and corrected before any main pair or any of the 40 cases was asked.
+
+**Tried and dropped on `build`:** an answer format with two quotes and length limits took two to three times as long, so the quote of the warning went. Early questions to single pairs while the format was being chosen weren't stored. The complete `build` runs are in `results/build`, with their failures.
 
 ## Known weaknesses
 
-- Claude helped to build this, and Claude models are compared.
-- The pairs are short, invented and easy. Large models may have nearly no errors here, and models may have seen this public repository.
-- The checks are word lists and can't see that "goes live next week" ignores a warning.
+- Claude helped to build this and wrote the checks, and Claude models are in the reference table.
+- **The checks have an advantage.** They reuse word lists of the old rules, which were developed on these pairs. A good result may shrink on new cases. A poor result here is the stronger evidence.
+- **The two methods without a language model also have an advantage.** The old rules were developed on these pairs, and the entailment model's cut is learned from their labels, though never from the same warning.
+- The pairs are short, invented and easy, and models may have seen this public repository.
+- The checks can't see that "goes live next week" ignores a warning.
 - Some different warnings are about similar things, such as two lifts, but are treated as independent.
-- **The checks have an advantage here.** They reuse word lists of the old rules, which were developed on these pairs. A good result may shrink on new cases. A poor result here is the stronger evidence.
+- Two small models aren't all small models.
 
-## Spending limit
-
-1. `config.json` says `"approved_to_spend": false`, and the code refuses every real call until that changes.
-2. Before each call, its highest possible price is reserved: every byte of the prompt counted as a token, plus the full answer limit. If that could cross the vendor's cap, the call isn't made.
-3. Reservations are written to a file first, so the cap survives a crash. A failed call stays counted at its highest price.
-4. The libraries' hidden retries are off.
-
-## Run it
+## Run it again
 
 ```bash
-pip install -e ".[dev]"
-python -m experiments.evidence_checks.run plan                              # calls, tokens, money. Free
-python -m experiments.evidence_checks.run rehearse feasibility --out /tmp/r # made-up answers. Free
-python -m experiments.evidence_checks.score feasibility --folder /tmp/r
+pip install -e ".[dev]" llama-cpp-python==0.3.38 tokenizers
+# download the three files named in config.json from huggingface.co into ./gguf
+python -m experiments.evidence_checks.run local feasibility granite-3b --gguf ./gguf
+python -m experiments.evidence_checks.score feasibility --nli ./nli
 ```
 
-Real calls also need `pip install anthropic openai`, the keys in `EXPERIMENT_ANTHROPIC_KEY` and `EXPERIMENT_OPENAI_KEY`, and approval in `config.json`.
+The raw answers are in `results/`, so the scores can be recalculated without running a model. Other processors can round differently and change a few answers.
